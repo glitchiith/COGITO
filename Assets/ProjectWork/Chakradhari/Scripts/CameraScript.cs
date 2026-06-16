@@ -1,0 +1,35 @@
+using System;
+using UnityEngine;
+
+public class CameraScript : MonoBehaviour{
+
+    public Transform player;
+    Vector3 offset = new Vector3(-10,4,-10);
+    public Vector3 velocity = new Vector3(0,0,0);
+    public float damptime = 0.5f;
+    public float minCameraSize = 5f;
+    public float cameraEdgeBuffer = 1f;
+    void Start()
+    {
+        offset = transform.position - player.position;    
+    }
+
+    // Update is called once per frame
+    void LateUpdate()
+    {
+        transform.position = Vector3.SmoothDamp(transform.position, player.position+offset, ref velocity, damptime);//player.position + offset;
+        setRequiredSize();
+    }
+    Vector3 PlayerPos = new Vector3();
+    void setRequiredSize()
+    {
+        float size = minCameraSize-cameraEdgeBuffer;
+        //player position in local Coordinates of camera
+        PlayerPos = transform.InverseTransformPoint(player.position);
+        // for orthographic camera
+        size = Math.Max(size, Math.Abs(PlayerPos.y));
+        size = Math.Max(size, Math.Abs(PlayerPos.x)/Camera.main.aspect);
+        Camera.main.orthographicSize = size + cameraEdgeBuffer;
+    }
+
+}
