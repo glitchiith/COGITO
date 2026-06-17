@@ -1,0 +1,94 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerStats : MonoBehaviour
+{
+    [SerializeField] private BuffManager buffManager;
+
+    private Dictionary<StatType, float> baseStats;
+
+    private void Awake()
+    {
+        baseStats = new Dictionary<StatType, float>()
+        {
+            { StatType.Speed, 100f },
+            { StatType.Strength, 100f },
+            { StatType.Health, 100f },
+            { StatType.Defense, 100f }
+        };
+    }
+
+    // -----------------------------
+    // Base Stats
+    // -----------------------------
+
+    public float GetBaseStat(StatType stat)
+    {
+        if (!baseStats.ContainsKey(stat))
+            return 0f;
+
+        return baseStats[stat];
+    }
+
+    public void SetBaseStat(StatType stat, float value)
+    {
+        if (!baseStats.ContainsKey(stat))
+            return;
+
+        baseStats[stat] = value;
+    }
+
+    public void ModifyBaseStat(StatType stat, float amount)
+    {
+        if (!baseStats.ContainsKey(stat))
+            return;
+
+        baseStats[stat] += amount;
+    }
+
+    // -----------------------------
+    // Final Stats (Base + Buffs)
+    // -----------------------------
+
+    public float GetCurrentStat(StatType stat)
+    {
+        float baseValue = GetBaseStat(stat);
+
+        float flatBonus = 0f;
+        float percentBonus = 0f;
+
+        if (buffManager != null)
+        {
+            flatBonus = buffManager.GetFlatBonus(stat);
+            percentBonus = buffManager.GetPercentBonus(stat);
+        }
+
+        return (baseValue + flatBonus) * (1f + percentBonus / 100f);
+    }
+
+    // -----------------------------
+    // Utility
+    // -----------------------------
+
+    public bool HasStat(StatType stat)
+    {
+        return baseStats.ContainsKey(stat);
+    }
+
+    public Dictionary<StatType, float> GetAllBaseStats()
+    {
+        return new Dictionary<StatType, float>(baseStats);
+    }
+
+    public Dictionary<StatType, float> GetAllCurrentStats()
+    {
+        Dictionary<StatType, float> currentStats = new();
+
+        foreach (StatType stat in baseStats.Keys)
+        {
+            currentStats[stat] = GetCurrentStat(stat);
+        }
+
+        return currentStats;
+    }
+}

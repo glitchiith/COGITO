@@ -1,0 +1,19 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+[CreateAssetMenu(
+    fileName = "New Buff",
+    menuName = "Buff System/Buff"
+)]
+public class Buff : ScriptableObject
+{
+    public string BuffName;
+
+    public BuffType BuffType;
+
+    public int Cost;
+
+    public float Duration;
+
+    public List<StatModifier> Modifiers = new();
+}
