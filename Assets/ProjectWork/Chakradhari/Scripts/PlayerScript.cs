@@ -1,42 +1,68 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerScript : MonoBehaviour
 {
-    Rigidbody rb;
+    CharacterController cc;
     public float speed = 10f;
+    Animator playerAnim;
     Vector2 moveInput;
     public LayerMask groundLayer;
-    public float jumpSpeed = 10f;
+    public float jumpHeight = 1f;
+    float jumpSpeed;
     public Transform legs;
-    Vector3 velocity;
+    public Vector3 velocity;
     bool jump = false;
     void Awake()
     {
-        rb = GetComponent<Rigidbody>();
+        cc = GetComponent<CharacterController>();
+        playerAnim = GetComponent<Animator>();
+        jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
     }
     void OnMove(InputValue input)
     {
         moveInput = input.Get<Vector2>();
-        rb.linearVelocity = speed * (transform.forward * moveInput.y + transform.right * moveInput.x).normalized;
+        if (moveInput != Vector2.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(new Vector3(moveInput.x, 0, moveInput.y), Vector3.up);
+        }
+    }
+    void OnPunch()
+    {
+        playerAnim.SetTrigger("Punch");
+    }
+    void OnSlash()
+    {
+        playerAnim.SetTrigger("Slash");
     }
     void OnJump()
     {
-        if (Physics.CheckSphere(legs.position, 0.5f, groundLayer))
+        if (cc.isGrounded)
         {
             jump = true;
         }
     }
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
-        velocity = rb.linearVelocity;
-        //velocity = speed * (transform.forward * moveInput.y + transform.right * moveInput.x);
+        velocity = speed * (Vector3.forward * moveInput.y + Vector3.right * moveInput.x) + velocity.y * transform.up;
+        if (!cc.isGrounded)
+        {
+            velocity -= 9.8f*Time.deltaTime*transform.up;
+        }
+        else
+        {
+            velocity.y = -0.1f;
+        }
         if (jump)
         {
             velocity.y += jumpSpeed;
             jump = false;
         }
-        rb.linearVelocity = velocity;
+        cc.Move(Time.deltaTime * velocity);
     }
 }
+// v2 - u2 = 2as
+// v = u + at
+// s = ut + at^2/2
