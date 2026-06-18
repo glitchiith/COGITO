@@ -90,9 +90,9 @@ public class BuffManager : MonoBehaviour
         return total;
     }
 
-    public float GetPercentBonus(StatType stat)
+    public float GetPercentMultiplier(StatType stat)
     {
-        float total = 0f;
+        float multiplier = 1f;
 
         foreach (Buff buff in permanentBuffs)
         {
@@ -101,7 +101,7 @@ public class BuffManager : MonoBehaviour
                 if (modifier.Stat == stat &&
                     modifier.ModifierType == ModifierType.Percent)
                 {
-                    total += modifier.Value;
+                    multiplier *= (1f + modifier.Value / 100f);
                 }
             }
         }
@@ -113,12 +113,12 @@ public class BuffManager : MonoBehaviour
                 if (modifier.Stat == stat &&
                     modifier.ModifierType == ModifierType.Percent)
                 {
-                    total += modifier.Value;
+                    multiplier *= (1f + modifier.Value / 100f);
                 }
             }
         }
 
-        return total;
+        return multiplier;
     }
 
     public IReadOnlyList<Buff> GetPermanentBuffs()

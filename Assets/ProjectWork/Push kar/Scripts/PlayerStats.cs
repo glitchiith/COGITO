@@ -55,15 +55,15 @@ public class PlayerStats : MonoBehaviour
         float baseValue = GetBaseStat(stat);
 
         float flatBonus = 0f;
-        float percentBonus = 0f;
+        float percentMultiplier = 1f;
 
         if (buffManager != null)
         {
             flatBonus = buffManager.GetFlatBonus(stat);
-            percentBonus = buffManager.GetPercentBonus(stat);
+            percentMultiplier = buffManager.GetPercentMultiplier(stat);
         }
 
-        return (baseValue + flatBonus) * (1f + percentBonus / 100f);
+        return (baseValue + flatBonus) * percentMultiplier;
     }
 
     // -----------------------------
