@@ -611,7 +611,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 124957d87b1b91c48834ab221bc69fea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuffTester
-  testBuff: {fileID: 11400000, guid: 21fc4d641732382499d85db6c8a5eb3a, type: 2}
+  testBuff: {fileID: 11400000, guid: 638adbeb79260924c86a4e5e68a45879, type: 2}
   buffManager: {fileID: 1627904534}
   playerStats: {fileID: 1627904532}
 --- !u!114 &1627904534

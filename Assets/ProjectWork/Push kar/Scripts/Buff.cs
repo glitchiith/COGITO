@@ -7,6 +7,7 @@ using UnityEngine;
 )]
 public class Buff : ScriptableObject
 {
+    public string BuffId;
     public string BuffName;
 
     public BuffType BuffType;

@@ -9,14 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ecd6cd9ad31c4754a9d1f156ee5fb6a2, type: 3}
-  m_Name: TestingSpeedBuff
+  m_Script: {fileID: 11500000, guid: 9838d3094ae799143add05af6e0ffc9c, type: 3}
+  m_Name: TestingSpeed
   m_EditorClassIdentifier: Assembly-CSharp::Buff
-  BuffName: TestSpeed
+  BuffId: Test
+  BuffName: Test
   BuffType: 0
   Cost: 0
-  Duration: 5
+  Duration: 10
   Modifiers:
   - Stat: 0
     ModifierType: 0
-    Value: 20
+    Value: 10
