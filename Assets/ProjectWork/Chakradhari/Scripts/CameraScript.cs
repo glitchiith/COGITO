@@ -9,7 +9,8 @@ public class CameraScript : MonoBehaviour{
     //public float damptime = 0.5f;
     public float minCameraSize = 5f;
     public float cameraEdgeBuffer = 1f;
-    public float maxCamSpeed = 7f;
+    public float camDampTime = 7f;
+    Vector3 camVelocity;
     void Start()
     {
         offset = transform.position - player.position;    
@@ -18,7 +19,7 @@ public class CameraScript : MonoBehaviour{
     // Update is called once per frame
     void LateUpdate()
     {
-        transform.position = Vector3.MoveTowards(transform.position, player.position+offset, maxCamSpeed*Time.deltaTime);//player.position + offset;
+        transform.position = Vector3.SmoothDamp(current: transform.position, target: player.position+offset,currentVelocity: ref camVelocity, smoothTime: camDampTime);//player.position + offset;
         setRequiredSize();
     }
     Vector3 PlayerPos = new Vector3();

@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +13,7 @@ public class PlayerScript : MonoBehaviour
     public Transform legs;
     public Vector3 velocity;
     bool jump = false;
+    public float recoilShift = 0.3f;
     void Awake()
     {
         cc = GetComponent<CharacterController>();
@@ -31,6 +31,7 @@ public class PlayerScript : MonoBehaviour
     void OnPunch()
     {
         playerAnim.SetTrigger("Punch");
+        //recoil();//only to check recoil
     }
     void OnSlash()
     {
@@ -62,7 +63,8 @@ public class PlayerScript : MonoBehaviour
         }
         cc.Move(Time.deltaTime * velocity);
     }
+    public void recoil()
+    {
+        cc.Move(-recoilShift*transform.forward);
+    }
 }
-// v2 - u2 = 2as
-// v = u + at
-// s = ut + at^2/2
