@@ -3,7 +3,10 @@ using UnityEngine;
 
 public class BuffManager : MonoBehaviour
 {
+    private const int TEMPORARY_BUFF_SLOTS = 3;
+
     private readonly List<Buff> permanentBuffs = new();
+    private readonly Buff[] storedTemporaryBuffs = new Buff[TEMPORARY_BUFF_SLOTS];
     private readonly List<ActiveBuff> temporaryBuffs = new();
 
     private void Update()
@@ -11,20 +14,59 @@ public class BuffManager : MonoBehaviour
         UpdateTemporaryBuffs();
     }
 
-    public void AddBuff(Buff buff)
+    public bool AddBuff(Buff buff)
     {
         if (buff.BuffType == BuffType.Permanent)
         {
             permanentBuffs.Add(buff);
 
             Debug.Log($"[BuffManager] Permanent buff added: {buff.BuffName}");
-        }
-        else
-        {
-            temporaryBuffs.Add(new ActiveBuff(buff));
 
-            Debug.Log($"[BuffManager] Temporary buff added: {buff.BuffName} ({buff.Duration}s)");
+            return true;
         }
+
+        for (int i = 0; i < storedTemporaryBuffs.Length; i++)
+        {
+            if (storedTemporaryBuffs[i] == null)
+            {
+                storedTemporaryBuffs[i] = buff;
+
+                Debug.Log(
+                    $"[BuffManager] Stored temporary buff: {buff.BuffName} in slot {i + 1}"
+                );
+
+                return true;
+            }
+        }
+
+        Debug.Log("[BuffManager] No empty temporary buff slots available.");
+
+        return false;
+    }
+
+    public bool ActivateStoredBuff(int slot)
+    {
+        if (slot < 0 || slot >= storedTemporaryBuffs.Length)
+        {
+            return false;
+        }
+
+        Buff buff = storedTemporaryBuffs[slot];
+
+        if (buff == null)
+        {
+            return false;
+        }
+
+        storedTemporaryBuffs[slot] = null;
+
+        temporaryBuffs.Add(new ActiveBuff(buff));
+
+        Debug.Log(
+            $"[BuffManager] Activated buff: {buff.BuffName} ({buff.Duration}s)"
+        );
+
+        return true;
     }
 
     public void RemovePermanentBuff(Buff buff)
@@ -35,9 +77,38 @@ public class BuffManager : MonoBehaviour
         }
     }
 
+    public bool RemoveStoredBuff(int slot)
+    {
+        if (slot < 0 || slot >= storedTemporaryBuffs.Length)
+        {
+            return false;
+        }
+
+        if (storedTemporaryBuffs[slot] == null)
+        {
+            return false;
+        }
+
+        storedTemporaryBuffs[slot] = null;
+
+        return true;
+    }
+
+    public Buff GetStoredBuff(int slot)
+    {
+        if (slot < 0 || slot >= storedTemporaryBuffs.Length)
+        {
+            return null;
+        }
+
+        return storedTemporaryBuffs[slot];
+    }
+
     public void ResetRun()
     {
-        Debug.Log($"[BuffManager] Clearing {temporaryBuffs.Count} temporary buffs.");
+        Debug.Log(
+            $"[BuffManager] Clearing {temporaryBuffs.Count} active temporary buffs."
+        );
 
         temporaryBuffs.Clear();
     }
@@ -92,7 +163,7 @@ public class BuffManager : MonoBehaviour
 
     public float GetPercentMultiplier(StatType stat)
     {
-        float multiplier = 1f;
+        float totalPercent = 0f;
 
         foreach (Buff buff in permanentBuffs)
         {
@@ -101,7 +172,7 @@ public class BuffManager : MonoBehaviour
                 if (modifier.Stat == stat &&
                     modifier.ModifierType == ModifierType.Percent)
                 {
-                    multiplier *= (1f + modifier.Value / 100f);
+                    totalPercent += modifier.Value;
                 }
             }
         }
@@ -113,12 +184,12 @@ public class BuffManager : MonoBehaviour
                 if (modifier.Stat == stat &&
                     modifier.ModifierType == ModifierType.Percent)
                 {
-                    multiplier *= (1f + modifier.Value / 100f);
+                    totalPercent += modifier.Value;
                 }
             }
         }
 
-        return multiplier;
+        return 1f + totalPercent / 100f;
     }
 
     public IReadOnlyList<Buff> GetPermanentBuffs()
@@ -131,8 +202,18 @@ public class BuffManager : MonoBehaviour
         return temporaryBuffs;
     }
 
-    [ContextMenu("Print Active Buffs")]
-    public void PrintActiveBuffs()
+    public IReadOnlyList<Buff> GetStoredTemporaryBuffs()
+    {
+        return storedTemporaryBuffs;
+    }
+
+    public bool HasPermanentBuff(Buff buff)
+    {
+        return permanentBuffs.Contains(buff);
+    }
+
+    [ContextMenu("Print Buffs")]
+    public void PrintBuffs()
     {
         Debug.Log("===== Permanent Buffs =====");
 
@@ -141,7 +222,19 @@ public class BuffManager : MonoBehaviour
             Debug.Log(buff.BuffName);
         }
 
-        Debug.Log("===== Temporary Buffs =====");
+        Debug.Log("===== Stored Temporary Buffs =====");
+
+        for (int i = 0; i < storedTemporaryBuffs.Length; i++)
+        {
+            string buffName =
+                storedTemporaryBuffs[i] == null
+                ? "Empty"
+                : storedTemporaryBuffs[i].BuffName;
+
+            Debug.Log($"Slot {i + 1}: {buffName}");
+        }
+
+        Debug.Log("===== Active Temporary Buffs =====");
 
         foreach (ActiveBuff buff in temporaryBuffs)
         {
@@ -149,10 +242,5 @@ public class BuffManager : MonoBehaviour
                 $"{buff.Buff.BuffName} ({buff.RemainingTime:F1}s)"
             );
         }
-    }
-
-    public bool HasPermanentBuff(Buff buff)
-    {
-        return permanentBuffs.Contains(buff);
     }
 }
