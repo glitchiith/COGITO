@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(Animator))]
 public class PlayerScript : MonoBehaviour
 {
     CharacterController cc;
@@ -14,7 +15,7 @@ public class PlayerScript : MonoBehaviour
     public Vector3 velocity;
     bool jump = false;
     public float recoilShift = 0.3f;
-    void Awake()
+    void Start()
     {
         cc = GetComponent<CharacterController>();
         playerAnim = GetComponent<Animator>();
@@ -31,11 +32,15 @@ public class PlayerScript : MonoBehaviour
     void OnPunch()
     {
         playerAnim.SetTrigger("Punch");
-        //recoil();//only to check recoil
+        recoil();//only to check recoil
     }
     void OnSlash()
     {
         playerAnim.SetTrigger("Slash");
+    }
+    void OnDash()
+    {
+        playerAnim.SetTrigger("Dash");
     }
     void OnJump()
     {
@@ -61,10 +66,11 @@ public class PlayerScript : MonoBehaviour
             velocity.y += jumpSpeed;
             jump = false;
         }
-        cc.Move(Time.deltaTime * velocity);
+        cc.Move( Time.deltaTime* velocity);
     }
     public void recoil()
     {
         cc.Move(-recoilShift*transform.forward);
     }
+
 }
