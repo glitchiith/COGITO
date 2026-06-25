@@ -11,6 +11,7 @@ public class CameraScript : MonoBehaviour{
     public float cameraEdgeBuffer = 1f;
     public float camDampTime = 7f;
     Vector3 camVelocity;
+    float orthographicSizeVelocity = 0f;
     void Start()
     {
         offset = transform.position - player.position;    
@@ -27,11 +28,12 @@ public class CameraScript : MonoBehaviour{
     {
         float size = minCameraSize-cameraEdgeBuffer;
         //player position in local Coordinates of camera
+        //other items like enemies can also be added here so the camera adjusts to view them
         PlayerPos = transform.InverseTransformPoint(player.position);
         // for orthographic camera
         size = Math.Max(size, Math.Abs(PlayerPos.y));
         size = Math.Max(size, Math.Abs(PlayerPos.x)/Camera.main.aspect);
-        Camera.main.orthographicSize = size + cameraEdgeBuffer;
+        Camera.main.orthographicSize = Mathf.SmoothDamp(Camera.main.orthographicSize,size + cameraEdgeBuffer, ref orthographicSizeVelocity, camDampTime);
     }
 
 }

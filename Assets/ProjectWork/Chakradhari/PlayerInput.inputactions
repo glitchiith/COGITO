@@ -110,6 +110,17 @@
                 },
                 {
                     "name": "",
+                    "id": "bb4be22b-a5db-49d4-9c01-0857a8e62a33",
+                    "path": "<Joystick>/stick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "a4c0e166-173f-49fc-b5e4-d877cf534b00",
                     "path": "<Keyboard>/space",
                     "interactions": "",
