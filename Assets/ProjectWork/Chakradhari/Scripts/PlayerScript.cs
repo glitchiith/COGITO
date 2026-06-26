@@ -6,10 +6,13 @@ public class PlayerScript : MonoBehaviour
 {
     //Player Control variables -----------------------
     // current velocity of the player
-    public Vector3 velocity;
+    Vector3 velocity;
+    public Vector3 forward = Vector3.forward;
+    Vector3 right;
     CharacterController cc;
     //max spped of the player
-    public float speed = 10f;
+    public float normalSpeed = 10f;
+    float _speed = 0f;
     // input provided by the player
     Vector2 moveInput;
     public float jumpHeight = 1f;
@@ -23,15 +26,21 @@ public class PlayerScript : MonoBehaviour
     //recoil ? -> to be made
     public float recoilShift = 0.3f;
     Animator playerAnim;
+    //Buff --------------
+    BuffManager buffManager;
+    public Buff testBuff;
     void Start()
     {
-        //just for testing
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        //----
         cc = GetComponent<CharacterController>();
         playerAnim = GetComponent<Animator>();
+        buffManager = GetComponent<BuffManager>();
+
+        _speed = normalSpeed;
+        forward = forward.normalized;
+        right = Vector3.Cross(Vector3.up, forward);
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
+        targetRotation = Vector3.forward;
+        buffManager.AddBuff(testBuff);
     }
     // All player inputs from input system
     void OnMove(InputValue input)
@@ -39,7 +48,7 @@ public class PlayerScript : MonoBehaviour
         moveInput = input.Get<Vector2>();
         if (moveInput != Vector2.zero)
         {
-            targetRotation = new Vector3(moveInput.x, 0, moveInput.y);
+            targetRotation = right * moveInput.x + moveInput.y * forward;
         }
     }
     void OnPunch()
@@ -62,15 +71,40 @@ public class PlayerScript : MonoBehaviour
             jump = true;
         }
     }
+    void OnBuff1()
+    {
+        print("Should Activate " + buffManager.GetStoredBuff(0).BuffId);
+        buffManager.ActivateStoredBuff(0);
+        updateStats();
+    }
+    void OnBuff2()
+    {
+        print("Should Activate " + buffManager.GetStoredBuff(1).BuffId);
+        buffManager.ActivateStoredBuff(1);
+        updateStats();
+    }
+    void OnBuff3()
+    {
+        print("Should Activate " + buffManager.GetStoredBuff(2).BuffId);
+        buffManager.ActivateStoredBuff(2);
+        updateStats();
+    }
     //--------------------------------------
     void Update()
     {
-        currentRotation = Vector3.MoveTowards(currentRotation, targetRotation, maxRotationSpeed*Time.deltaTime); 
+        //buff check if any expired----------
+        bool ifAnyExpired = buffManager.UpdateTemporaryBuffs();
+        if (ifAnyExpired)
+        {
+            updateStats();
+        }
+        //-----------------------------------
+        currentRotation = Vector3.MoveTowards(currentRotation, targetRotation, maxRotationSpeed * Time.deltaTime);
         transform.rotation = Quaternion.LookRotation(currentRotation, Vector3.up);
-        velocity = speed * (Vector3.forward * moveInput.y + Vector3.right * moveInput.x) + velocity.y * transform.up;
+        velocity = _speed * (forward * moveInput.y + right * moveInput.x) + velocity.y * transform.up;
         if (!cc.isGrounded)
         {
-            velocity -= 9.8f*Time.deltaTime*transform.up;
+            velocity -= 9.8f * Time.deltaTime * transform.up;
         }
         else
         {
@@ -81,11 +115,20 @@ public class PlayerScript : MonoBehaviour
             velocity.y += jumpSpeed;
             jump = false;
         }
-        cc.Move( Time.deltaTime* velocity);
+        cc.Move(Time.deltaTime * velocity);
     }
     public void recoil()//to be updated
     {
-        cc.Move(-recoilShift*transform.forward);
+        cc.Move(-recoilShift * transform.forward);
     }
-
+    void updateStats()
+    {
+        print("Before speed " + _speed);
+        _speed = normalSpeed*buffManager.GetPercentMultiplier(StatType.Speed);   
+        print("after speed " + _speed);
+    }
+    void resetSpeed()
+    {
+        _speed = normalSpeed;
+    }
 }
