@@ -9,10 +9,6 @@ public class BuffManager : MonoBehaviour
     private readonly Buff[] storedTemporaryBuffs = new Buff[TEMPORARY_BUFF_SLOTS];
     private readonly List<ActiveBuff> temporaryBuffs = new();
 
-    private void Update()
-    {
-        UpdateTemporaryBuffs();
-    }
 
     public bool AddBuff(Buff buff)
     {
@@ -113,20 +109,30 @@ public class BuffManager : MonoBehaviour
         temporaryBuffs.Clear();
     }
 
-    private void UpdateTemporaryBuffs()
+    public bool UpdateTemporaryBuffs()
     {
+        int expired = 0;
         for (int i = temporaryBuffs.Count - 1; i >= 0; i--)
         {
             temporaryBuffs[i].RemainingTime -= Time.deltaTime;
 
             if (temporaryBuffs[i].RemainingTime <= 0f)
             {
+                expired++;
                 Debug.Log(
                     $"[BuffManager] Buff expired: {temporaryBuffs[i].Buff.BuffName}"
                 );
 
                 temporaryBuffs.RemoveAt(i);
             }
+        }
+        if (expired > 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 
