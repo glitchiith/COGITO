@@ -1,7 +1,12 @@
+//using System.Linq;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Networking;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(HealthScript))]
+[RequireComponent(typeof(BuffManager))]
 public class PlayerScript : MonoBehaviour
 {
     //Player Control variables -----------------------
@@ -14,6 +19,7 @@ public class PlayerScript : MonoBehaviour
     public float normalSpeed = 10f;
     float _speed = 0f;
     // input provided by the player
+    bool takeInput = false;
     Vector2 moveInput;
     public float jumpHeight = 1f;
     //rotation varibales
@@ -27,67 +33,92 @@ public class PlayerScript : MonoBehaviour
     public float recoilShift = 0.3f;
     Animator playerAnim;
     //Buff --------------
-    BuffManager buffManager;
+    public BuffManager buffManager;
     public Buff testBuff;
+    //Health
+    HealthScript healthScript;
+    //UI -----------
+    public PlayerUIScript playerUIScript;
     void Start()
     {
         cc = GetComponent<CharacterController>();
         playerAnim = GetComponent<Animator>();
         buffManager = GetComponent<BuffManager>();
+        healthScript = GetComponent<HealthScript>();
 
         _speed = normalSpeed;
         forward = forward.normalized;
         right = Vector3.Cross(Vector3.up, forward);
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
         targetRotation = Vector3.forward;
-        buffManager.AddBuff(testBuff);
+        //buffManager.AddBuff(testBuff);
+        UpdateUI();
     }
+    
     // All player inputs from input system
     void OnMove(InputValue input)
     {
-        moveInput = input.Get<Vector2>();
-        if (moveInput != Vector2.zero)
+        if (takeInput)
         {
-            targetRotation = right * moveInput.x + moveInput.y * forward;
+            moveInput = input.Get<Vector2>();
+            if (moveInput != Vector2.zero)
+            {
+                targetRotation = right * moveInput.x + moveInput.y * forward;
+            }
         }
     }
     void OnPunch()
     {
-        playerAnim.SetTrigger("Punch");
-        recoil();//only to check recoil
+        if (takeInput)
+        {
+            playerAnim.SetTrigger("Punch");
+            recoil();//only to check recoil
+        }
     }
     void OnSlash()
     {
-        playerAnim.SetTrigger("Slash");
+        if (takeInput)
+        {
+            playerAnim.SetTrigger("Slash");
+        }
     }
     void OnDash()
     {
-        playerAnim.SetTrigger("Dash");
+        if (takeInput)
+        {
+            playerAnim.SetTrigger("Dash");
+        }
     }
     void OnJump()
     {
-        if (cc.isGrounded)
+        if (cc.isGrounded && takeInput)
         {
             jump = true;
         }
     }
     void OnBuff1()
     {
-        print("Should Activate " + buffManager.GetStoredBuff(0).BuffId);
-        buffManager.ActivateStoredBuff(0);
-        updateStats();
+        if (takeInput)
+        {
+            buffManager.ActivateStoredBuff(0);
+            updateStats();
+        }
     }
     void OnBuff2()
     {
-        print("Should Activate " + buffManager.GetStoredBuff(1).BuffId);
-        buffManager.ActivateStoredBuff(1);
-        updateStats();
+        if (takeInput)
+        {
+            buffManager.ActivateStoredBuff(1);
+            updateStats();
+        }
     }
     void OnBuff3()
     {
-        print("Should Activate " + buffManager.GetStoredBuff(2).BuffId);
-        buffManager.ActivateStoredBuff(2);
-        updateStats();
+        if (takeInput)
+        {
+            buffManager.ActivateStoredBuff(2);
+            updateStats();
+        }
     }
     //--------------------------------------
     void Update()
@@ -123,12 +154,26 @@ public class PlayerScript : MonoBehaviour
     }
     void updateStats()
     {
-        print("Before speed " + _speed);
-        _speed = normalSpeed*buffManager.GetPercentMultiplier(StatType.Speed);   
-        print("after speed " + _speed);
+        _speed = normalSpeed * buffManager.GetPercentMultiplier(StatType.Speed) + buffManager.GetFlatBonus(StatType.Speed);
+        float finalHealth = HealthScript.normalHealth * buffManager.GetPercentMultiplier(StatType.Health) + buffManager.GetFlatBonus(StatType.Health);
+        //print("Health set to" + finalHealth);
+        healthScript.SetMaxHealth(finalHealth);
+        playerUIScript.updateUI(buffManager.GetStoredTemporaryBuffs(), _speed);
     }
-    void resetSpeed()
+    public void UpdateUI()
     {
-        _speed = normalSpeed;
+        playerUIScript.updateUI(buffManager.GetStoredTemporaryBuffs(), _speed);
+    }
+    public void SetInputActive(bool toStatus)
+    {
+        if (toStatus == takeInput)
+        {
+            Debug.Log("Invalid final state" + toStatus);
+        }
+        else
+        {
+            takeInput = toStatus;
+        }
+
     }
 }

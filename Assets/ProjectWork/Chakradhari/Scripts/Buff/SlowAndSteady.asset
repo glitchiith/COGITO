@@ -10,14 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9838d3094ae799143add05af6e0ffc9c, type: 3}
-  m_Name: FirsrBuff
+  m_Name: SlowAndSteady
   m_EditorClassIdentifier: Assembly-CSharp::Buff
-  BuffId: 1
-  BuffName: Speed 1
+  BuffId: 2
+  BuffName: Slow and Steady
   BuffType: 0
   Cost: 20
-  Duration: 60
+  Duration: 20
   Modifiers:
   - Stat: 0
     ModifierType: 1
-    Value: 100
+    Value: -20
+  - Stat: 2
+    ModifierType: 1
+    Value: 20
