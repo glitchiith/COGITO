@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PG_StoreUI : MonoBehaviour
 {
@@ -9,15 +8,13 @@ public class PG_StoreUI : MonoBehaviour
     private Buff[] displayBuffs = new Buff[3];
 
     [Header("UI")]
-    public Text[] buffButtonText;
+    public BuffCardUI[] cards;
 
     [Header("References")]
     public PlayerScript playerScript;
 
     public void BuffButtonClicked(int index)
     {
-
-        Debug.Log("Button " + index + " clicked");
         Buff buff = displayBuffs[index];
 
         if (buff == null)
@@ -35,34 +32,48 @@ public class PG_StoreUI : MonoBehaviour
 
         playerScript.UpdateUI();
 
+        // Clear the purchased slot before rerolling
+        displayBuffs[index] = null;
+
         AssignSingleBuff(index);
     }
 
     public void AssignBuffs()
     {
+        Debug.Log("Assigning shop...");
+
         for (int i = 0; i < displayBuffs.Length; i++)
         {
+            displayBuffs[i] = null;
             AssignSingleBuff(i);
+
+            int index = i;
+
+            cards[i].buyButton.onClick.RemoveAllListeners();
+            cards[i].buyButton.onClick.AddListener(() => BuffButtonClicked(index));
+
+            Debug.Log($"Assigned listener to card {index}");
         }
     }
 
     private void AssignSingleBuff(int slot)
     {
-        while (true)
+        int attempts = 0;
+
+        while (attempts < 100)
         {
+            attempts++;
+
             Buff candidate = buffs[Random.Range(0, buffs.Length)];
 
-            Debug.Log("Trying " + candidate.BuffName);
-
-            // Don't show permanent buffs already owned
+            // Don't show owned permanent buffs
             if (candidate.BuffType == BuffType.Permanent &&
                 playerScript.buffManager.HasPermanentBuff(candidate))
             {
-                Debug.Log("Already owned. Trying again...");
                 continue;
             }
 
-            // Don't show duplicate buffs in the shop
+            // Don't show duplicates
             bool duplicate = false;
 
             for (int i = 0; i < displayBuffs.Length; i++)
@@ -78,18 +89,15 @@ public class PG_StoreUI : MonoBehaviour
             }
 
             if (duplicate)
-            {
-                Debug.Log("Already in the shop. Trying again...");
                 continue;
-            }
 
             displayBuffs[slot] = candidate;
-            buffButtonText[slot].text = candidate.BuffName;
-
-            Debug.Log("Assigned " + candidate.BuffName + " to slot " + slot);
+            cards[slot].SetBuff(candidate);
 
             return;
         }
+
+        Debug.LogWarning("No valid buff found for slot " + slot);
     }
 
     public void StoreUI(bool show)
@@ -98,9 +106,7 @@ public class PG_StoreUI : MonoBehaviour
         gameObject.SetActive(show);
 
         if (show)
-        {
             AssignBuffs();
-        }
     }
 
     public void Reroll()
