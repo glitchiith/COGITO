@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9838d3094ae799143add05af6e0ffc9c, type: 3}
   m_Name: TestingSpeed
   m_EditorClassIdentifier: Assembly-CSharp::Buff
-  BuffId: Test
-  BuffName: Test
+  BuffId: Test-1
+  BuffName: Test-Speed
   BuffType: 0
   Cost: 0
   Duration: 10
   Modifiers:
   - Stat: 0
     ModifierType: 0
-    Value: 10
+    Value: 20

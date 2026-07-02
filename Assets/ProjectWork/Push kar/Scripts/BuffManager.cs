@@ -14,10 +14,14 @@ public class BuffManager : MonoBehaviour
     {
         if (buff.BuffType == BuffType.Permanent)
         {
+            if (permanentBuffs.Contains(buff))
+            {
+                Debug.Log("Already own this buff.");
+                return false;
+            }
+
             permanentBuffs.Add(buff);
-
             Debug.Log($"[BuffManager] Permanent buff added: {buff.BuffName}");
-
             return true;
         }
 
