@@ -12,7 +12,9 @@ public class PG_StoreUI : MonoBehaviour
 
     [Header("References")]
     public PlayerScript playerScript;
-
+    
+    [Header("Costs")]
+    public int rerollCost = 10; 
     public void BuffButtonClicked(int index)
     {
         Buff buff = displayBuffs[index];
@@ -20,10 +22,13 @@ public class PG_StoreUI : MonoBehaviour
         if (buff == null)
             return;
 
-        // if (!playerScript.resourceManager.CanAfford(buff.Cost))
-        //     return;
+        if (!playerScript.resourceManager.CanAfford(buff.Cost))
+        {
+            Debug.Log("[Shop] Not enough scrap!");
+            return;
+        }
 
-        // playerScript.resourceManager.Spend(buff.Cost);
+        playerScript.resourceManager.SpendScrap(buff.Cost);
 
         bool added = playerScript.buffManager.AddBuff(buff);
 
@@ -111,10 +116,13 @@ public class PG_StoreUI : MonoBehaviour
 
     public void Reroll()
     {
-        // if (!playerScript.resourceManager.CanAfford(rerollCost))
-        //     return;
+        if (!playerScript.resourceManager.CanAfford(rerollCost))
+        {
+            Debug.Log("[Shop] Not enough scrap to reroll!");
+            return;
+        }
 
-        // playerScript.resourceManager.Spend(rerollCost);
+        playerScript.resourceManager.SpendScrap(rerollCost);
 
         for (int i = 0; i < displayBuffs.Length; i++)
         {

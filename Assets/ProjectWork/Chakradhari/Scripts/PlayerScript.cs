@@ -37,6 +37,8 @@ public class PlayerScript : MonoBehaviour
     HealthScript healthScript;
     //UI -----------
     public PlayerUIScript playerUIScript;
+    // Resources
+    public ResourceManager resourceManager;
     void Start()
     {
         cc = GetComponent<CharacterController>();
