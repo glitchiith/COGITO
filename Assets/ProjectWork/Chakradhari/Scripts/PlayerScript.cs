@@ -1,8 +1,6 @@
 //using System.Linq;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Networking;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(HealthScript))]
@@ -12,8 +10,9 @@ public class PlayerScript : MonoBehaviour
     //Player Control variables -----------------------
     // current velocity of the player
     Vector3 velocity;
-    public Vector3 forward = Vector3.forward;
-    Vector3 right;
+    public float turnSpeed = 6f;
+    //public Vector3 forward = Vector3.forward;
+    //Vector3 right;
     CharacterController cc;
     //max spped of the player
     public float normalSpeed = 10f;
@@ -23,8 +22,7 @@ public class PlayerScript : MonoBehaviour
     Vector2 moveInput;
     public float jumpHeight = 1f;
     //rotation varibales
-    Vector3 targetRotation;
-    Vector3 currentRotation;
+    Quaternion targetRotation;
     public float maxRotationSpeed;
     //Jump variables ------------------ 
     float jumpSpeed;
@@ -46,25 +44,19 @@ public class PlayerScript : MonoBehaviour
         buffManager = GetComponent<BuffManager>();
         healthScript = GetComponent<HealthScript>();
 
-        _speed = normalSpeed;
-        forward = forward.normalized;
-        right = Vector3.Cross(Vector3.up, forward);
+        _speed = 0;//normalSpeed;
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
-        targetRotation = Vector3.forward;
-        //buffManager.AddBuff(testBuff);
         UpdateUI();
     }
-    
+
     // All player inputs from input system
     void OnMove(InputValue input)
     {
         if (takeInput)
         {
             moveInput = input.Get<Vector2>();
-            if (moveInput != Vector2.zero)
-            {
-                targetRotation = right * moveInput.x + moveInput.y * forward;
-            }
+            _speed = normalSpeed * moveInput.y;
+
         }
     }
     void OnPunch()
@@ -130,9 +122,8 @@ public class PlayerScript : MonoBehaviour
             updateStats();
         }
         //-----------------------------------
-        currentRotation = Vector3.MoveTowards(currentRotation, targetRotation, maxRotationSpeed * Time.deltaTime);
-        transform.rotation = Quaternion.LookRotation(currentRotation, Vector3.up);
-        velocity = _speed * (forward * moveInput.y + right * moveInput.x) + velocity.y * transform.up;
+        transform.RotateAround(transform.position, transform.up, turnSpeed*moveInput.x*Time.deltaTime);
+        velocity = _speed * transform.forward/* moveInput.y + right * moveInput.x)*/ + velocity.y * transform.up;
         if (!cc.isGrounded)
         {
             velocity -= 9.8f * Time.deltaTime * transform.up;

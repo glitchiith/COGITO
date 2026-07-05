@@ -20,7 +20,7 @@ public class CameraScript : MonoBehaviour{
     // Update is called once per frame
     void LateUpdate()
     {
-        transform.position = Vector3.SmoothDamp(current: transform.position, target: player.position+offset,currentVelocity: ref camVelocity, smoothTime: camDampTime);//player.position + offset;
+        //transform.position = Vector3.SmoothDamp(current: transform.position, target: player.position+offset,currentVelocity: ref camVelocity, smoothTime: camDampTime);//player.position + offset;
         setRequiredSize();
     }
     Vector3 PlayerPos = new Vector3();
