@@ -2203,6 +2203,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0247fcfdd9128a548b548ded5a740642, type: 2}
   - {fileID: 11400000, guid: 638adbeb79260924c86a4e5e68a45879, type: 2}
   - {fileID: 11400000, guid: b75db63561a04fe4da3acc96a428189d, type: 2}
+  - {fileID: 11400000, guid: 059f15b0f36e9e34ea0cd8b7d2bc6130, type: 2}
   cards:
   - {fileID: 796376969}
   - {fileID: 42255476}
@@ -3833,7 +3834,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b550e602cef889e05a94593c5267e885, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
-  forward: {x: 0, y: 0, z: 1}
+  turnSpeed: 6
   normalSpeed: 10
   jumpHeight: 1
   maxRotationSpeed: 0
