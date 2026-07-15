@@ -1,4 +1,5 @@
 //using System.Linq;
+//using System.Resources;
 using UnityEngine;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
@@ -18,7 +19,7 @@ public class PlayerScript : MonoBehaviour
     public float normalSpeed = 10f;
     float _speed = 0f;
     // input provided by the player
-    bool takeInput = false;
+    bool takeInput = true;
     Vector2 moveInput;
     public float jumpHeight = 1f;
     //rotation varibales
@@ -38,7 +39,7 @@ public class PlayerScript : MonoBehaviour
     //UI -----------
     public PlayerUIScript playerUIScript;
     // Resources
-    public ResourceManager resourceManager;
+    //public ResourceManager resourceManager;
     void Start()
     {
         cc = GetComponent<CharacterController>();
