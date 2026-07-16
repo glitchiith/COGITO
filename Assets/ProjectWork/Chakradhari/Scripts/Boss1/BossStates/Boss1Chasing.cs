@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class Boss1Chasing : BaseBoss1State
 {
+    float timer = 0f;
+    public Boss1Chasing()
+    {
+        state = State.Chase;
+    }
     public override void EnterState(Boss1Script bs)
     {
 
@@ -10,11 +15,15 @@ public class Boss1Chasing : BaseBoss1State
 
     public override void UpdateState(Boss1Script bs)
     {
-        //Debug.Log(Vector3.Distance(bs.transform.position, bs.player.position));
+        timer += Time.deltaTime;
+        if (timer > bs.maxChaseTime)
+        {
+            bs.ChangeState();
+        }
         if (Vector3.Distance(bs.player.position, bs.transform.position) < bs.stoppingDistance)
         {
             bs.SetDestination(bs.transform.position);
-            bs.ChangeState(bs.laserState);
+            bs.ChangeState();
         }
         else if (Vector3.Distance(bs.player.position, bs.transform.position) > bs.maxDistanceBeforeStart)
         {
@@ -30,7 +39,6 @@ public class Boss1Chasing : BaseBoss1State
 
     public override void ExitState(Boss1Script bs)
     {
+        timer = 0f;
     }
-
-
 }

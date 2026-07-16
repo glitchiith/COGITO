@@ -2,6 +2,7 @@
 //using System.Resources;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(HealthScript))]
@@ -39,7 +40,7 @@ public class PlayerScript : MonoBehaviour
     //UI -----------
     public PlayerUIScript playerUIScript;
     // Resources
-    //public ResourceManager resourceManager;
+    public ResourceManager resourceManager;
     void Start()
     {
         cc = GetComponent<CharacterController>();
