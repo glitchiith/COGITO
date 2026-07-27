@@ -5,7 +5,7 @@ public class Boss1Chasing : BaseBoss1State
     float timer = 0f;
     public Boss1Chasing()
     {
-        state = State.Chase;
+        state = Boss1State.Chase;
     }
     public override void EnterState(Boss1Script bs)
     {

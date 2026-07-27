@@ -4,7 +4,7 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
 {
     public Boss1Rolling()
     {
-        state = State.Roll;
+        state = Boss1State.Roll;
     }
     private static readonly int RollingHash = Animator.StringToHash("Rolling");
     float timer = 0f;

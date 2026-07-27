@@ -1,0 +1,35 @@
+using UnityEngine;
+
+public class NormalState : BasePlayerState
+{
+    public NormalState()
+    {
+        state = PlayerState.NormalMoving;
+    }
+    public override void EnterState(PlayerScript ps)
+    {
+        base.EnterState(ps);
+    }
+    public override void UpdateState(PlayerScript ps)
+    {
+        ps.transform.RotateAround(ps.transform.position, ps.transform.up, ps.turnSpeed*ps.moveInput.x*Time.deltaTime);
+        ps.velocity = ps._speed * ps.transform.forward/* moveInput.y + right * moveInput.x)*/ + ps.velocity.y * ps.transform.up;
+        if (!ps.cc.isGrounded)
+        {
+            ps.velocity -= 9.8f * Time.deltaTime * ps.transform.up;
+        }
+        else
+        {
+            ps.velocity.y = -0.1f;
+        }
+        if (ps.jump)
+        {
+            ps.velocity.y += ps.jumpSpeed;
+            ps.jump = false;
+        }
+        ps.cc.Move(Time.deltaTime * ps.velocity);
+    }
+    public override void ExitState(PlayerScript ps)
+    {
+    }
+}

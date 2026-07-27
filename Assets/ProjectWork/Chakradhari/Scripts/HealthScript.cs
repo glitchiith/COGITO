@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class HealthScript : MonoBehaviour
 {
+    public PlayerScript ps;
     float _maxHealth = 100f;
     public const float normalHealth = 100f;
     public Slider healthBar;
@@ -20,6 +21,7 @@ public class HealthScript : MonoBehaviour
     }
     public void TakeDamage(float damage)
     {
+        ps.playerAnim.SetTrigger("Hit");
         targetHealth -= damage;
         if (targetHealth < 0)
         {

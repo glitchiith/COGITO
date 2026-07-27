@@ -4,7 +4,7 @@ public class Boss1Idle : BaseBoss1State
 {
     public Boss1Idle()
     {
-        state = State.Idle;
+        state = Boss1State.Idle;
     }
     float timer = 0f;
     public override void EnterState(Boss1Script bs)

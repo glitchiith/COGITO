@@ -4,7 +4,7 @@ using UnityEngine;
 public class Boss1Script : MonoBehaviour
 {
     public float speed;
-    public const float accelerationDueToGravity = -500f;
+    public float accelerationDueToGravity = -9.8f;
     //public NavMeshAgent agent;
     public Transform player;
     public float maxDistanceBeforeStart;
@@ -41,13 +41,13 @@ public class Boss1Script : MonoBehaviour
     public int rollReflectLayer;
     [Header("Slam State")]
     public float slamUpwardVelocity = 100;
-
+    public float delayToAppearSlam = 2f;
     void Awake()
     {
         lr = GetComponent<LineRenderer>();
         cc = GetComponent<CharacterController>();
         lr.enabled = false;
-        currentState = idleState;
+        currentState = slamState;
         currentState.EnterState(this);
         speed = maxSpeed;
     }
@@ -62,6 +62,10 @@ public class Boss1Script : MonoBehaviour
         float y = velocity.y;
         velocity = newVelocity.normalized * speed;
         velocity.y = y;
+    }
+    public void SetPosition(Vector3 pos)
+    {
+        cc.Move(pos + (transform.position.y-pos.y) * Vector3.up - transform.position);
     }
     public void AddUpwardImpulse(float vy)
     {
@@ -99,6 +103,7 @@ public class Boss1Script : MonoBehaviour
     }
     public void ChangeState(BaseBoss1State nextState = null)
     {
+        Debug.Log("Changin State");
         if (nextState != null)
         {
             currentState.ExitState(this);
@@ -107,7 +112,7 @@ public class Boss1Script : MonoBehaviour
         else
         {
             currentState.ExitState(this);
-            if (currentState.state == State.Chase)
+            if (currentState.state == Boss1State.Chase)
             {
                 if (Random.value > 0.5f)
                 {
@@ -119,6 +124,11 @@ public class Boss1Script : MonoBehaviour
                     Debug.Log("Choosing Laser");
                     laserState.EnterState(this);
                 }
+            }
+            else if (currentState.state == Boss1State.Slam)
+            {
+                Debug.Log("Choosing Laser");
+                laserState.EnterState(this);
             }
             else
             {
@@ -145,7 +155,7 @@ public class Boss1Script : MonoBehaviour
             {
                 hs.TakeDamage(laserDamage);
             }
-            Invoke(nameof(StopLaser), laserLifetime);
+            //Invoke(nameof(StopLaser), laserLifetime);
             return true;
         }
         return false;

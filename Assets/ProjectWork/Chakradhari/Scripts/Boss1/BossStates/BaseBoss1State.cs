@@ -1,4 +1,4 @@
-public enum State
+public enum Boss1State
 {
     Idle = 0,
     Roll,
@@ -9,7 +9,7 @@ public enum State
 
 public abstract class BaseBoss1State
 {
-    public State state
+    public Boss1State state
     {
         get;
         protected set;
