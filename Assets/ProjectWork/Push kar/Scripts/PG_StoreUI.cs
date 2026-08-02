@@ -114,6 +114,12 @@ public class PG_StoreUI : MonoBehaviour
             AssignBuffs();
     }
 
+    // In PG_StoreUI.cs
+    public void CloseShop()
+    {
+        StoreUI(false);  
+    }
+
     public void Reroll()
     {
         if (!playerScript.resourceManager.CanAfford(rerollCost))

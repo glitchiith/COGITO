@@ -29,10 +29,4 @@ public class ResourceManager : MonoBehaviour
         Debug.Log($"[ScrapManager] Spent {cost} scrap. Remaining: {currentScrap}");
         return true;
     }
-
-    void Update()
-{
-    if (Input.GetKeyDown(KeyCode.G))
-        GainScrap(50);
-}
 }

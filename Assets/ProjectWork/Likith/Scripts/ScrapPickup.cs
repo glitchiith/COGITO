@@ -3,18 +3,18 @@ using UnityEngine;
 public class ScrapPickup : MonoBehaviour
 {
     [SerializeField] private int scrapValue = 10;
-    private ScrapManager scrapManager;
+    private ResourceManager ResourceManager;
 
     void Start()
     {
-        scrapManager = Object.FindFirstObjectByType<ScrapManager>();
+        ResourceManager = Object.FindFirstObjectByType<ResourceManager>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            scrapManager.GainScrap(scrapValue);
+            ResourceManager.GainScrap(scrapValue);
             Destroy(gameObject);
         }
     }
