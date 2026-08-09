@@ -26,7 +26,7 @@ public class Boss1Script : MonoBehaviour
     public BaseBoss1State slamState = new Boss1Slam();
     // LaserState
     [Header("Laser Settings")]
-    public float laserAttackDelay = 5f;
+    public float maxLaserAttackDelay = 5f;
     public float laserLifetime = 2f;
     public GameObject laserGunJoint;
     public float laserRotateSpeed = 10f;
@@ -40,14 +40,15 @@ public class Boss1Script : MonoBehaviour
     public float rollTime;
     public int rollReflectLayer;
     [Header("Slam State")]
-    public float slamUpwardVelocity = 100;
-    public float delayToAppearSlam = 2f;
+    public float minSlamUpwardVelocity = 100;
+    public float maxSlamUpwardVelocity = 200;
+    //public float delayToAppearSlam = 2f;
     void Awake()
     {
         lr = GetComponent<LineRenderer>();
         cc = GetComponent<CharacterController>();
         lr.enabled = false;
-        currentState = slamState;
+        currentState = chasingState;
         currentState.EnterState(this);
         speed = maxSpeed;
     }
@@ -65,7 +66,7 @@ public class Boss1Script : MonoBehaviour
     }
     public void SetPosition(Vector3 pos)
     {
-        cc.Move(pos + (transform.position.y-pos.y) * Vector3.up - transform.position);
+        cc.Move(pos + (transform.position.y - pos.y) * Vector3.up - transform.position);
     }
     public void AddUpwardImpulse(float vy)
     {
@@ -103,7 +104,7 @@ public class Boss1Script : MonoBehaviour
     }
     public void ChangeState(BaseBoss1State nextState = null)
     {
-        Debug.Log("Changin State");
+        Debug.Log("[Boss1Script]Changin State");
         if (nextState != null)
         {
             currentState.ExitState(this);
@@ -114,21 +115,35 @@ public class Boss1Script : MonoBehaviour
             currentState.ExitState(this);
             if (currentState.state == Boss1State.Chase)
             {
-                if (Random.value > 0.5f)
+                float rand = Random.value;
+                if (rand < 0.3f)
                 {
-                    Debug.Log("Choosing slam");
+                    Debug.Log("[Boss1Script]Choosing slam");
                     slamState.EnterState(this);
+                }
+                else if(rand  < 0.7f)
+                {
+                    Debug.Log("[Boss1Script]Choosing Laser");
+                    laserState.EnterState(this);
                 }
                 else
                 {
-                    Debug.Log("Choosing Laser");
-                    laserState.EnterState(this);
+                    Debug.Log("[Boss1Script]Choosing Roll");
+                    rollingState.EnterState(this);
                 }
             }
             else if (currentState.state == Boss1State.Slam)
             {
-                Debug.Log("Choosing Laser");
-                laserState.EnterState(this);
+                if (Random.value > 0.5f)
+                {
+                    Debug.Log("Choosing Laser");
+                    laserState.EnterState(this);
+                }
+                else
+                {
+                    
+                    rollingState.EnterState(this);
+                }
             }
             else
             {
@@ -170,6 +185,13 @@ public class Boss1Script : MonoBehaviour
         if (currentState is IBoss1Trigger bt)
         {
             bt.OnBossCollide(hit, this);
+        }
+    }
+    void OnTriggerEnter(Collider other)
+    {
+        if (currentState is IBoss1Trigger bt)
+        {
+            bt.OnBossTriggerEnter(other, this);
         }
     }
 }

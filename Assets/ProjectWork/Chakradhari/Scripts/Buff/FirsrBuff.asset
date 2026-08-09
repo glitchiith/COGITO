@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FirsrBuff
   m_EditorClassIdentifier: Assembly-CSharp::Buff
   BuffId: 0
-  BuffName: Speed 1
+  BuffName: FirstBuff
   BuffType: 0
   Cost: 20
   Duration: 10

@@ -31,6 +31,9 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
             //Debug.Log("reflect wall");
             Vector3 normalComp = Vector3.Project(bs.velocity, hit.normal);
             bs.SetVelocity(bs.velocity - 2 * normalComp);
+        }else if (hit.gameObject.TryGetComponent(out HealthScript hs))
+        {
+            hs.TakeDamage(10f);
         }
     }
 
@@ -40,6 +43,14 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
         if (timer > bs.rollTime)
         {
             bs.ChangeState(bs.chasingState);
+        }
+    }
+
+    public void OnBossTriggerEnter(Collider other, Boss1Script bs)
+    {
+        if(other.TryGetComponent(out HealthScript hs))
+        {
+            hs.TakeDamage(10f);
         }
     }
 }

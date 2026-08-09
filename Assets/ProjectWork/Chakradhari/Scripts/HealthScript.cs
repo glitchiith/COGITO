@@ -21,11 +21,19 @@ public class HealthScript : MonoBehaviour
     }
     public void TakeDamage(float damage)
     {
-        ps.playerAnim.SetTrigger("Hit");
+        if (!ps.playerAnim.GetBool("Hit"))
+        {
+            ps.playerAnim.SetTrigger("Hit");
+        }
+        else
+        {
+            Debug.Log("Already started Animation");
+        }
         targetHealth -= damage;
         if (targetHealth < 0)
         {
             print("Game Over");
+            ps.GameOver();
         }
     }
     public void SetMaxHealth(float maxHealth)

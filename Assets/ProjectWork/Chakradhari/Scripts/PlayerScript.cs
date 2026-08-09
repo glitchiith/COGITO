@@ -1,5 +1,3 @@
-//using System.Linq;
-//using System.Resources;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,10 +18,11 @@ public class PlayerScript : MonoBehaviour
     public CharacterController cc;
     //max spped of the player
     public float normalSpeed = 10f;
+    public float currentSpeed;
     public float _speed;
-    public float maxSpeed;
+    //public float maxSpeed;
     // input provided by the player
-    bool takeInput = true;
+    bool isActive = true;
     public Vector2 moveInput;
     public float jumpHeight = 1f;
     //rotation varibales
@@ -41,16 +40,22 @@ public class PlayerScript : MonoBehaviour
     //Health
     HealthScript healthScript;
     //UI -----------
-    public PlayerUIScript playerUIScript;
+    //public PlayerUIScript playerUIScript;
+    public UIController uIController;
+    public float inputVal= 0;
     // Resources
     public ResourceManager resourceManager;
     void Start()
     {
+        if(Time.timeScale < 0.5)
+        {
+            Time.timeScale = 1;
+        }
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
         healthScript = GetComponent<HealthScript>();
         _speed = 0;
-        maxSpeed = normalSpeed;
+        currentSpeed = normalSpeed;
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
         UpdateUI();
         currentState = normalState;
@@ -59,7 +64,7 @@ public class PlayerScript : MonoBehaviour
     {
         _speed = speed;
         playerAnim.SetFloat(SpeedHash, _speed / normalSpeed);
-        Debug.Log("Speed ratio: " + _speed / normalSpeed);
+        //Debug.Log("Speed ratio: " + _speed / normalSpeed);
     }
     void Update()
     {
@@ -79,70 +84,77 @@ public class PlayerScript : MonoBehaviour
     }
     void updateStats()
     {
-        maxSpeed = normalSpeed * buffManager.GetPercentMultiplier(StatType.Speed) + buffManager.GetFlatBonus(StatType.Speed);
+        currentSpeed = normalSpeed * buffManager.GetPercentMultiplier(StatType.Speed) + buffManager.GetFlatBonus(StatType.Speed);
         float finalHealth = HealthScript.normalHealth * buffManager.GetPercentMultiplier(StatType.Health) + buffManager.GetFlatBonus(StatType.Health);
         //print("Health set to" + finalHealth);
         healthScript.SetMaxHealth(finalHealth);
-        playerUIScript.updateUI(buffManager.GetStoredTemporaryBuffs(), _speed);
+        UpdateUI();
     }
     public void UpdateUI()
     {
-        playerUIScript.updateUI(buffManager.GetStoredTemporaryBuffs(), _speed);
+        Debug.Log("[PlayerScript] UpdateUI()");
+        if (uIController != null)
+        {
+            uIController.UpdateTempBuff(buffManager.GetStoredTemporaryBuffs(),buffManager.GetTemporaryBuffs(), currentSpeed);
+        }
     }
     public void SetInputActive(bool toStatus)
     {
-        if (toStatus == takeInput)
+        if (toStatus == isActive)
         {
             Debug.Log("Invalid final state" + toStatus);
         }
         else
         {
-            takeInput = toStatus;
+            isActive = toStatus;
         }
-
+    }
+    public void GameOver()
+    {
+        uIController.GameOver();
     }
     // All player inputs from input system
     void OnMove(InputValue input)
     {
-        if (takeInput)
+        if (isActive)
         {
             moveInput = input.Get<Vector2>();
-            SetSpeed(maxSpeed * moveInput.y);
+            SetSpeed(currentSpeed * moveInput.y);
 
         }
     }
     void OnPunch()
     {
-        if (takeInput)
+        if (isActive)
         {
             //playerAnim.SetTrigger("Punch");
-            recoil();//only to check recoil
+            //recoil();//only to check recoil
         }
     }
     void OnSlash()
     {
-        if (takeInput)
+        if (isActive)
         {
             //playerAnim.SetTrigger("Slash");
         }
     }
     void OnDash()
     {
-        if (takeInput)
+        if (isActive)
         {
             //playerAnim.SetTrigger("Dash");
         }
     }
     void OnJump()
     {
-        if (cc.isGrounded && takeInput)
+        if (cc.isGrounded && isActive)
         {
             jump = true;
         }
     }
     void OnBuff1()
     {
-        if (takeInput)
+        if (isActive)
         {
             buffManager.ActivateStoredBuff(0);
             updateStats();
@@ -150,7 +162,7 @@ public class PlayerScript : MonoBehaviour
     }
     void OnBuff2()
     {
-        if (takeInput)
+        if (isActive)
         {
             buffManager.ActivateStoredBuff(1);
             updateStats();
@@ -158,11 +170,18 @@ public class PlayerScript : MonoBehaviour
     }
     void OnBuff3()
     {
-        if (takeInput)
+        if (isActive)
         {
             buffManager.ActivateStoredBuff(2);
             updateStats();
         }
+    }
+    void OnScroll(InputValue inputValue)
+    {
+        float val = inputValue.Get<float>();
+        inputVal = val;
+        uIController.ChangeHotBar(val);
+        Debug.Log(val);
     }
     //--------------------------------------
 }

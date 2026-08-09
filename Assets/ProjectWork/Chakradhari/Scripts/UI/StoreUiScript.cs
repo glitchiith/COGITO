@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,7 +11,10 @@ public class StoreUiScript : MonoBehaviour
     public void buffButtonClicked(int i){
         bool addedBuff = playerScript.buffManager.AddBuff(displayBuff[i]);
         playerScript.UpdateUI();
-        //Debug.Log("Hi");
+        if (!addedBuff)
+        {
+            UIController.getInstance().ShowInfoMessage("No space to add a Buff");
+        }
     }
     public void AssignBuffs()
     {
@@ -22,10 +26,5 @@ public class StoreUiScript : MonoBehaviour
             buffButtonText[added].text = buffs[val].name; 
             added++;
         }
-    }
-    public void StoreUI(bool show)
-    {
-        playerScript.SetInputActive(!show);
-        gameObject.SetActive(show);
     }
 }

@@ -8,18 +8,20 @@ public class Boss1Laser : BaseBoss1State
         state = Boss1State.Laser;
     }
     float timer = 0f;
+    float laserAttackDelay = 0;
     public override void EnterState(Boss1Script bs)
     {
         timer = 0f;
+        laserAttackDelay = bs.maxLaserAttackDelay * Random.value;
         base.EnterState(bs);
-        lookRotation = Quaternion.LookRotation(bs.player.position-bs.laserGunJoint.transform.position);
+        lookRotation = Quaternion.LookRotation(bs.player.position - bs.laserGunJoint.transform.position);
     }
 
     public override void UpdateState(Boss1Script bs)
     {
         timer += Time.deltaTime;
         //Debug.Log(timer);
-        if (timer > bs.laserAttackDelay)
+        if (timer > laserAttackDelay)
         {
             bool attackedSomething = bs.ShootLaser();
             if (attackedSomething)
@@ -30,7 +32,7 @@ public class Boss1Laser : BaseBoss1State
             {
                 bs.ChangeState(bs.chasingState);
             }
-            if (timer > bs.laserAttackDelay + bs.laserLifetime)
+            if (timer > laserAttackDelay + bs.laserLifetime)
             {
                 bs.ChangeState(bs.chasingState);
             }
@@ -38,9 +40,7 @@ public class Boss1Laser : BaseBoss1State
         }
         else
         {
-            Debug.Log("Looking player");
-            //bs.laserGunJoint.transform.LookAt(bs.player.position);
-            bs.laserGunJoint.transform.rotation = Quaternion.Lerp(bs.laserGunJoint.transform.rotation, lookRotation, bs.laserRotateSpeed*Time.deltaTime);
+            bs.laserGunJoint.transform.rotation = Quaternion.Lerp(bs.laserGunJoint.transform.rotation, lookRotation, bs.laserRotateSpeed * Time.deltaTime);
         }
     }
     public override void ExitState(Boss1Script bs)
