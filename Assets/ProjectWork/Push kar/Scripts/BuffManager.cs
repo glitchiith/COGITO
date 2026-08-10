@@ -4,10 +4,11 @@ using UnityEngine;
 public class BuffManager : MonoBehaviour
 {
     private const int TEMPORARY_BUFF_SLOTS = 3;
-
+    private const int MAX_PERMANENT_BUFFS = 3;
     private readonly List<Buff> permanentBuffs = new();
     private readonly Buff[] storedTemporaryBuffs = new Buff[TEMPORARY_BUFF_SLOTS];
     private readonly List<ActiveBuff> temporaryBuffs = new();
+    public event System.Action OnPermanentBuffsChanged;
 
 
     public bool AddBuff(Buff buff)
@@ -19,9 +20,15 @@ public class BuffManager : MonoBehaviour
                 Debug.Log("Already own this buff.");
                 return false;
             }
+            if(permanentBuffs.Count >= MAX_PERMANENT_BUFFS)
+            {
+                Debug.Log("No permanent buff slots available.");
+                return false;
+            }
 
             permanentBuffs.Add(buff);
             Debug.Log($"[BuffManager] Permanent buff added: {buff.BuffName}");
+            OnPermanentBuffsChanged?.Invoke();
             return true;
         }
 
@@ -74,6 +81,7 @@ public class BuffManager : MonoBehaviour
         if (permanentBuffs.Remove(buff))
         {
             Debug.Log($"[BuffManager] Permanent buff removed: {buff.BuffName}");
+            OnPermanentBuffsChanged?.Invoke();
         }
     }
 
@@ -253,4 +261,12 @@ public class BuffManager : MonoBehaviour
             );
         }
     }
+
+    // [SerializeField] private Buff testBuff;
+
+    // [ContextMenu("Test Add Permanent Buff")]
+    // public void TestAddPermanentBuff()
+    // {
+    //     AddBuff(testBuff);
+    // }
 }

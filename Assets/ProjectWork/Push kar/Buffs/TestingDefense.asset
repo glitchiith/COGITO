@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Buff
   BuffId: Test-3
   BuffName: Test-Defense
-  BuffType: 0
+  BuffType: 1
   Cost: 0
   Duration: 10
   Modifiers:
