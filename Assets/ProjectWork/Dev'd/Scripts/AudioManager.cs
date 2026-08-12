@@ -21,8 +21,8 @@ public class AudioManager : MonoBehaviour
     void Start()
     {
         PlayBGM("MainMenu");
-        SetMusicVolume(0.25);
-        SetSFXVolume(0.25);
+        SetMusicVolume(0.25f);
+        SetSFXVolume(0.25f);
     }
     public void PlaySFX(string name)
     {
