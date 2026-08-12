@@ -9,6 +9,8 @@ public class BuffManager : MonoBehaviour
     private readonly Buff[] storedTemporaryBuffs = new Buff[TEMPORARY_BUFF_SLOTS];
     private readonly List<ActiveBuff> temporaryBuffs = new();
     public event System.Action OnPermanentBuffsChanged;
+    public event System.Action OnStoredTemporaryBuffsChanged;
+    public event System.Action OnActiveTemporaryBuffsChanged;
 
 
     public bool AddBuff(Buff buff)
@@ -41,7 +43,7 @@ public class BuffManager : MonoBehaviour
                 Debug.Log(
                     $"[BuffManager] Stored temporary buff: {buff.BuffName} in slot {i + 1}"
                 );
-
+                OnStoredTemporaryBuffsChanged?.Invoke();
                 return true;
             }
         }
@@ -66,8 +68,10 @@ public class BuffManager : MonoBehaviour
         }
 
         storedTemporaryBuffs[slot] = null;
+        OnStoredTemporaryBuffsChanged?.Invoke();
 
         temporaryBuffs.Add(new ActiveBuff(buff));
+        OnActiveTemporaryBuffsChanged?.Invoke();
 
         Debug.Log(
             $"[BuffManager] Activated buff: {buff.BuffName} ({buff.Duration}s)"
@@ -98,6 +102,7 @@ public class BuffManager : MonoBehaviour
         }
 
         storedTemporaryBuffs[slot] = null;
+        OnStoredTemporaryBuffsChanged?.Invoke();
 
         return true;
     }
@@ -119,6 +124,7 @@ public class BuffManager : MonoBehaviour
         );
 
         temporaryBuffs.Clear();
+        OnActiveTemporaryBuffsChanged?.Invoke();
     }
 
     public bool UpdateTemporaryBuffs()
@@ -140,6 +146,7 @@ public class BuffManager : MonoBehaviour
         }
         if (expired > 0)
         {
+            OnActiveTemporaryBuffsChanged?.Invoke();
             return true;
         }
         else
@@ -262,11 +269,31 @@ public class BuffManager : MonoBehaviour
         }
     }
 
-    // [SerializeField] private Buff testBuff;
+    // [SerializeField] private Buff testPermBuff;
 
     // [ContextMenu("Test Add Permanent Buff")]
     // public void TestAddPermanentBuff()
     // {
-    //     AddBuff(testBuff);
+    //     AddBuff(testPermBuff);
     // }
+
+    // [ContextMenu("Test Remove Permanent Buff")]
+    // public void TestRemovePermanentBuff()
+    // {
+    //     RemovePermanentBuff(testPermBuff);
+    // }
+
+    [SerializeField] private Buff testTemporaryBuff;
+
+    [ContextMenu("Test Add Temporary Buff")]
+    public void TestAddTemporaryBuff()
+    {
+        AddBuff(testTemporaryBuff);
+    }
+
+    [ContextMenu("Test Activate Temporary Buff")]
+    public void TestActivateTemporaryBuff()
+    {
+        ActivateStoredBuff(0);
+    }
 }
