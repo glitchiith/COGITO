@@ -1,10 +1,36 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class HotbarSlotUI : MonoBehaviour
 {
     [SerializeField] private Image icon;
     [SerializeField] private GameObject selectedHighlight;
+    [SerializeField] private TextMeshProUGUI quantityText; 
+
+    public void SetConsumable(Consumable consumable, int quantity)
+    {
+        if (consumable == null)
+        {
+            Clear();
+            return;
+        }
+
+        icon.sprite = consumable.Icon;
+        icon.enabled = true;
+
+        if (quantityText != null)
+            quantityText.text = quantity > 1 ? quantity.ToString() : "";
+    }
+
+    public void Clear()
+    {
+        icon.sprite = null;
+        icon.enabled = false;
+
+        if (quantityText != null)
+            quantityText.text = "";
+    }
 
     public void SetBuff(Buff buff)
     {
@@ -18,11 +44,12 @@ public class HotbarSlotUI : MonoBehaviour
         icon.enabled = true;
     }
 
-    public void Clear()
-    {
-        icon.sprite = null;
-        icon.enabled = false;
-    }
+    // MADE a new Clear Function
+    // public void Clear()
+    // {
+    //     icon.sprite = null;
+    //     icon.enabled = false;
+    // }
 
     public void SetSelected(bool selected)
     {

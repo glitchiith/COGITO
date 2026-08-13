@@ -6,6 +6,7 @@ public class HotbarManager : MonoBehaviour
     private const int HOTBAR_SLOTS = 5;
 
     [SerializeField] private BuffManager buffManager;
+    [SerializeField] private PlayerScript playerScript;
 
     [SerializeField]
     private HotbarSlot[] slots = new HotbarSlot[HOTBAR_SLOTS];
@@ -195,14 +196,23 @@ public class HotbarManager : MonoBehaviour
 
     private void UseConsumable(HotbarSlot slot)
     {
-        // TODO:
-        // Consumable system is still being developed.
-        //
-        // When implemented:
-        // 1. Identify which consumable is in this slot.
-        // 2. Apply its effect.
-        // 3. Decrease its quantity.
-        // 4. Clear the slot if quantity reaches 0.
+        // 1. get the consumable
+        Consumable consumable = slot.consumable;
+
+        // 2. apply its effect
+        consumable.Use(playerScript);
+
+        // 3. decrease quantity
+        slot.consumableQuantity--;
+
+        Debug.Log($"[HotbarManager] Used {consumable.ConsumableName}. " +
+                $"Remaining: {slot.consumableQuantity}");
+
+        // 4. clear slot if empty
+        if (slot.consumableQuantity <= 0)
+            slot.Clear();
+
+        OnHotbarChanged?.Invoke();
     }
 
 
@@ -275,6 +285,35 @@ public class HotbarManager : MonoBehaviour
         OnHotbarChanged?.Invoke();
 
         return true;
+    }
+
+    public bool AddConsumable(Consumable consumable, int quantity = 1)
+    {
+        // check if already in hotbar → stack it
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i].consumable == consumable)
+            {
+                slots[i].consumableQuantity += quantity;
+                OnHotbarChanged?.Invoke();
+                return true;
+            }
+        }
+
+        // otherwise find empty slot
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i].IsEmpty())
+            {
+                slots[i].consumable = consumable;
+                slots[i].consumableQuantity = quantity;
+                OnHotbarChanged?.Invoke();
+                return true;
+            }
+        }
+
+        Debug.Log("[HotbarManager] No empty slots for consumable.");
+        return false;
     }
 
 

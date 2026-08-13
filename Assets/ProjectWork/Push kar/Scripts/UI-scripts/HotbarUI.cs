@@ -58,11 +58,7 @@ public class HotbarUI : MonoBehaviour
         }
         else if (slot.ContainsConsumable())
         {
-            // TODO:
-            // Display the consumable icon and quantity
-            // once the consumable system is implemented.
-
-            slotUIs[index].Clear();
+            slotUIs[index].SetConsumable(slot.consumable, slot.consumableQuantity);
         }
     }
 

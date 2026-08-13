@@ -4,14 +4,13 @@ using UnityEngine;
 public class HotbarSlot
 {
     public Buff temporaryBuff;
-
-    // TODO: Replace this with a Consumable reference
-    // once the consumable system is implemented.
+    public Consumable consumable;
     public int consumableQuantity;
 
     public bool IsEmpty()
     {
-        return temporaryBuff == null && consumableQuantity <= 0;
+        return temporaryBuff == null && 
+               (consumable == null || consumableQuantity <= 0);
     }
 
     public bool ContainsTemporaryBuff()
@@ -21,12 +20,15 @@ public class HotbarSlot
 
     public bool ContainsConsumable()
     {
-        return temporaryBuff == null && consumableQuantity > 0;
+        return temporaryBuff == null && 
+               consumable != null && 
+               consumableQuantity > 0;
     }
 
     public void Clear()
     {
         temporaryBuff = null;
+        consumable = null;
         consumableQuantity = 0;
     }
 }
