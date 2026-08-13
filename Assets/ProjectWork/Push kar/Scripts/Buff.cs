@@ -16,5 +16,7 @@ public class Buff : ScriptableObject
 
     public float Duration;
 
+    public Sprite Icon;
+
     public List<StatModifier> Modifiers = new();
 }

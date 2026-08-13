@@ -5,6 +5,7 @@ public class BuffManager : MonoBehaviour
 {
     private const int TEMPORARY_BUFF_SLOTS = 3;
     private const int MAX_PERMANENT_BUFFS = 3;
+    private const int MAX_ACTIVE_TEMPORARY_BUFFS = 5;
     private readonly List<Buff> permanentBuffs = new();
     private readonly Buff[] storedTemporaryBuffs = new Buff[TEMPORARY_BUFF_SLOTS];
     private readonly List<ActiveBuff> temporaryBuffs = new();
@@ -57,6 +58,12 @@ public class BuffManager : MonoBehaviour
     {
         if (slot < 0 || slot >= storedTemporaryBuffs.Length)
         {
+            return false;
+        }
+
+        if (temporaryBuffs.Count >= MAX_ACTIVE_TEMPORARY_BUFFS)
+        {
+            Debug.Log("[BuffManager] Maximum number of active temporary buffs reached.");
             return false;
         }
 
