@@ -3,89 +3,53 @@ using UnityEngine;
 
 public class BuffManager : MonoBehaviour
 {
-    private const int TEMPORARY_BUFF_SLOTS = 3;
     private const int MAX_PERMANENT_BUFFS = 3;
     private const int MAX_ACTIVE_TEMPORARY_BUFFS = 5;
     private readonly List<Buff> permanentBuffs = new();
-    private readonly Buff[] storedTemporaryBuffs = new Buff[TEMPORARY_BUFF_SLOTS];
     private readonly List<ActiveBuff> temporaryBuffs = new();
     public event System.Action OnPermanentBuffsChanged;
-    public event System.Action OnStoredTemporaryBuffsChanged;
     public event System.Action OnActiveTemporaryBuffsChanged;
 
 
     public bool AddBuff(Buff buff)
     {
-        if (buff.BuffType == BuffType.Permanent)
-        {
-            if (permanentBuffs.Contains(buff))
-            {
-                Debug.Log("Already own this buff.");
-                return false;
-            }
-            if(permanentBuffs.Count >= MAX_PERMANENT_BUFFS)
-            {
-                Debug.Log("No permanent buff slots available.");
-                return false;
-            }
-
-            permanentBuffs.Add(buff);
-            Debug.Log($"[BuffManager] Permanent buff added: {buff.BuffName}");
-            OnPermanentBuffsChanged?.Invoke();
-            return true;
-        }
-
-        for (int i = 0; i < storedTemporaryBuffs.Length; i++)
-        {
-            if (storedTemporaryBuffs[i] == null)
-            {
-                storedTemporaryBuffs[i] = buff;
-
-                Debug.Log(
-                    $"[BuffManager] Stored temporary buff: {buff.BuffName} in slot {i + 1}"
-                );
-                OnStoredTemporaryBuffsChanged?.Invoke();
-                return true;
-            }
-        }
-
-        Debug.Log("[BuffManager] No empty temporary buff slots available.");
-
-        return false;
-    }
-
-    public bool ActivateStoredBuff(int slot)
-    {
-        if (slot < 0 || slot >= storedTemporaryBuffs.Length)
-        {
-            return false;
-        }
-
-        if (temporaryBuffs.Count >= MAX_ACTIVE_TEMPORARY_BUFFS)
-        {
-            Debug.Log("[BuffManager] Maximum number of active temporary buffs reached.");
-            return false;
-        }
-
-        Buff buff = storedTemporaryBuffs[slot];
-
         if (buff == null)
         {
             return false;
         }
 
-        storedTemporaryBuffs[slot] = null;
-        OnStoredTemporaryBuffsChanged?.Invoke();
+        if (buff.BuffType != BuffType.Permanent)
+        {
+            Debug.Log(
+                "[BuffManager] Temporary buffs must be added through the Hotbar."
+            );
 
-        temporaryBuffs.Add(new ActiveBuff(buff));
-        OnActiveTemporaryBuffsChanged?.Invoke();
+            return false;
+        }
+
+        if (permanentBuffs.Contains(buff))
+        {
+            Debug.Log("Already own this buff.");
+            return false;
+        }
+
+        if (permanentBuffs.Count >= MAX_PERMANENT_BUFFS)
+        {
+            Debug.Log("No permanent buff slots available.");
+            return false;
+        }
+
+        permanentBuffs.Add(buff);
 
         Debug.Log(
-            $"[BuffManager] Activated buff: {buff.BuffName} ({buff.Duration}s)"
+            $"[BuffManager] Permanent buff added: {buff.BuffName}"
         );
+
+        OnPermanentBuffsChanged?.Invoke();
 
         return true;
     }
+
 
     public void RemovePermanentBuff(Buff buff)
     {
@@ -96,33 +60,34 @@ public class BuffManager : MonoBehaviour
         }
     }
 
-    public bool RemoveStoredBuff(int slot)
+    public bool ActivateTemporaryBuff(Buff buff)
     {
-        if (slot < 0 || slot >= storedTemporaryBuffs.Length)
+        if (buff == null)
         {
             return false;
         }
 
-        if (storedTemporaryBuffs[slot] == null)
+        if (temporaryBuffs.Count >= MAX_ACTIVE_TEMPORARY_BUFFS)
         {
+            Debug.Log(
+                "[BuffManager] Maximum number of active temporary buffs reached."
+            );
+
             return false;
         }
 
-        storedTemporaryBuffs[slot] = null;
-        OnStoredTemporaryBuffsChanged?.Invoke();
+        temporaryBuffs.Add(new ActiveBuff(buff));
+
+        Debug.Log(
+            $"[BuffManager] Activated buff: {buff.BuffName} ({buff.Duration}s)"
+        );
+
+        OnActiveTemporaryBuffsChanged?.Invoke();
 
         return true;
     }
 
-    public Buff GetStoredBuff(int slot)
-    {
-        if (slot < 0 || slot >= storedTemporaryBuffs.Length)
-        {
-            return null;
-        }
 
-        return storedTemporaryBuffs[slot];
-    }
 
     public void ResetRun()
     {
@@ -234,11 +199,6 @@ public class BuffManager : MonoBehaviour
         return temporaryBuffs;
     }
 
-    public IReadOnlyList<Buff> GetStoredTemporaryBuffs()
-    {
-        return storedTemporaryBuffs;
-    }
-
     public bool HasPermanentBuff(Buff buff)
     {
         return permanentBuffs.Contains(buff);
@@ -254,18 +214,6 @@ public class BuffManager : MonoBehaviour
             Debug.Log(buff.BuffName);
         }
 
-        Debug.Log("===== Stored Temporary Buffs =====");
-
-        for (int i = 0; i < storedTemporaryBuffs.Length; i++)
-        {
-            string buffName =
-                storedTemporaryBuffs[i] == null
-                ? "Empty"
-                : storedTemporaryBuffs[i].BuffName;
-
-            Debug.Log($"Slot {i + 1}: {buffName}");
-        }
-
         Debug.Log("===== Active Temporary Buffs =====");
 
         foreach (ActiveBuff buff in temporaryBuffs)
@@ -276,31 +224,18 @@ public class BuffManager : MonoBehaviour
         }
     }
 
-    // [SerializeField] private Buff testPermBuff;
 
-    // [ContextMenu("Test Add Permanent Buff")]
-    // public void TestAddPermanentBuff()
+    // [SerializeField] private Buff testTemporaryBuff;
+
+    // [ContextMenu("Test Add Temporary Buff")]
+    // public void TestAddTemporaryBuff()
     // {
-    //     AddBuff(testPermBuff);
+    //     AddBuff(testTemporaryBuff);
     // }
 
-    // [ContextMenu("Test Remove Permanent Buff")]
-    // public void TestRemovePermanentBuff()
+    // [ContextMenu("Test Activate Temporary Buff")]
+    // public void TestActivateTemporaryBuff()
     // {
-    //     RemovePermanentBuff(testPermBuff);
+    //     ActivateStoredBuff(0);
     // }
-
-    [SerializeField] private Buff testTemporaryBuff;
-
-    [ContextMenu("Test Add Temporary Buff")]
-    public void TestAddTemporaryBuff()
-    {
-        AddBuff(testTemporaryBuff);
-    }
-
-    [ContextMenu("Test Activate Temporary Buff")]
-    public void TestActivateTemporaryBuff()
-    {
-        ActivateStoredBuff(0);
-    }
 }

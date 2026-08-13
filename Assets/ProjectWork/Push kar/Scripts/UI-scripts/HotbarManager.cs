@@ -1,0 +1,292 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class HotbarManager : MonoBehaviour
+{
+    private const int HOTBAR_SLOTS = 5;
+
+    [SerializeField] private BuffManager buffManager;
+
+    [SerializeField]
+    private HotbarSlot[] slots = new HotbarSlot[HOTBAR_SLOTS];
+
+    private int selectedSlot = 0;
+
+    public int SelectedSlot => selectedSlot;
+
+    // Events for Hotbar UI
+    public event System.Action OnHotbarChanged;
+    public event System.Action OnSelectedSlotChanged;
+
+
+    private void Awake()
+    {
+        // Make sure all slots exist.
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] == null)
+            {
+                slots[i] = new HotbarSlot();
+            }
+        }
+    }
+
+    // =========================
+    // HOTBAR INPUT
+    // =========================
+
+    void OnHotbar1()
+    {
+        Debug.Log("[HotbarManager] Hotbar1 input received");
+        SelectSlot(0);
+    }
+
+    void OnHotbar2()
+    {
+        Debug.Log("[HotbarManager] Hotbar2 input received");
+        SelectSlot(1);
+    }
+
+    void OnHotbar3()
+    {
+        Debug.Log("[HotbarManager] Hotbar3 input received");
+        SelectSlot(2);
+    }
+
+    void OnHotbar4()
+    {
+        Debug.Log("[HotbarManager] Hotbar4 input received");
+        SelectSlot(3);
+    }
+
+    void OnHotbar5()
+    {
+        Debug.Log("[HotbarManager] Hotbar5 input received");
+        SelectSlot(4);
+    }
+
+    void OnHotbarUse()
+    {
+        UseSelectedSlot();
+    }
+
+    void OnScroll(InputValue inputValue)
+    {
+        float scroll = inputValue.Get<float>();
+
+        Debug.Log($"[HotbarManager] Scroll input received: {scroll}");
+
+        if (scroll > 0f)
+        {
+            SelectPreviousSlot();
+        }
+        else if (scroll < 0f)
+        {
+            SelectNextSlot();
+        }
+    }
+
+
+    // =========================
+    // SLOT SELECTION
+    // =========================
+
+    public void SelectSlot(int index)
+    {
+        if (index < 0 || index >= slots.Length)
+        {
+            return;
+        }
+
+        if (selectedSlot == index)
+        {
+            return;
+        }
+
+        selectedSlot = index;
+
+        Debug.Log(
+            $"[HotbarManager] Selected slot: {selectedSlot + 1}"
+        );
+
+        OnSelectedSlotChanged?.Invoke();
+    }
+
+    private void SelectNextSlot()
+    {
+        selectedSlot++;
+
+        if (selectedSlot >= slots.Length)
+        {
+            selectedSlot = 0;
+        }
+
+        Debug.Log(
+            $"[HotbarManager] Selected slot: {selectedSlot + 1}"
+        );
+
+        OnSelectedSlotChanged?.Invoke();
+    }
+
+    private void SelectPreviousSlot()
+    {
+        selectedSlot--;
+
+        if (selectedSlot < 0)
+        {
+            selectedSlot = slots.Length - 1;
+        }
+
+        Debug.Log(
+            $"[HotbarManager] Selected slot: {selectedSlot + 1}"
+        );
+
+        OnSelectedSlotChanged?.Invoke();
+    }
+
+
+    // =========================
+    // USING ITEMS
+    // =========================
+
+    private void UseSelectedSlot()
+    {
+        HotbarSlot slot = slots[selectedSlot];
+
+        if (slot == null || slot.IsEmpty())
+        {
+            Debug.Log("[HotbarManager] Selected slot is empty.");
+            return;
+        }
+
+        if (slot.ContainsTemporaryBuff())
+        {
+            UseTemporaryBuff(slot);
+        }
+        else if (slot.ContainsConsumable())
+        {
+            UseConsumable(slot);
+        }
+    }
+
+    private void UseTemporaryBuff(HotbarSlot slot)
+    {
+        Buff buff = slot.temporaryBuff;
+
+        bool activated = buffManager.ActivateTemporaryBuff(buff);
+
+        if (!activated)
+        {
+            // Buff was not consumed.
+            // For example, the player may already have
+            // the maximum number of active temporary buffs.
+            return;
+        }
+
+        slot.Clear();
+
+        Debug.Log(
+            $"[HotbarManager] Used temporary buff: {buff.BuffName}"
+        );
+
+        // Tell the UI that the slot contents changed.
+        OnHotbarChanged?.Invoke();
+    }
+
+    private void UseConsumable(HotbarSlot slot)
+    {
+        // TODO:
+        // Consumable system is still being developed.
+        //
+        // When implemented:
+        // 1. Identify which consumable is in this slot.
+        // 2. Apply its effect.
+        // 3. Decrease its quantity.
+        // 4. Clear the slot if quantity reaches 0.
+    }
+
+
+    // =========================
+    // SLOT ACCESS
+    // =========================
+
+    public HotbarSlot GetSlot(int index)
+    {
+        if (index < 0 || index >= slots.Length)
+        {
+            return null;
+        }
+
+        return slots[index];
+    }
+
+
+    // =========================
+    // ADD / REMOVE ITEMS
+    // =========================
+
+    public bool AddTemporaryBuff(Buff buff)
+    {
+        if (buff == null)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i].IsEmpty())
+            {
+                slots[i].temporaryBuff = buff;
+
+                Debug.Log(
+                    $"[HotbarManager] Added temporary buff " +
+                    $"{buff.BuffName} to slot {i + 1}"
+                );
+
+                OnHotbarChanged?.Invoke();
+
+                return true;
+            }
+        }
+
+        Debug.Log("[HotbarManager] No empty hotbar slots.");
+
+        return false;
+    }
+
+    public bool RemoveItem(int index)
+    {
+        if (index < 0 || index >= slots.Length)
+        {
+            return false;
+        }
+
+        if (slots[index].IsEmpty())
+        {
+            return false;
+        }
+
+        slots[index].Clear();
+
+        Debug.Log(
+            $"[HotbarManager] Cleared hotbar slot {index + 1}"
+        );
+
+        OnHotbarChanged?.Invoke();
+
+        return true;
+    }
+
+
+    // =========================
+    // TESTING
+    // =========================
+
+    [SerializeField] private Buff testTemporaryBuff;
+
+    [ContextMenu("Test Add Temporary Buff To Hotbar")]
+    public void TestAddTemporaryBuffToHotbar()
+    {
+        AddTemporaryBuff(testTemporaryBuff);
+    }
+}

@@ -36,6 +36,7 @@ public class PlayerScript : MonoBehaviour
     public Animator playerAnim;
     //Buff --------------
     public BuffManager buffManager;
+    public HotbarManager hotbarManager;
     public Buff testBuff;
     //Health
     HealthScript healthScript;
@@ -53,12 +54,23 @@ public class PlayerScript : MonoBehaviour
         }
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
+        hotbarManager = GetComponent<HotbarManager>();
+
+        buffManager.OnActiveTemporaryBuffsChanged += updateStats;
         healthScript = GetComponent<HealthScript>();
         _speed = 0;
         currentSpeed = normalSpeed;
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
         UpdateUI();
         currentState = normalState;
+    }
+
+    private void OnDestroy()
+    {
+        if (buffManager != null)
+        {
+            buffManager.OnActiveTemporaryBuffsChanged -= updateStats;
+        }
     }
     void SetSpeed(float speed)
     {
@@ -68,15 +80,9 @@ public class PlayerScript : MonoBehaviour
     }
     void Update()
     {
-        //buff check if any expired----------
-        bool ifAnyExpired = buffManager.UpdateTemporaryBuffs();
-        if (ifAnyExpired)
-        {
-            updateStats();
-        }
-        //-----------------------------------
-        currentState.UpdateState(this);
+        buffManager.UpdateTemporaryBuffs();
 
+        currentState.UpdateState(this);
     }
     public void recoil()//to be updated
     {
@@ -93,10 +99,15 @@ public class PlayerScript : MonoBehaviour
     public void UpdateUI()
     {
         Debug.Log("[PlayerScript] UpdateUI()");
-        if (uIController != null)
-        {
-            uIController.UpdateTempBuff(buffManager.GetStoredTemporaryBuffs(),buffManager.GetTemporaryBuffs(), currentSpeed);
-        }
+
+        // if (uIController != null)
+        // {
+        //     uIController.UpdateTempBuff(
+        //         buffManager.GetStoredTemporaryBuffs(),
+        //         buffManager.GetTemporaryBuffs(),
+        //         currentSpeed
+        //     );
+        // }
     }
     public void SetInputActive(bool toStatus)
     {
@@ -152,36 +163,6 @@ public class PlayerScript : MonoBehaviour
             jump = true;
         }
     }
-    void OnBuff1()
-    {
-        if (isActive)
-        {
-            buffManager.ActivateStoredBuff(0);
-            updateStats();
-        }
-    }
-    void OnBuff2()
-    {
-        if (isActive)
-        {
-            buffManager.ActivateStoredBuff(1);
-            updateStats();
-        }
-    }
-    void OnBuff3()
-    {
-        if (isActive)
-        {
-            buffManager.ActivateStoredBuff(2);
-            updateStats();
-        }
-    }
-    void OnScroll(InputValue inputValue)
-    {
-        float val = inputValue.Get<float>();
-        inputVal = val;
-        uIController.ChangeHotBar(val);
-        Debug.Log(val);
-    }
+    
     //--------------------------------------
 }
