@@ -4,22 +4,9 @@ using UnityEngine.SceneManagement;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject settingsPanel;
-    public static UIManager instance;
 
     public Slider Master, SFX, BGM;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
-    {
-        if(instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
     public void MusicVolume()
     {
         AudioManager.instance.SetMusicVolume(BGM.value*Master.value);
