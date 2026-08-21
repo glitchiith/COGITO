@@ -9,7 +9,8 @@ public class BuffManager : MonoBehaviour
     private readonly List<ActiveBuff> temporaryBuffs = new();
     public event System.Action OnPermanentBuffsChanged;
     public event System.Action OnActiveTemporaryBuffsChanged;
-
+    
+    public HotbarManager hotbarManager;
 
     public bool AddBuff(Buff buff)
     {
@@ -20,8 +21,9 @@ public class BuffManager : MonoBehaviour
 
         if (buff.BuffType != BuffType.Permanent)
         {
+            hotbarManager.AddTemporaryBuff(buff);
             Debug.Log(
-                "[BuffManager] Temporary buffs must be added through the Hotbar."
+                "[BuffManager] Temporary  added to the hotbar"
             );
 
             return false;
