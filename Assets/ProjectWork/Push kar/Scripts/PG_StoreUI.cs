@@ -107,7 +107,7 @@ public class PG_StoreUI : MonoBehaviour
 
     public void StoreUI(bool show)
     {
-        playerScript.SetInputActive(!show);
+        //playerScript.SetInputActive(!show);
         gameObject.SetActive(show);
 
         if (show)

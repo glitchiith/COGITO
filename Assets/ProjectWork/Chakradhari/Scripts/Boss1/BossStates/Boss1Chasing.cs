@@ -15,10 +15,16 @@ public class Boss1Chasing : BaseBoss1State
 
     public override void UpdateState(Boss1Script bs)
     {
+        bs.laserGunJoint.transform.LookAt(bs.player.position);
+        bs.SetPlayerAsDestination();
         timer += Time.deltaTime;
         if (timer > bs.maxChaseTime)
         {
             bs.ChangeState();
+        }
+        if(timer < bs.minChaseTime)
+        {
+            return;
         }
         if (Vector3.Distance(bs.player.position, bs.transform.position) < bs.stoppingDistance)
         {
@@ -33,7 +39,7 @@ public class Boss1Chasing : BaseBoss1State
         else
         {
             bs.laserGunJoint.transform.LookAt(bs.player.position);
-            bs.SetDestination(bs.player.position);
+            bs.SetPlayerAsDestination();
         }
     }
 

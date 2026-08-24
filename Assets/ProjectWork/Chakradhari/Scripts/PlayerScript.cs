@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,8 +8,12 @@ using UnityEngine.InputSystem;
 public class PlayerScript : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    public CameraScript cameraScript;
     public BasePlayerState currentState;
     public BasePlayerState normalState = new NormalState();
+    public BasePlayerState stallState = new StallState();
+    public float stallTime = 1f;
+    public BasePlayerState punchState = new PunchState();
     //Player Control variables -----------------------
     // current velocity of the player
     public Vector3 velocity;
@@ -43,15 +48,26 @@ public class PlayerScript : MonoBehaviour
     //UI -----------
     //public PlayerUIScript playerUIScript;
     public UIController uIController;
-    public float inputVal= 0;
+    public float inputVal = 0;
     // Resources
     public ResourceManager resourceManager;
+    // Punch Settings
+    [Header("Punch Settings")]
+    public float punchDamage = 10f;
+    public float punchStallTime = 2f;
+    //public float maxPunchDelay = 1f;
+    //Attack Settings
+    [Header("Attack Settings")]
+    public float forwardOffset = 2f;
+    public float upwardOffset= 1f;
+    public float size = 2f;
+    void OnDrawGizmos()
+    {
+        Gizmos.DrawSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size);
+    }
+
     void Start()
     {
-        if(Time.timeScale < 0.5)
-        {
-            Time.timeScale = 1;
-        }
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
         hotbarManager = GetComponent<HotbarManager>();
@@ -63,6 +79,8 @@ public class PlayerScript : MonoBehaviour
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
         UpdateUI();
         currentState = normalState;
+        //attackCenter = boxCollider.center;
+        //boxHalfSize = boxCollider.bounds.extents;
     }
 
     private void OnDestroy()
@@ -72,10 +90,36 @@ public class PlayerScript : MonoBehaviour
             buffManager.OnActiveTemporaryBuffsChanged -= updateStats;
         }
     }
-    void SetSpeed(float speed)
+    public void applyRecoil(Vector3 vec, float force)
+    {
+
+    }
+    public void ChangeState(PlayerState ps)
+    {
+        currentState.ExitState(this);
+        if (ps == PlayerState.stall)
+        {
+            stallState.EnterState(this);
+        }
+        else if (ps == PlayerState.NormalMoving)
+        {
+            normalState.EnterState(this);
+        }
+        else if (ps == PlayerState.punch)
+        {
+            punchState.EnterState(this);
+        }
+    }
+    public void StallNow(float stallTime)
+    {
+        this.stallTime = stallTime;
+        currentState.ExitState(this);
+        stallState.EnterState(this);
+    }
+    public void SetSpeed(float speed)
     {
         _speed = speed;
-        playerAnim.SetFloat(SpeedHash, _speed / normalSpeed);
+        playerAnim.SetFloat(id: SpeedHash, value: _speed / normalSpeed);
         //Debug.Log("Speed ratio: " + _speed / normalSpeed);
     }
     void Update()
@@ -124,6 +168,13 @@ public class PlayerScript : MonoBehaviour
     {
         uIController.GameOver();
     }
+    // void OnTriggerStay(Collider other)
+    // {
+    //     if (currentState is IPlayerAttack pa)
+    //     {
+    //         pa.TriggerStay(other, this);
+    //     }
+    // }
     // All player inputs from input system
     void OnMove(InputValue input)
     {
@@ -131,15 +182,14 @@ public class PlayerScript : MonoBehaviour
         {
             moveInput = input.Get<Vector2>();
             SetSpeed(currentSpeed * moveInput.y);
-
         }
     }
     void OnPunch()
     {
         if (isActive)
         {
-            //playerAnim.SetTrigger("Punch");
-            //recoil();//only to check recoil
+            playerAnim.SetTrigger("Punch");
+            ChangeState(PlayerState.punch);
         }
     }
     void OnSlash()
@@ -163,6 +213,18 @@ public class PlayerScript : MonoBehaviour
             jump = true;
         }
     }
-    
+    void OnCameraViewChange(InputValue inputValue)
+    {
+        float val = inputValue.Get<float>();
+        if (val > 0)
+        {
+            cameraScript.FlipView(1);
+        }
+        else if (val < 0)
+        {
+            cameraScript.FlipView(-1);
+        }
+    }
     //--------------------------------------
+    
 }
