@@ -8,7 +8,6 @@ public class CameraScript : MonoBehaviour
     //Rotation of Camera around the player
     public float rotateVelocity;
     public Vector3 playerPos;
-    public float rotateThreshold;
     int currentPos = 0;
     float targetRot = 0f;
     float prevTargetRot = 0f;
@@ -47,20 +46,21 @@ public class CameraScript : MonoBehaviour
         {
 
             //transform.rotation = Quaternion.SlerpUnclamped(transform.rotation, rotations[currentPos], 1 - distanceLeft / edgeSize);
-            float change = Time.deltaTime * rotateVelocity * ((targetRot > 0) ? -1 : 1);
-            transform.RotateAround(playerPos, Vector3.up, change);
+            float change = Time.deltaTime * rotateVelocity * ((targetRot > 0) ? 1 : -1);
             prevTargetRot = targetRot;
-            targetRot += change;
+            targetRot -= change;
             if (prevTargetRot * targetRot < 0)
             {
                 shouldSwitch = false;
+                change = prevTargetRot;
             }
+            transform.RotateAround(playerPos, Vector3.up, change);
         }
         else
         {
             transform.position = Vector3.SmoothDamp(current: transform.position, target: player.position + offsets[currentPos], currentVelocity: ref camVelocity, smoothTime: camDampTime);//player.position + offset;
         }
-            setRequiredSize();
+        setRequiredSize();
     }
     Vector3 PlayerPos = new Vector3();
     void setRequiredSize()
@@ -79,7 +79,7 @@ public class CameraScript : MonoBehaviour
         if (!shouldSwitch)
         {
             currentPos = (currentPos + change + 4) % 4;
-            targetRot = change * 90f;
+            targetRot = -change * 90f;
             shouldSwitch = true;
             playerPos = player.position;
         }

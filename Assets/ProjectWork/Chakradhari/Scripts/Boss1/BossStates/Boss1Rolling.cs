@@ -16,7 +16,7 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
         bs.bodyAnim.SetTrigger(RollingHash);
         base.EnterState(bs);
         bs.speed = bs.rollSpeed;
-        bs.SetDestination(bs.player.transform.position);
+        bs.SetDestination(bs.transform.position);
         bs.bodyCollider.isTrigger = true;
         originalRotation = bs.rotateRig.transform.rotation;
     }

@@ -13,15 +13,16 @@ public class Boss1Laser : BaseBoss1State
     public override void EnterState(Boss1Script bs)
     {
         timer = 0f;
-        //bs.bodyAnim.enabled = false;
-        bs.bodyAnim.SetTrigger("StartLaser");
+        bs.bodyAnim.enabled = false;
         laserAttackDelay = bs.maxLaserAttackDelay * Random.value;
         base.EnterState(bs);
         lookRotation = Quaternion.LookRotation(bs.player.position - bs.laserGunJoint.transform.position);
+        bs.laserGunJoint.transform.position += 0.002f*Vector3.up;
     }
 
     public override void UpdateState(Boss1Script bs)
     {
+        
         timer += Time.deltaTime;
         //Debug.Log(timer);
         if (timer > laserAttackDelay)
@@ -47,6 +48,7 @@ public class Boss1Laser : BaseBoss1State
     public override void ExitState(Boss1Script bs)
     {
         bs.bodyAnim.enabled = true;
+        bs.laserGunJoint.transform.position -= 0.002f*Vector3.up;
         //bs.StopLaser();
         bs.lr.enabled = false;
         bs.laserGunJoint.transform.rotation.SetLookRotation(bs.transform.forward, bs.transform.up);

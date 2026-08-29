@@ -57,7 +57,7 @@ public class Boss1Slam : BaseBoss1State
         }
         if (!teleported && bs.velocity.y < 0)
         {
-            Debug.Log("Anim timer" + startAnimTimer);
+            //Debug.Log("Anim timer" + startAnimTimer);
             teleported = true;
             //bs.SetPosition(bs.player.position);
             Vector3 jumpDir = bs.player.position - bs.transform.position;
@@ -65,7 +65,7 @@ public class Boss1Slam : BaseBoss1State
             jumpDir -= Vector3.up * jumpDir.y;
             bs.velocity = jumpDir * Mathf.Sqrt(bs.accelerationDueToGravity / (2 * height));
             startAnimTimer = Mathf.Sqrt(-2 * bs.transform.position.y / bs.accelerationDueToGravity) - 0.14f;
-            Debug.Log("Anim timer" + startAnimTimer);
+            //Debug.Log("Anim timer" + startAnimTimer);
         }
         if (startAnimTimer > 0)
         {
@@ -73,7 +73,7 @@ public class Boss1Slam : BaseBoss1State
             startAnimTimer -= Time.deltaTime;
             if (startAnimTimer < 0)
             {
-                Debug.Log("Activated anim");
+                //Debug.Log("Activated anim");
                 bs.bodyAnim.enabled = true;
                 animationTimer = 0.14f;
             }

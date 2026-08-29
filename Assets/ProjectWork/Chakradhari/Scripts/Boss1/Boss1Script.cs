@@ -1,3 +1,4 @@
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.AI;
 [RequireComponent(typeof(LineRenderer))]
@@ -9,6 +10,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     //public NavMeshAgent agent;
     public Transform player;
     public float maxDistanceBeforeStart;
+    public float distanceToStop = 5f;
     public float stoppingDistance = 20f;
     public Vector3 velocity;
     Vector3 lookDirection;
@@ -24,10 +26,10 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public BaseBoss1State laserState = new Boss1Laser();
     public BaseBoss1State rollingState = new Boss1Rolling();
     public BaseBoss1State slamState = new Boss1Slam();
-    [Header("Chasing State")]
-    private NavMeshPath path;
     //Chasing State
     [Header("Chasing State")]
+    private NavMeshPath path;
+    public float dirUpdateDelay = 0.5f;
     public float maxChaseTime = 10f;
     public float minChaseTime = 2f;
     // LaserState
@@ -44,11 +46,12 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public GameObject rotateRig;
     public GameObject rotatePivote;
     public float rollSpeed = 50f;
-    public float rollSpinFactor = 1f; 
+    public float rollSpinFactor = 1f;
     public Animator bodyAnim;
     public float rollTime;
     public int rollReflectLayer;
     public Collider bodyCollider;
+    public float toRollTimer = 0.14f;
     [Header("Slam State")]
     public float minSlamUpwardVelocity = 100;
     public float maxSlamUpwardVelocity = 200;
@@ -69,7 +72,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     }
     // void Start()
     // {
-        
+
     // }
     public void SetDestination(Vector3 position)
     {
@@ -140,6 +143,8 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     }
     public void ChangeState(BaseBoss1State nextState = null)
     {
+        //return;
+        float distance = Vector3.Distance(player.position, transform.position);
         Debug.Log("[Boss1Script]Changing State");
         if (nextState != null)
         {
@@ -151,6 +156,11 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
             currentState.ExitState(this);
             if (currentState.state == Boss1State.Chase)
             {
+                if (distance < distanceToStop)
+                {
+                    laserState.EnterState(this);
+                    return;
+                }
                 float rand = Random.value;
                 if (rand < 0.3f)
                 {
@@ -167,20 +177,6 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
                     Debug.Log("[Boss1Script]Choosing Roll");
                     rollingState.EnterState(this);
                 }
-            }
-            else if (currentState.state == Boss1State.Slam)
-            {
-                // if (Random.value > 0.5f)
-                // {
-                //     Debug.Log("Choosing Laser");
-                //     laserState.EnterState(this);
-                // }
-                // else
-                // {
-
-                //     rollingState.EnterState(this);
-                // }
-                chasingState.EnterState(this);
             }
             else
             {
@@ -211,5 +207,5 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     {
         Destroy(gameObject);
     }
-    
+
 }

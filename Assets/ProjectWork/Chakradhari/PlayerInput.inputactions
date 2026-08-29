@@ -220,19 +220,8 @@
                 },
                 {
                     "name": "",
-                    "id": "a4c0e166-173f-49fc-b5e4-d877cf534b00",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "3cfc027d-8a2e-4c65-a9c4-c2df2d7edbdd",
-                    "path": "<Keyboard>/e",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

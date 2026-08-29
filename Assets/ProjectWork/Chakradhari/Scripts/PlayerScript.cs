@@ -27,7 +27,7 @@ public class PlayerScript : MonoBehaviour
     public float _speed;
     //public float maxSpeed;
     // input provided by the player
-    bool isActive = true;
+    //bool isActive = true;
     public Vector2 moveInput;
     public float jumpHeight = 1f;
     //rotation varibales
@@ -153,17 +153,6 @@ public class PlayerScript : MonoBehaviour
         //     );
         // }
     }
-    public void SetInputActive(bool toStatus)
-    {
-        if (toStatus == isActive)
-        {
-            Debug.Log("Invalid final state" + toStatus);
-        }
-        else
-        {
-            isActive = toStatus;
-        }
-    }
     public void GameOver()
     {
         uIController.GameOver();
@@ -178,15 +167,13 @@ public class PlayerScript : MonoBehaviour
     // All player inputs from input system
     void OnMove(InputValue input)
     {
-        if (isActive)
-        {
             moveInput = input.Get<Vector2>();
             SetSpeed(currentSpeed * moveInput.y);
-        }
+        
     }
     void OnPunch()
     {
-        if (isActive)
+        if (currentState.state != PlayerState.punch)
         {
             playerAnim.SetTrigger("Punch");
             ChangeState(PlayerState.punch);
@@ -194,21 +181,19 @@ public class PlayerScript : MonoBehaviour
     }
     void OnSlash()
     {
-        if (isActive)
-        {
+        
+        
             //playerAnim.SetTrigger("Slash");
-        }
     }
     void OnDash()
     {
-        if (isActive)
-        {
+        
+        
             //playerAnim.SetTrigger("Dash");
-        }
     }
     void OnJump()
     {
-        if (cc.isGrounded && isActive)
+        if (cc.isGrounded)
         {
             jump = true;
         }
