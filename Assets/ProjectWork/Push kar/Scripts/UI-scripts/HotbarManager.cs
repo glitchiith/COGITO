@@ -166,6 +166,16 @@ public class HotbarManager : MonoBehaviour
         }
         else if (slot.ContainsConsumable())
         {
+            if (slot.consumable.IsThrowable)
+            {
+                Debug.Log(
+                    $"[HotbarManager] {slot.consumable.ConsumableName} " +
+                    "is throwable and cannot be used with F."
+                );
+
+                return;
+            }
+
             UseConsumable(slot);
         }
     }
