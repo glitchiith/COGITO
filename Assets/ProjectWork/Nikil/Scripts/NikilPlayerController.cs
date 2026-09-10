@@ -62,5 +62,8 @@ public sealed class NikilPlayerController : MonoBehaviour
     private void OnDisable()
     {
         moveInput = Vector2.zero;
+
+        if (playerAnimator != null)
+            playerAnimator.SetFloat(SpeedHash, 0f);
     }
 }
