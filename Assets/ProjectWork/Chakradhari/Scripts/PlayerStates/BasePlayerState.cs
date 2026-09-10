@@ -1,6 +1,8 @@
 public enum PlayerState
 {
     NormalMoving = 0,
+    stall = 1,
+    punch = 2
 }
 public abstract class BasePlayerState
 {

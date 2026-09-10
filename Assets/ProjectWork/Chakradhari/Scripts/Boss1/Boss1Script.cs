@@ -1,13 +1,16 @@
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+using UnityEngine.AI;
 [RequireComponent(typeof(LineRenderer))]
 [RequireComponent(typeof(CharacterController))]
-public class Boss1Script : MonoBehaviour
+public class Boss1Script : MonoBehaviour, IEnemyHealth
 {
     public float speed;
     public float accelerationDueToGravity = -9.8f;
     //public NavMeshAgent agent;
     public Transform player;
     public float maxDistanceBeforeStart;
+    public float distanceToStop = 5f;
     public float stoppingDistance = 20f;
     public Vector3 velocity;
     Vector3 lookDirection;
@@ -15,7 +18,6 @@ public class Boss1Script : MonoBehaviour
     public float maxSpeed = 20f;
     public float maxIdleTime = 3f;
     public float rotateSpeed = 10f;
-    public float maxChaseTime = 10f;
 
     //States of player
     public BaseBoss1State currentState;
@@ -24,45 +26,82 @@ public class Boss1Script : MonoBehaviour
     public BaseBoss1State laserState = new Boss1Laser();
     public BaseBoss1State rollingState = new Boss1Rolling();
     public BaseBoss1State slamState = new Boss1Slam();
+    //Chasing State
+    [Header("Chasing State")]
+    private NavMeshPath path;
+    public float dirUpdateDelay = 0.5f;
+    public float maxChaseTime = 10f;
+    public float minChaseTime = 2f;
     // LaserState
     [Header("Laser Settings")]
     public float maxLaserAttackDelay = 5f;
     public float laserLifetime = 2f;
     public GameObject laserGunJoint;
     public float laserRotateSpeed = 10f;
-    public float laserDamage = 10;
+    public float laserDamageSpeed = 10;
     public LineRenderer lr;
     public LayerMask noLaserEffect;
     // Rolling state
     [Header("Rolling State")]
+    public GameObject rotateRig;
+    public GameObject rotatePivote;
     public float rollSpeed = 50f;
+    public float rollSpinFactor = 1f;
     public Animator bodyAnim;
     public float rollTime;
     public int rollReflectLayer;
+    public Collider bodyCollider;
+    //public float toRollTimer = 0.14f;
     [Header("Slam State")]
     public float minSlamUpwardVelocity = 100;
     public float maxSlamUpwardVelocity = 200;
+    public float slamForce = 1000f;
+    public float slamRadius = 20f;
+    public float upwardsModifier = 2f;
+    public float slamEndAnimationTImer = 0.14f;
+
     //public float delayToAppearSlam = 2f;
     void Awake()
     {
         lr = GetComponent<LineRenderer>();
         cc = GetComponent<CharacterController>();
         lr.enabled = false;
-        currentState = chasingState;
-        currentState.EnterState(this);
+        currentState = slamState;
         speed = maxSpeed;
+        path = new NavMeshPath();
+        currentState.EnterState(this);
     }
+    // void Start()
+    // {
+
+    // }
     public void SetDestination(Vector3 position)
     {
         float y = velocity.y;
         velocity = speed * Vector3.ProjectOnPlane(position - transform.position, Vector3.up).normalized;
         velocity.y = y;
     }
+    public void SetPlayerAsDestination()
+    {
+        bool found = NavMesh.CalculatePath(transform.position, player.position, NavMesh.AllAreas, path);
+        if (found)
+        {
+            float y = velocity.y;
+            velocity = speed * Vector3.ProjectOnPlane(path.corners[1] - transform.position, Vector3.up).normalized;
+            velocity.y = y;
+            Debug.Log("[Boss1Script] Found path to player " + path.corners.Length);
+        }
+        else
+        {
+            SetDestination(player.position);
+        }
+    }
     public void SetVelocity(Vector3 newVelocity)
     {
         float y = velocity.y;
         velocity = newVelocity.normalized * speed;
         velocity.y = y;
+        //Debug.Log("Set speed to " + speed);
     }
     public void SetPosition(Vector3 pos)
     {
@@ -76,6 +115,7 @@ public class Boss1Script : MonoBehaviour
     {
         currentState.UpdateState(this);
         MoveBoss();
+        //Debug.Log("Speed:" + speed);
     }
     public float DistanceFromPlayer()
     {
@@ -104,7 +144,8 @@ public class Boss1Script : MonoBehaviour
     }
     public void ChangeState(BaseBoss1State nextState = null)
     {
-        Debug.Log("[Boss1Script]Changin State");
+        float distance = Vector3.Distance(player.position, transform.position);
+        Debug.Log("[Boss1Script]Changing State");
         if (nextState != null)
         {
             currentState.ExitState(this);
@@ -115,13 +156,18 @@ public class Boss1Script : MonoBehaviour
             currentState.ExitState(this);
             if (currentState.state == Boss1State.Chase)
             {
+                if (distance < distanceToStop)
+                {
+                    laserState.EnterState(this);
+                    return;
+                }
                 float rand = Random.value;
                 if (rand < 0.3f)
                 {
                     Debug.Log("[Boss1Script]Choosing slam");
                     slamState.EnterState(this);
                 }
-                else if(rand  < 0.7f)
+                else if (rand < 0.7f)
                 {
                     Debug.Log("[Boss1Script]Choosing Laser");
                     laserState.EnterState(this);
@@ -132,54 +178,17 @@ public class Boss1Script : MonoBehaviour
                     rollingState.EnterState(this);
                 }
             }
-            else if (currentState.state == Boss1State.Slam)
-            {
-                if (Random.value > 0.5f)
-                {
-                    Debug.Log("Choosing Laser");
-                    laserState.EnterState(this);
-                }
-                else
-                {
-                    
-                    rollingState.EnterState(this);
-                }
-            }
             else
             {
                 chasingState.EnterState(this);
             }
         }
     }
-    public bool ShootLaser()
-    {
-        if (Physics.Raycast(
-                origin: laserGunJoint.transform.position + 2 * laserGunJoint.transform.forward,
-                direction: laserGunJoint.transform.forward,
-                hitInfo: out RaycastHit ray,
-                maxDistance: 1000f,
-                layerMask: ~noLaserEffect
-               )
-               )
-        {
-            lr.enabled = true;
-            lr.SetPosition(0, laserGunJoint.transform.position);
-            lr.SetPosition(1, ray.point);
-
-            if (ray.collider.TryGetComponent(out HealthScript hs))
-            {
-                hs.TakeDamage(laserDamage);
-            }
-            //Invoke(nameof(StopLaser), laserLifetime);
-            return true;
-        }
-        return false;
-    }
-    public void StopLaser()
-    {
-        //Debug.Log("Looking forward");
-        ChangeState(chasingState);
-    }
+    // public void StopLaser()
+    // {
+    //     //Debug.Log("Looking forward");
+    //     ChangeState(chasingState);
+    // }
     void OnControllerColliderHit(ControllerColliderHit hit)
     {
         if (currentState is IBoss1Trigger bt)
@@ -187,11 +196,16 @@ public class Boss1Script : MonoBehaviour
             bt.OnBossCollide(hit, this);
         }
     }
-    void OnTriggerEnter(Collider other)
+    // void OnTriggerEnter(Collider other)
+    // {
+    //     if (currentState is IBoss1Trigger bt)
+    //     {
+    //         bt.OnBossTriggerEnter(other, this);
+    //     }
+    // }
+    public void Die()
     {
-        if (currentState is IBoss1Trigger bt)
-        {
-            bt.OnBossTriggerEnter(other, this);
-        }
+        Destroy(gameObject);
     }
+
 }

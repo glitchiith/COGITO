@@ -1,3 +1,4 @@
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
@@ -6,22 +7,26 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
     {
         state = Boss1State.Roll;
     }
-    private static readonly int RollingHash = Animator.StringToHash("Rolling");
+    private static readonly int RollingHash = Animator.StringToHash("StartRoll");
+    Quaternion originalRotation;
     float timer = 0f;
     public override void EnterState(Boss1Script bs)
     {
         timer = 0f;
-        bs.bodyAnim.SetBool(RollingHash, true);
+        bs.bodyAnim.SetTrigger(RollingHash);
         base.EnterState(bs);
-        //Debug.Log("Currently should roll");
         bs.speed = bs.rollSpeed;
-        bs.SetDestination(bs.player.transform.position);
+        bs.SetDestination(bs.transform.position);
+        bs.bodyCollider.isTrigger = true;
+        originalRotation = bs.rotateRig.transform.rotation;
     }
 
     public override void ExitState(Boss1Script bs)
     {
-        bs.bodyAnim.SetBool(RollingHash, false);
+        bs.bodyAnim.enabled = true;
         bs.speed = bs.maxSpeed;
+        bs.bodyCollider.isTrigger = false;
+        bs.rotateRig.transform.rotation = originalRotation;
     }
 
     public void OnBossCollide(ControllerColliderHit hit, Boss1Script bs)
@@ -31,9 +36,6 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
             //Debug.Log("reflect wall");
             Vector3 normalComp = Vector3.Project(bs.velocity, hit.normal);
             bs.SetVelocity(bs.velocity - 2 * normalComp);
-        }else if (hit.gameObject.TryGetComponent(out HealthScript hs))
-        {
-            hs.TakeDamage(10f);
         }
     }
 
@@ -44,13 +46,14 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
         {
             bs.ChangeState(bs.chasingState);
         }
+        bs.rotateRig.transform.RotateAround(bs.rotatePivote.transform.position, bs.transform.right, Time.deltaTime*bs.rollSpeed*bs.rollSpinFactor);
     }
 
-    public void OnBossTriggerEnter(Collider other, Boss1Script bs)
-    {
-        if(other.TryGetComponent(out HealthScript hs))
-        {
-            hs.TakeDamage(10f);
-        }
-    }
+    // public void OnBossTriggerEnter(Collider other, Boss1Script bs)
+    // {
+    //     if(other.TryGetComponent(out HealthScript hs))
+    //     {
+    //         hs.TakeDamage(10f, false);
+    //     }
+    // }
 }

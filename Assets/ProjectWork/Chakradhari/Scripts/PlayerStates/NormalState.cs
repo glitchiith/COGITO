@@ -4,7 +4,7 @@ public class NormalState : BasePlayerState
 {
     public NormalState()
     {
-        state = PlayerState.NormalMoving;
+        this.state = PlayerState.NormalMoving;
     }
     public override void EnterState(PlayerScript ps)
     {
