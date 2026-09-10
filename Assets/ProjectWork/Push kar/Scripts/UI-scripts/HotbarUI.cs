@@ -60,6 +60,8 @@ public class HotbarUI : MonoBehaviour
         {
             slotUIs[index].SetConsumable(slot.consumable, slot.consumableQuantity);
         }
+        else if (slot.ContainsThrowable())                   
+            slotUIs[index].SetThrowable(slot.throwable, slot.throwableQuantity);
     }
 
     private void UpdateSelection()

@@ -166,6 +166,16 @@ public class HotbarManager : MonoBehaviour
         }
         else if (slot.ContainsConsumable())
         {
+            if (slot.consumable.IsThrowable)
+            {
+                Debug.Log(
+                    $"[HotbarManager] {slot.consumable.ConsumableName} " +
+                    "is throwable and cannot be used with F."
+                );
+
+                return;
+            }
+
             UseConsumable(slot);
         }
     }
@@ -315,17 +325,99 @@ public class HotbarManager : MonoBehaviour
         Debug.Log("[HotbarManager] No empty slots for consumable.");
         return false;
     }
+    public bool AddThrowable(ThrowableData throwable, int quantity = 1)
+    {
+        if (throwable == null)
+            return false;
+
+        // check if already in hotbar → stack it
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i].throwable == throwable)
+            {
+                slots[i].throwableQuantity += quantity;
+                Debug.Log($"[HotbarManager] Stacked {throwable.ThrowableName}. " +
+                        $"Total: {slots[i].throwableQuantity}");
+                NotifyHotbarChanged();
+                return true;
+            }
+        }
+
+        // otherwise find empty slot
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i].IsEmpty())
+            {
+                slots[i].throwable = throwable;
+                slots[i].throwableQuantity = quantity;
+                Debug.Log($"[HotbarManager] Added {throwable.ThrowableName} " +
+                        $"to slot {i + 1}");
+                NotifyHotbarChanged();
+                return true;
+            }
+        }
+
+        Debug.Log("[HotbarManager] No empty slots for throwable.");
+        return false;
+    }
+
+    public void NotifyHotbarChanged()
+    {
+        OnHotbarChanged?.Invoke();
+    }
 
 
     // =========================
     // TESTING
     // =========================
 
-    [SerializeField] private Buff testTemporaryBuff;
+    // [SerializeField] private Buff testTemporaryBuff;
 
-    [ContextMenu("Test Add Temporary Buff To Hotbar")]
-    public void TestAddTemporaryBuffToHotbar()
+    // [ContextMenu("Test Add Temporary Buff To Hotbar")]
+    // public void TestAddTemporaryBuffToHotbar()
+    // {
+    //     AddTemporaryBuff(testTemporaryBuff);
+    // }
+    // [SerializeField] private ThrowableData testThrowable;
+
+    // [ContextMenu("Test Add Throwable To Hotbar")]
+    // public void TestAddThrowableToHotbar()
+    // {
+    //     if (testThrowable == null)
+    //     {
+    //         Debug.LogWarning("[HotbarManager] testThrowable is not assigned!");
+    //         return;
+    //     }
+
+    //     HotbarSlot emptySlot = null;
+
+    //     for (int i = 0; i < slots.Length; i++)
+    //     {
+    //         if (slots[i].IsEmpty())
+    //         {
+    //             emptySlot = slots[i];
+    //             Debug.Log($"[HotbarManager] Found empty slot at index {i}");
+    //             break;
+    //         }
+    //     }
+
+    //     if (emptySlot == null)
+    //     {
+    //         Debug.LogWarning("[HotbarManager] No empty slots found!");
+    //         return;
+    //     }
+
+    //     emptySlot.throwable = testThrowable;
+    //     emptySlot.throwableQuantity = testThrowable.Quantity;
+    //     NotifyHotbarChanged();
+    //     Debug.Log($"[HotbarManager] Added throwable: {testThrowable.ThrowableName}");
+    // }
+
+    [SerializeField] private ThrowableData testThrowable;
+
+    [ContextMenu("Test Add Throwable To Hotbar")]
+    public void TestAddThrowableToHotbar()
     {
-        AddTemporaryBuff(testTemporaryBuff);
+        AddThrowable(testThrowable);
     }
 }

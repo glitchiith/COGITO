@@ -142,13 +142,13 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "CameraViewChange",
-                    "type": "Value",
-                    "id": "5fb485ad-e0d5-4959-ae75-cee037607e08",
-                    "expectedControlType": "Axis",
+                    "name": "ThrowInput",
+                    "type": "Button",
+                    "id": "74d74733-c22f-46ff-8c40-44f0c73e5b4a",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -439,37 +439,15 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "1D Axis",
-                    "id": "3e5c50bd-0497-474a-b32c-5b7cd26a2d07",
-                    "path": "1DAxis",
+                    "name": "",
+                    "id": "ef93890d-0b4a-432e-acae-145fa76d1877",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "CameraViewChange",
-                    "isComposite": true,
+                    "action": "ThrowInput",
+                    "isComposite": false,
                     "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
-                    "id": "d2d3e1c7-3d64-4d16-a82f-01f0346e7bd2",
-                    "path": "<Keyboard>/p",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CameraViewChange",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "positive",
-                    "id": "24f4afc1-93be-4540-8182-310e8d6368fc",
-                    "path": "<Keyboard>/o",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CameraViewChange",
-                    "isComposite": false,
-                    "isPartOfComposite": true
                 }
             ]
         },
