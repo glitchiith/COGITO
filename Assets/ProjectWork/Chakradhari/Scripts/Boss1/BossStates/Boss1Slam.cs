@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+
 using UnityEngine;
 
 public class Boss1Slam : BaseBoss1State
@@ -6,8 +6,6 @@ public class Boss1Slam : BaseBoss1State
     bool teleported = true;
     bool damageApplied = false;
     float slamUpwardVelocity = 0f;
-    float startAnimTimer = 0f;
-    float animationTimer = 0f;
     public Boss1Slam()
     {
         state = Boss1State.Slam;
@@ -17,7 +15,6 @@ public class Boss1Slam : BaseBoss1State
         slamUpwardVelocity = (bs.maxSlamUpwardVelocity - bs.minSlamUpwardVelocity) * Random.value + bs.minSlamUpwardVelocity;
         teleported = false;
         damageApplied = false;
-        startAnimTimer = 0f;
         bs.bodyAnim.SetTrigger("StartJump");
         base.EnterState(bs);
         bs.AddUpwardImpulse(slamUpwardVelocity);
@@ -36,6 +33,7 @@ public class Boss1Slam : BaseBoss1State
     {
         if (bs.cc.isGrounded && teleported && !damageApplied)
         {
+            bs.bodyAnim.enabled = true;
             Collider[] obj = Physics.OverlapSphere(bs.transform.position, 10f);
             //Debug.Log("Number of collisions " + obj.Length);
             damageApplied = true;
@@ -54,37 +52,31 @@ public class Boss1Slam : BaseBoss1State
                     rb.AddExplosionForce(bs.slamForce, bs.transform.position - bs.transform.position.y * Vector3.up, bs.slamRadius, bs.upwardsModifier, ForceMode.Force);
                 }
             }
+            bs.ChangeState(bs.chasingState);
         }
         if (!teleported && bs.velocity.y < 0)
         {
-            //Debug.Log("Anim timer" + startAnimTimer);
+            Debug.Log("Enabled animation");
+            bs.bodyAnim.enabled = false;
             teleported = true;
             //bs.SetPosition(bs.player.position);
             Vector3 jumpDir = bs.player.position - bs.transform.position;
             float height = jumpDir.y;
             jumpDir -= Vector3.up * jumpDir.y;
             bs.velocity = jumpDir * Mathf.Sqrt(bs.accelerationDueToGravity / (2 * height));
-            startAnimTimer = Mathf.Sqrt(-2 * bs.transform.position.y / bs.accelerationDueToGravity) - 0.14f;
+            //startAnimTimer = Mathf.Max(0.1f, Mathf.Sqrt(-2 * bs.transform.position.y / bs.accelerationDueToGravity) - bs.slamEndAnimationTImer);
+            //Debug.Log("[Slam] Start Anim timer" + startAnimTimer);
             //Debug.Log("Anim timer" + startAnimTimer);
         }
-        if (startAnimTimer > 0)
-        {
-            //Debug.Log("Anim timer" + startAnimTimer);
-            startAnimTimer -= Time.deltaTime;
-            if (startAnimTimer < 0)
-            {
-                //Debug.Log("Activated anim");
-                bs.bodyAnim.enabled = true;
-                animationTimer = 0.14f;
-            }
-        }else if(animationTimer > 0f)
-        {
-            animationTimer -= Time.deltaTime;
-            if(animationTimer < 0f)
-            {
-                bs.ChangeState(bs.chasingState);
-            }
-        }
-        
+        // if (startAnimTimer > 0)
+        // {
+        //     //Debug.Log("Anim timer" + startAnimTimer);
+        //     startAnimTimer -= Time.deltaTime;
+        //     if (startAnimTimer < 0)
+        //     {
+        //         Debug.Log("[Slam] Activated anim");
+        //         bs.bodyAnim.enabled = true;
+        //     }
+        // }
     }
 }

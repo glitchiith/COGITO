@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 [RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(LineRenderer))]
 public class Boss2Script : MonoBehaviour, IEnemyHealth
 {
-    public float speed;
+    float speed;
     public float accelerationDueToGravity = -9.8f;
     public Transform player;
     public float maxDistanceBeforeStart;
@@ -25,6 +26,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public BaseBoss2State dashState = new Boss2Dash();
     public BaseBoss2State teleportState = new Boss2Teleport();
     public BaseBoss2State stillState = new Boss2Still();
+    public BaseBoss2State deathState = new Boss2Death();
     public Animator anim;
 
     private NavMeshPath path;
@@ -41,22 +43,30 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public float minFalterInterval = 1f;
     public float falterIntervalDelta = 1f;
     [Header("Dash State")]
+    //public float dashSpeed = 20f;
     public float dashSpeed = 20f;
     public float dashTimer = 2f;
+    public AnimationCurve dashSpeedCurve;
     [Header("Teleport State")]
     public BlinkNodeScript[] blinkNodes;
+    public LineRenderer lr;
     public float blinkTime = 0f;
     public List<int> order;
     public float moveTime = 3f;
     int currentNode = 0;
+    [Header("Death State")]
+    public float deathTime = 3f;
     // bool isTeleporting = false;
     void Awake()
     {
         cc = GetComponent<CharacterController>();
-        currentState = spinState;
+        lr = GetComponent<LineRenderer>();
+        lr.enabled = false;
+        currentState = dashState;
         speed = maxSpeed;
         path = new NavMeshPath();
         currentState.EnterState(this);
+        //SetUpTeleportBlink();
     }
     public void SetDestination(Vector3 position)
     {
@@ -85,6 +95,11 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         velocity = newVelocity.normalized * speed;
         velocity.y = y;
         Debug.Log("Set speed to " + speed);
+    }
+    public void SetSpeed(float speed)
+    {
+        this.speed = speed;
+        velocity = velocity.normalized * speed;
     }
     public void SetPosition(Vector3 pos)
     {
@@ -145,7 +160,6 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     }
     public void ChangeState(BaseBoss2State nextState = null)
     {
-        return;
         currentState.ExitState(this);
         if (nextState == null)
         {
@@ -182,7 +196,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     }
     public void Die()
     {
-        Destroy(gameObject);
+        ChangeState(deathState);
     }
     void SetUpTeleportBlink()
     {
@@ -212,6 +226,8 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         //     Debug.Log(i);
         // }
         Debug.Log("[Tele] completed setup");
+        lr.enabled = true;
+        lr.positionCount = 0;
         StartCoroutine(RunBlink());
     }
     IEnumerator RunBlink()
@@ -231,6 +247,8 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
                     teleportState.EnterState(this);
                     yield break;
                 }
+                lr.positionCount += 1;
+                lr.SetPosition(currentNode, blinkNodes[order[currentNode]].GetPos());
                 blinkNodes[order[currentNode]].SetNext(blinkTime);
                 //Debug.Log("Activated "+ currentNode);
                 currentNode++;
@@ -241,8 +259,9 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     }
     public void FalterVelocity(float distanceMultiplier = 1)
     {
-        Vector2 delta = falterPower*distanceMultiplier * Random.insideUnitCircle;
+        Vector2 delta = falterPower * distanceMultiplier * Random.insideUnitCircle;
         velocity += new Vector3(delta.x, 0, delta.y);
-        Debug.Log("[Falter]");
+        //SetDestination(transform.position + new Vector3(delta.x, 0, delta.y));
+        //Debug.Log("[Falter]" + delta);
     }
 }

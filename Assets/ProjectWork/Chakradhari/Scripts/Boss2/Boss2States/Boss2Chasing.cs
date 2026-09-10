@@ -11,11 +11,13 @@ public class Boss2Chasing : BaseBoss2State
     public override void EnterState(Boss2Script bs)
     {
         updateDirTimer= 0f;
+        bs.anim.SetBool("Chase", true);
         base.EnterState(bs);
     }
 
     public override void UpdateState(Boss2Script bs)
     {
+        bs.MoveBoss();
         updateDirTimer += Time.deltaTime;
         timer += Time.deltaTime;
         if (updateDirTimer > bs.dirUpdateDelay)
@@ -42,11 +44,11 @@ public class Boss2Chasing : BaseBoss2State
             bs.SetDestination(bs.transform.position);
             bs.ChangeState();
         }
-        bs.MoveBoss();
     }
 
     public override void ExitState(Boss2Script bs)
     {
         timer = 0f;
+        bs.anim.SetBool("Chase", false);
     }
 }

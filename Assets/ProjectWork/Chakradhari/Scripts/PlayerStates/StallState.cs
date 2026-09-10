@@ -1,4 +1,3 @@
-using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
 
 public class StallState : BasePlayerState
@@ -15,12 +14,12 @@ public class StallState : BasePlayerState
         //ps.SetSpeed(0);
         timer = 0;
         maxTimer = ps.stallTime;
-        Debug.Log("Entered Stall state");
+        //Debug.Log("Entered Stall state");
     }
     public override void ExitState(PlayerScript ps)
     {
         //ps.SetSpeed(ps.normalSpeed);
-        Debug.Log("Exited Stall state");
+        //Debug.Log("Exited Stall state");
     }
 
     public override void UpdateState(PlayerScript ps)

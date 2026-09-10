@@ -29,5 +29,4 @@ public class EnemyHealthScript : MonoBehaviour
             Debug.Log("No Health Display Found");
         }
     }
-
 }

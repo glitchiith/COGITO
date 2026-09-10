@@ -29,7 +29,7 @@ public class HealthScript : MonoBehaviour
         }
         if (shouldStall)
         {
-            Debug.Log("[HealthScript] Entering stall");
+            //Debug.Log("[HealthScript] Entering stall");
             ps.StallNow(damageStallTime);
         }
         targetHealth -= damage;

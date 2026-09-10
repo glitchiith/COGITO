@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Boss1BodyScript : MonoBehaviour
@@ -10,12 +11,40 @@ public class Boss1BodyScript : MonoBehaviour
             hs.TakeDamage(10f, true);
         }
     }
-    public void SetPlayerAsDestination()
+    // public void SetPlayerAsDestination()
+    // {
+    //     if (bs.currentState.state == Boss1State.Roll)
+    //     {
+    //         bs.SetPlayerAsDestination();
+    //     }
+    // }
+    // public void EndSlam()
+    // {
+    //     bs.ChangeState(bs.chasingState);
+    // }
+    public void ApplyIdleEnd()
     {
         if (bs.currentState.state == Boss1State.Roll)
         {
             bs.SetPlayerAsDestination();
+            bs.bodyAnim.enabled = false;
         }
+        else if (bs.currentState.state == Boss1State.Slam)
+        {
+            if (!bs.cc.isGrounded)
+            {
+                Debug.Log("Slam not completed");
+                bs.bodyAnim.enabled = false;
+            }
+            else
+            {
+                Debug.Log("Slam completed so not stopping anim");
+            }
+        }
+    }
+    public void ChangeState()
+    {
+        bs.ChangeState(bs.chasingState);
     }
 }
 

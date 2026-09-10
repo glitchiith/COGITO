@@ -1,12 +1,13 @@
-using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(HealthScript))]
 [RequireComponent(typeof(BuffManager))]
+
+[RequireComponent(typeof(HotbarManager))]
 public class PlayerScript : MonoBehaviour
 {
+    public static PlayerScript ps;
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     public CameraScript cameraScript;
     public BasePlayerState currentState;
@@ -59,7 +60,7 @@ public class PlayerScript : MonoBehaviour
     //Attack Settings
     [Header("Attack Settings")]
     public float forwardOffset = 2f;
-    public float upwardOffset= 1f;
+    public float upwardOffset = 1f;
     public float size = 2f;
     void OnDrawGizmos()
     {
@@ -68,6 +69,7 @@ public class PlayerScript : MonoBehaviour
 
     void Start()
     {
+        ps = this;
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
         hotbarManager = GetComponent<HotbarManager>();
@@ -157,19 +159,17 @@ public class PlayerScript : MonoBehaviour
     {
         uIController.GameOver();
     }
-    // void OnTriggerStay(Collider other)
-    // {
-    //     if (currentState is IPlayerAttack pa)
-    //     {
-    //         pa.TriggerStay(other, this);
-    //     }
-    // }
+    // Static methods for enemies
+    public static Vector3 GetPosition()
+    {
+        return ps.transform.position;
+    }
     // All player inputs from input system
     void OnMove(InputValue input)
     {
-            moveInput = input.Get<Vector2>();
-            SetSpeed(currentSpeed * moveInput.y);
-        
+        moveInput = input.Get<Vector2>();
+        SetSpeed(currentSpeed * moveInput.y);
+
     }
     void OnPunch()
     {
@@ -181,15 +181,13 @@ public class PlayerScript : MonoBehaviour
     }
     void OnSlash()
     {
-        
-        
-            //playerAnim.SetTrigger("Slash");
+        //playerAnim.SetTrigger("Slash");
     }
     void OnDash()
     {
-        
-        
-            //playerAnim.SetTrigger("Dash");
+
+
+        //playerAnim.SetTrigger("Dash");
     }
     void OnJump()
     {
@@ -211,5 +209,5 @@ public class PlayerScript : MonoBehaviour
         }
     }
     //--------------------------------------
-    
+
 }

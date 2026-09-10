@@ -7,8 +7,8 @@ public class IdleStateEnter : StateMachineBehaviour
         if (animator.TryGetComponent(out Boss1BodyScript bsb1))
         {
                 Debug.Log("Rolling towards player");
-                bsb1.SetPlayerAsDestination();
+                bsb1.ApplyIdleEnd();
         }
-        animator.enabled = false;
+        //animator.enabled = false;
     }
 }

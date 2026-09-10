@@ -14,7 +14,7 @@ public class Boss2Spin : BaseBoss2State
     {
         base.EnterState(bs);
         bs.anim.SetBool("Spin", true);
-        bs.speed = bs.spinSpeed;
+        bs.SetSpeed(bs.spinSpeed);
     }
 
     public override void UpdateState(Boss2Script bs)
@@ -25,16 +25,16 @@ public class Boss2Spin : BaseBoss2State
         if (timer > bs.maxSpinTime)
         {
             bs.ChangeState();
-            timer = 0;
         }
         if (dirTimer > bs.spinUpdateTime)
         {
+            dirTimer = 0;
             bs.SetPlayerAsDestination();
-            dirTimer = 0f;
         }
         if (falterTimer > falterTimerEnd)
         {
             falterTimerEnd = Random.value*bs.falterIntervalDelta + bs.minFalterInterval;
+            falterTimer = 0;
             bs.FalterVelocity();
         }
         bs.MoveBossNoRotate();
@@ -42,6 +42,8 @@ public class Boss2Spin : BaseBoss2State
 
     public override void ExitState(Boss2Script bs)
     {
+        timer = 0;
+        dirTimer = 0;
         bs.anim.SetBool("Spin", false);
     }
 }

@@ -36,7 +36,7 @@ public class Boss2Teleport : BaseBoss2State
             Debug.Log("Curridx " + currOrderIdx + " length " + bs.blinkNodes.Length);
             Debug.Log("currOrderIdx " + currOrderIdx + " bsOrder " + bs.order.Count);
             Vector3 target = bs.blinkNodes[bs.order[currOrderIdx]].GetPos();
-            bs.speed = Vector3.Distance(bs.transform.position, target) / bs.moveTime;
+            bs.SetSpeed(Vector3.Distance(bs.transform.position, target) / bs.moveTime);
             bs.SetDestination(target);
             if (currOrderIdx > 0)
             {
@@ -52,7 +52,8 @@ public class Boss2Teleport : BaseBoss2State
     {
         bs.blinkNodes[bs.order[currOrderIdx - 1]].SetNormal();
         currOrderIdx = 0;
-        bs.speed = bs.maxSpeed;
+        bs.SetSpeed(bs.maxSpeed);
         bs.SetDestination(bs.transform.position);
+        bs.lr.enabled = false;
     }
 }

@@ -20,7 +20,7 @@ public class BlinkNodeScript : MonoBehaviour
         color1.SetColor("_BaseColor", Color.blue);
         color2.SetColor("_BaseColor", Color.red);
         ColorRenderer.SetPropertyBlock(color1);
-        Debug.Log("Color changed");
+        //Debug.Log("Color changed");
         //SetNext(1f);
     }
     public void SetNext(float blinkTime)

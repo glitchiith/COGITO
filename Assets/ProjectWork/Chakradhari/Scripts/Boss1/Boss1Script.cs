@@ -51,13 +51,14 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public float rollTime;
     public int rollReflectLayer;
     public Collider bodyCollider;
-    public float toRollTimer = 0.14f;
+    //public float toRollTimer = 0.14f;
     [Header("Slam State")]
     public float minSlamUpwardVelocity = 100;
     public float maxSlamUpwardVelocity = 200;
     public float slamForce = 1000f;
     public float slamRadius = 20f;
     public float upwardsModifier = 2f;
+    public float slamEndAnimationTImer = 0.14f;
 
     //public float delayToAppearSlam = 2f;
     void Awake()
@@ -65,7 +66,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
         lr = GetComponent<LineRenderer>();
         cc = GetComponent<CharacterController>();
         lr.enabled = false;
-        currentState = laserState;
+        currentState = slamState;
         speed = maxSpeed;
         path = new NavMeshPath();
         currentState.EnterState(this);
@@ -100,7 +101,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
         float y = velocity.y;
         velocity = newVelocity.normalized * speed;
         velocity.y = y;
-        Debug.Log("Set speed to " + speed);
+        //Debug.Log("Set speed to " + speed);
     }
     public void SetPosition(Vector3 pos)
     {
@@ -143,7 +144,6 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     }
     public void ChangeState(BaseBoss1State nextState = null)
     {
-        //return;
         float distance = Vector3.Distance(player.position, transform.position);
         Debug.Log("[Boss1Script]Changing State");
         if (nextState != null)

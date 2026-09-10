@@ -5,7 +5,8 @@ public enum Boss2State
     Teleport,
     Dash,
     Chasing,
-    Still
+    Still,
+    Dying
  }
 
 public abstract class BaseBoss2State
