@@ -37,6 +37,7 @@ public class Room : MonoBehaviour
 
     [Header("Door Configuration")]
     [SerializeField] private RoomDoors roomDoors = RoomDoors.None;
+    private RoomDoors unlockedDoors = RoomDoors.None;
 
     [Header("Door References")]
     [SerializeField] private Transform northDoor;
@@ -51,6 +52,7 @@ public class Room : MonoBehaviour
     [SerializeField] private Transform westDoorBlock;
 
     public BoxCollider RoomCollider => roomCollider;
+    public RoomDoors UnlockedDoors => unlockedDoors;
     public Transform NorthDoor => northDoor;
     public Transform SouthDoor => southDoor;
     public Transform EastDoor => eastDoor;
@@ -90,8 +92,18 @@ public class Room : MonoBehaviour
         return roomDoors;
     }
 
+    public void SetDoors(RoomDoors doors)
+    {
+        roomDoors = doors;
+        unlockedDoors = roomDoors;
+        ApplyDoorConfiguration();
+    }
+
     public void ApplyDoorConfiguration()
     {
+        if (!Application.isPlaying)
+            unlockedDoors = roomDoors;
+
         SetDoorState(RoomDoors.North, northDoor, northDoorBlock);
         SetDoorState(RoomDoors.South, southDoor, southDoorBlock);
         SetDoorState(RoomDoors.East, eastDoor, eastDoorBlock);
@@ -101,9 +113,16 @@ public class Room : MonoBehaviour
     private void SetDoorState(RoomDoors door, Transform doorReference, Transform doorBlockReference)
     {
         bool hasDoor = HasDoors(door);
+        bool isUnlocked = (unlockedDoors & door) != 0;
 
         if (doorReference != null)
+        {
             doorReference.gameObject.SetActive(hasDoor);
+
+            BoxCollider doorCollider = doorReference.GetComponent<BoxCollider>();
+            if (doorCollider != null)
+                doorCollider.isTrigger = hasDoor && isUnlocked;
+        }
 
         if (doorBlockReference != null)
             doorBlockReference.gameObject.SetActive(!hasDoor);
@@ -112,6 +131,12 @@ public class Room : MonoBehaviour
     public bool HasDoors(RoomDoors door)
     {
         return (GetDoors() & door) != 0;
+    }
+
+    public void SetUnlockedDoors(RoomDoors doors)
+    {
+        unlockedDoors = doors & roomDoors;
+        ApplyDoorConfiguration();
     }
 
     public RoomDoors Opposite(RoomDoors door)
@@ -176,6 +201,7 @@ public class Room : MonoBehaviour
 
     private void Awake()
     {
+        unlockedDoors = roomDoors;
         ApplyDoorConfiguration();
     }
 

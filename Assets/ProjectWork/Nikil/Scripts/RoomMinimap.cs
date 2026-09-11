@@ -55,6 +55,7 @@ public sealed class RoomMinimap : MonoBehaviour
     };
 
     private RoomGenerator roomGenerator;
+    private RoomNavigator roomNavigator;
     private Canvas minimapCanvas;
     private RectTransform panel;
     private RectTransform contentRoot;
@@ -63,6 +64,8 @@ public sealed class RoomMinimap : MonoBehaviour
     private bool mapBuilt;
     private bool mapVisible;
     private bool previewDirty = true;
+    private bool hasDisplayedCurrentPosition;
+    private Vector2Int displayedCurrentPosition;
 
     private readonly struct ConnectionKey : System.IEquatable<ConnectionKey>
     {
@@ -109,6 +112,7 @@ public sealed class RoomMinimap : MonoBehaviour
     private void OnEnable()
     {
         roomGenerator = GetComponent<RoomGenerator>();
+        roomNavigator = GetComponent<RoomNavigator>();
 
         if (minimapCanvas != null)
             DestroyCanvas();
@@ -134,6 +138,7 @@ public sealed class RoomMinimap : MonoBehaviour
     private void Initialize()
     {
         roomGenerator = GetComponent<RoomGenerator>();
+        roomNavigator = GetComponent<RoomNavigator>();
         SanitizeConfiguration();
 
         if (!Application.isPlaying && roomGenerator.GeneratedRoomCount == 0)
@@ -171,6 +176,20 @@ public sealed class RoomMinimap : MonoBehaviour
             && Keyboard.current != null
             && Keyboard.current.mKey.wasPressedThisFrame)
             SetMapVisible(!mapVisible);
+
+        if (Application.isPlaying
+            && roomNavigator != null
+            && roomNavigator.IsInitialized)
+        {
+            Vector2Int currentPosition = roomNavigator.CurrentGridPosition;
+
+            if (!hasDisplayedCurrentPosition || displayedCurrentPosition != currentPosition)
+            {
+                displayedCurrentPosition = currentPosition;
+                hasDisplayedCurrentPosition = true;
+                mapBuilt = false;
+            }
+        }
 
         if (mapBuilt
             || contentRoot == null
@@ -244,16 +263,19 @@ public sealed class RoomMinimap : MonoBehaviour
         foreach (KeyValuePair<Vector2Int, GeneratedRoomData> pair in roomGenerator.GeneratedMap)
         {
             Vector2Int gridPosition = pair.Value.GridPosition;
-            float size = gridPosition == Vector2Int.zero ? markerSize + 2f : markerSize;
+            bool isCurrent = roomNavigator != null
+                && roomNavigator.IsInitialized
+                && gridPosition == roomNavigator.CurrentGridPosition;
+            float size = isCurrent ? markerSize + 2f : markerSize;
             Color roomColor = GetRoomColor();
 
             DrawGizmoRect(
-                Vector2.one * (size + (gridPosition == Vector2Int.zero
+                Vector2.one * (size + (isCurrent
                     ? originOutlineThickness
                     : roomOutlineThickness) * 2f),
                 markerPositions[gridPosition],
                 0.14f,
-                gridPosition == Vector2Int.zero ? originOutlineColor : roomOutlineColor);
+                isCurrent ? originOutlineColor : roomOutlineColor);
             DrawGizmoRect(
                 Vector2.one * size,
                 markerPositions[gridPosition],
@@ -574,7 +596,10 @@ public sealed class RoomMinimap : MonoBehaviour
         foreach (KeyValuePair<Vector2Int, GeneratedRoomData> pair in roomGenerator.GeneratedMap)
         {
             Vector2Int gridPosition = pair.Value.GridPosition;
-            DrawMarker(gridPosition, markerPositions[gridPosition]);
+            bool isCurrent = roomNavigator != null
+                && roomNavigator.IsInitialized
+                && gridPosition == roomNavigator.CurrentGridPosition;
+            DrawMarker(gridPosition, markerPositions[gridPosition], isCurrent);
         }
 
         return true;
@@ -635,9 +660,9 @@ public sealed class RoomMinimap : MonoBehaviour
 
     }
 
-    private void DrawMarker(Vector2Int gridPosition, Vector2 position)
+    private void DrawMarker(Vector2Int gridPosition, Vector2 position, bool isCurrent)
     {
-        float size = gridPosition == Vector2Int.zero ? markerSize + 2f : markerSize;
+        float size = isCurrent ? markerSize + 2f : markerSize;
 
         RectTransform marker = CreateUiElement($"RoomMarker_{gridPosition.x}_{gridPosition.y}");
         marker.sizeDelta = Vector2.one * size;
@@ -647,10 +672,10 @@ public sealed class RoomMinimap : MonoBehaviour
         image.color = GetRoomColor();
 
         Outline markerOutline = marker.gameObject.AddComponent<Outline>();
-        markerOutline.effectColor = gridPosition == Vector2Int.zero
+        markerOutline.effectColor = isCurrent
             ? originOutlineColor
             : roomOutlineColor;
-        markerOutline.effectDistance = gridPosition == Vector2Int.zero
+        markerOutline.effectDistance = isCurrent
             ? Vector2.one * originOutlineThickness
             : Vector2.one * roomOutlineThickness;
         markerOutline.useGraphicAlpha = false;

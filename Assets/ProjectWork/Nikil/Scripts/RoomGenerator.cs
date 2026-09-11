@@ -46,8 +46,12 @@ public class RoomGenerator : MonoBehaviour
 
     [Header("Generation")]
     [SerializeField] private bool generateOnStart = true;
-    [SerializeField] private int maxTotalRooms = 30;
+    [SerializeField, Min(1)] private int minTotalRooms = 6;
+    [SerializeField, Min(1)] private int maxTotalRooms = 18;
+    [SerializeField, Min(0)] private int minBranches = 0;
+    [SerializeField, Min(0)] private int maxBranches = 6;
     [SerializeField] private int maxDepth = 8;
+    [SerializeField, Range(0f, 1f)] private float branchChance = 0.2f;
     [SerializeField] private AnimationCurve terminationChanceByDepth = new AnimationCurve(
         new Keyframe(0f, 0f),
         new Keyframe(1f, 0.05f),
@@ -80,11 +84,13 @@ public class RoomGenerator : MonoBehaviour
 
     private readonly Dictionary<Vector2Int, GeneratedRoomData> generatedRooms = new Dictionary<Vector2Int, GeneratedRoomData>();
     private readonly List<RoomConnection> unresolvedConnections = new List<RoomConnection>();
+    private int generatedBranchCount;
 
     private sealed class RoomConnection
     {
         public GeneratedRoomData SourceRoom;
         public RoomDoors SourceDoor;
+        public bool IsBranch;
     }
 
     public IReadOnlyDictionary<Vector2Int, GeneratedRoomData> GeneratedMap => generatedRooms;
@@ -127,18 +133,11 @@ public class RoomGenerator : MonoBehaviour
 
         generatedRooms.Add(generatedStartRoom.GridPosition, generatedStartRoom);
 
-        foreach (RoomDoors door in GetIndividualDoors(generatedStartRoom.Doors))
-        {
-            unresolvedConnections.Add(new RoomConnection
-            {
-                SourceRoom = generatedStartRoom,
-                SourceDoor = door
-            });
-        }
+        EnqueueOutgoingConnections(generatedStartRoom, RoomDoors.None);
 
         while (unresolvedConnections.Count > 0)
         {
-            int connectionIndex = Random.Range(0, unresolvedConnections.Count);
+            int connectionIndex = FindNextConnectionIndex();
             RoomConnection connection = unresolvedConnections[connectionIndex];
             unresolvedConnections.RemoveAt(connectionIndex);
 
@@ -146,6 +145,16 @@ public class RoomGenerator : MonoBehaviour
                 continue;
 
             GenerateConnection(connection);
+        }
+
+        if (generatedRooms.Count < minTotalRooms)
+        {
+            Debug.LogWarning($"RoomGenerator could only generate {generatedRooms.Count} of the requested minimum {minTotalRooms} rooms.");
+        }
+
+        if (generatedBranchCount < minBranches)
+        {
+            Debug.LogWarning($"RoomGenerator could only generate {generatedBranchCount} of the requested minimum {minBranches} branches.");
         }
     }
 
@@ -155,10 +164,18 @@ public class RoomGenerator : MonoBehaviour
         RoomDoors requiredDoor = sourceRoom.RoomPrefab.Opposite(connection.SourceDoor);
         Vector2Int targetGridPosition = sourceRoom.GridPosition + GetGridOffset(connection.SourceDoor);
 
+        if (connection.IsBranch && generatedBranchCount >= maxBranches)
+        {
+            TerminateConnection(connection);
+            return;
+        }
+
         if (generatedRooms.TryGetValue(targetGridPosition, out GeneratedRoomData targetRoom))
         {
             if (!TryConnectRooms(sourceRoom, connection.SourceDoor, targetRoom, requiredDoor))
                 TerminateConnection(connection);
+            else if (connection.IsBranch)
+                generatedBranchCount++;
 
             return;
         }
@@ -169,7 +186,7 @@ public class RoomGenerator : MonoBehaviour
             return;
         }
 
-        if (ShouldTerminate(sourceRoom.Depth))
+        if (generatedRooms.Count >= minTotalRooms && ShouldTerminate(sourceRoom.Depth))
         {
             if (!TryPlaceDeadEnd(connection, requiredDoor, targetGridPosition))
                 TerminateConnection(connection);
@@ -227,19 +244,12 @@ public class RoomGenerator : MonoBehaviour
             generatedCandidate.MarkConnected(requiredDoor);
             generatedRooms.Add(targetGridPosition, generatedCandidate);
 
+            if (connection.IsBranch)
+                generatedBranchCount++;
+
             connection.SourceRoom.MarkConnected(connection.SourceDoor);
 
-            foreach (RoomDoors door in GetIndividualDoors(generatedCandidate.Doors))
-            {
-                if (door == requiredDoor)
-                    continue;
-
-                unresolvedConnections.Add(new RoomConnection
-                {
-                    SourceRoom = generatedCandidate,
-                    SourceDoor = door
-                });
-            }
+            EnqueueOutgoingConnections(generatedCandidate, requiredDoor);
 
             return true;
         }
@@ -325,6 +335,89 @@ public class RoomGenerator : MonoBehaviour
 
     #region Runtime State Helpers
 
+    private int FindNextConnectionIndex()
+    {
+        for (int index = 0; index < unresolvedConnections.Count; index++)
+        {
+            if (!unresolvedConnections[index].IsBranch)
+                return index;
+        }
+
+        return 0;
+    }
+
+    private void EnqueueOutgoingConnections(
+        GeneratedRoomData room,
+        RoomDoors incomingDoor)
+    {
+        List<RoomDoors> outgoingDoors = new List<RoomDoors>();
+
+        foreach (RoomDoors door in GetIndividualDoors(room.Doors))
+        {
+            if (door != incomingDoor)
+                outgoingDoors.Add(door);
+        }
+
+        if (outgoingDoors.Count == 0)
+            return;
+
+        int continuationIndex = Random.Range(0, outgoingDoors.Count);
+
+        for (int index = 0; index < outgoingDoors.Count; index++)
+        {
+            RoomDoors door = outgoingDoors[index];
+
+            if (index == continuationIndex)
+            {
+                unresolvedConnections.Add(new RoomConnection
+                {
+                    SourceRoom = room,
+                    SourceDoor = door,
+                    IsBranch = false
+                });
+            }
+            else if (ShouldCreateBranch())
+            {
+                unresolvedConnections.Add(new RoomConnection
+                {
+                    SourceRoom = room,
+                    SourceDoor = door,
+                    IsBranch = true
+                });
+            }
+            else
+            {
+                room.MarkTerminated(door);
+            }
+        }
+    }
+
+    private bool ShouldCreateBranch()
+    {
+        int pendingBranches = CountPendingBranches();
+
+        if (generatedBranchCount + pendingBranches >= maxBranches)
+            return false;
+
+        if (generatedBranchCount + pendingBranches < minBranches)
+            return true;
+
+        return Random.value < branchChance;
+    }
+
+    private int CountPendingBranches()
+    {
+        int count = 0;
+
+        foreach (RoomConnection connection in unresolvedConnections)
+        {
+            if (connection.IsBranch)
+                count++;
+        }
+
+        return count;
+    }
+
     private bool IsConnectionAvailable(RoomConnection connection)
     {
         RoomDoors door = connection.SourceDoor;
@@ -404,6 +497,8 @@ public class RoomGenerator : MonoBehaviour
 
     private bool ValidateConfiguration()
     {
+        branchChance = Mathf.Clamp01(branchChance);
+
         if (roomLibrary == null || roomLibrary.RoomPrefabs == null || roomLibrary.RoomPrefabs.Length == 0)
         {
             Debug.LogError("RoomGenerator requires a RoomLibrary with room prefabs.");
@@ -432,9 +527,14 @@ public class RoomGenerator : MonoBehaviour
             return false;
         }
 
-        if (maxTotalRooms < 1 || maxDepth < 0)
+        minTotalRooms = Mathf.Max(1, minTotalRooms);
+        maxTotalRooms = Mathf.Max(1, maxTotalRooms);
+        minBranches = Mathf.Max(0, minBranches);
+        maxBranches = Mathf.Max(0, maxBranches);
+
+        if (minTotalRooms > maxTotalRooms || minBranches > maxBranches || maxDepth < 0)
         {
-            Debug.LogError("RoomGenerator limits must be non-negative, with maxTotalRooms at least 1.");
+            Debug.LogError("RoomGenerator requires minimum limits not to exceed their maximums, and maxDepth must be non-negative.");
             return false;
         }
 
