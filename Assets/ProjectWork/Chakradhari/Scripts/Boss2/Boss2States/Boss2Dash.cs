@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Boss2Dash : BaseBoss2State
 {
+    private static readonly int DashHash = Animator.StringToHash("Dash");
     float timer = 0f;
     public Boss2Dash()
     {
@@ -11,7 +12,7 @@ public class Boss2Dash : BaseBoss2State
     {
         //bs.speed = bs.dashSpeed;
         bs.SetPlayerAsDestination();
-        bs.anim.SetTrigger("Dash");
+        bs.anim.SetTrigger(DashHash);
         base.EnterState(bs);
     }
 

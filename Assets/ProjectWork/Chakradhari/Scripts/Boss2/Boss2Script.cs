@@ -62,11 +62,11 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         cc = GetComponent<CharacterController>();
         lr = GetComponent<LineRenderer>();
         lr.enabled = false;
-        currentState = dashState;
+        currentState = stillState;
         speed = maxSpeed;
         path = new NavMeshPath();
         currentState.EnterState(this);
-        //SetUpTeleportBlink();
+        SetUpTeleportBlink();
     }
     public void SetDestination(Vector3 position)
     {
@@ -249,6 +249,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
                 }
                 lr.positionCount += 1;
                 lr.SetPosition(currentNode, blinkNodes[order[currentNode]].GetPos());
+                blinkNodes[order[currentNode]].gameObject.SetActive(true);
                 blinkNodes[order[currentNode]].SetNext(blinkTime);
                 //Debug.Log("Activated "+ currentNode);
                 currentNode++;

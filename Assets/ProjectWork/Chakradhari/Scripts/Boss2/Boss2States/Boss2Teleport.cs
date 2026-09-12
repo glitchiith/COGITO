@@ -55,5 +55,9 @@ public class Boss2Teleport : BaseBoss2State
         bs.SetSpeed(bs.maxSpeed);
         bs.SetDestination(bs.transform.position);
         bs.lr.enabled = false;
+        foreach (BlinkNodeScript node in bs.blinkNodes)
+        {
+            node.gameObject.SetActive(false);
+        }
     }
 }

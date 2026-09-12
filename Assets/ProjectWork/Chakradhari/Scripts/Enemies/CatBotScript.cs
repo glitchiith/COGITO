@@ -15,7 +15,7 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     public float dirUpdateTime = 2f;
     public Animator anim;
     bool shouldChase = true;
-    bool died = false;
+    Coroutine AttackCoroutine; 
     Vector3 lookOffset;
     public LayerMask playerLayer;
     [Header("Attack Settings")]
@@ -50,7 +50,7 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
             {
                 shouldChase = false;
                 agent.SetDestination(transform.position);
-                StartCoroutine(Attack());
+                AttackCoroutine = StartCoroutine(Attack());
             }
         }
     }
@@ -60,10 +60,6 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
         anim.SetBool(AttackHash, true);
         while (true)
         {
-            if (died)
-            {
-                yield break;
-            }
             timer += Time.deltaTime;
             if (timer > attackTimer)
             {
@@ -98,7 +94,10 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     public void Die()
     {
         shouldChase = false;
-        died = true;
+        if(AttackCoroutine != null)
+        {
+            StopCoroutine(AttackCoroutine);
+        }
         anim.SetBool(AttackHash, false);
         anim.SetBool(WalkHash, false);
         anim.SetTrigger(DieHash);

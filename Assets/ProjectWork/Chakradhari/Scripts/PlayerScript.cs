@@ -18,7 +18,9 @@ public class PlayerScript : MonoBehaviour
     //Player Control variables -----------------------
     // current velocity of the player
     public Vector3 velocity;
-    public float turnSpeed = 6f;
+    public Vector3 forwardDir;
+    public Vector3 rightDir;
+    public float maxTurnSpeed = 60f;
     //public Vector3 forward = Vector3.forward;
     //Vector3 right;
     public CharacterController cc;
@@ -69,6 +71,8 @@ public class PlayerScript : MonoBehaviour
 
     void Start()
     {
+        forwardDir = transform.forward;
+        rightDir = transform.right;
         ps = this;
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
@@ -81,8 +85,6 @@ public class PlayerScript : MonoBehaviour
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
         UpdateUI();
         currentState = normalState;
-        //attackCenter = boxCollider.center;
-        //boxHalfSize = boxCollider.bounds.extents;
     }
 
     private void OnDestroy()
@@ -168,8 +170,7 @@ public class PlayerScript : MonoBehaviour
     void OnMove(InputValue input)
     {
         moveInput = input.Get<Vector2>();
-        SetSpeed(currentSpeed * moveInput.y);
-
+        SetSpeed(currentSpeed * moveInput.magnitude);
     }
     void OnPunch()
     {
