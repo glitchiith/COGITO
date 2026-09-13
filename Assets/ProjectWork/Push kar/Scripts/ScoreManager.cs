@@ -49,4 +49,8 @@ public class ScoreManager : MonoBehaviour
         Score = 0;
         OnScoreChanged?.Invoke(Score);
     }
+    
+    public int GetScore(){
+        return Score;
+    }
 }

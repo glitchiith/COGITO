@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ScoreUI : MonoBehaviour
 {
@@ -7,52 +8,44 @@ public class ScoreUI : MonoBehaviour
 
     private bool isSubscribed;
 
-    private void OnEnable()
+    private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        scoreText = GameObject.Find("ScoreText")?.GetComponent<TMP_Text>();
         TrySubscribe();
     }
 
-    private void Start()
+    private void OnDestroy()
     {
-        TrySubscribe();
-    }
-
-    private void OnDisable()
-    {
-        Unsubscribe();
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     private void TrySubscribe()
     {
-        if (isSubscribed)
-            return;
-
-        if (ScoreManager.Instance == null)
-            return;
+        if (isSubscribed) return;
+        if (ScoreManager.Instance == null) return;
 
         ScoreManager.Instance.OnScoreChanged += UpdateScore;
         isSubscribed = true;
-
-        // Initialize the UI with the current score
         UpdateScore(ScoreManager.Instance.Score);
     }
 
     private void Unsubscribe()
     {
-        if (!isSubscribed)
-            return;
-
+        if (!isSubscribed) return;
         if (ScoreManager.Instance != null)
-        {
             ScoreManager.Instance.OnScoreChanged -= UpdateScore;
-        }
-
         isSubscribed = false;
     }
 
     private void UpdateScore(int newScore)
     {
-        Debug.Log($"UI received score: {newScore}");
-        scoreText.text = newScore.ToString();
+        if (scoreText != null)
+            scoreText.text = newScore.ToString();
     }
-}
+}   

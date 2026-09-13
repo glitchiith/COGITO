@@ -22,6 +22,7 @@ public class UIManager : MonoBehaviour
     }
     public void OnPlayClicked()
     {
+        ScoreManager.Instance.ResetScore();
         AudioManager.instance.PlaySFX("Click");
         AudioManager.instance.BGMSource.Stop();
         SceneManager.LoadScene(1);  
