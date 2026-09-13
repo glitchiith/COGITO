@@ -1941,6 +1941,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HotbarSlotUI
   icon: {fileID: 345444028}
   selectedHighlight: {fileID: 1195481872}
+  quantityText: {fileID: 0}
 --- !u!1 &365132528
 GameObject:
   m_ObjectHideFlags: 0
@@ -2896,6 +2897,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HotbarSlotUI
   icon: {fileID: 959000857}
   selectedHighlight: {fileID: 712018650}
+  quantityText: {fileID: 0}
 --- !u!1001 &523957460
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6560,6 +6562,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HotbarSlotUI
   icon: {fileID: 1900159822}
   selectedHighlight: {fileID: 1766457208}
+  quantityText: {fileID: 0}
 --- !u!1 &1362128410
 GameObject:
   m_ObjectHideFlags: 0
@@ -8022,8 +8025,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b550e602cef889e05a94593c5267e885, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
+  cameraScript: {fileID: 0}
+  stallTime: 1
   velocity: {x: 0, y: 0, z: 0}
-  turnSpeed: 400
+  forwardDir: {x: 0, y: 0, z: 0}
+  rightDir: {x: 0, y: 0, z: 0}
+  maxTurnSpeed: 60
   cc: {fileID: 0}
   normalSpeed: 10
   currentSpeed: 0
@@ -8042,6 +8049,11 @@ MonoBehaviour:
   uIController: {fileID: 2126897493}
   inputVal: 0
   resourceManager: {fileID: 0}
+  punchDamage: 10
+  punchStallTime: 2
+  forwardOffset: 2
+  upwardOffset: 1
+  size: 2
 --- !u!114 &1627904531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8142,6 +8154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9b6dd3a589d92c4fa60b025c253953b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuffManager
+  hotbarManager: {fileID: 0}
 --- !u!114 &1627904537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8172,6 +8185,7 @@ MonoBehaviour:
   healthBarBackground: {fileID: 1387065399}
   targetHealth: 100
   healthDampTime: 1
+  damageStallTime: 1
 --- !u!114 &1627904539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8185,18 +8199,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotbarManager
   buffManager: {fileID: 1627904536}
+  playerScript: {fileID: 0}
   slots:
   - temporaryBuff: {fileID: 0}
+    consumable: {fileID: 0}
     consumableQuantity: 0
+    throwable: {fileID: 0}
+    throwableQuantity: 0
   - temporaryBuff: {fileID: 0}
+    consumable: {fileID: 0}
     consumableQuantity: 0
+    throwable: {fileID: 0}
+    throwableQuantity: 0
   - temporaryBuff: {fileID: 0}
+    consumable: {fileID: 0}
     consumableQuantity: 0
+    throwable: {fileID: 0}
+    throwableQuantity: 0
   - temporaryBuff: {fileID: 0}
+    consumable: {fileID: 0}
     consumableQuantity: 0
+    throwable: {fileID: 0}
+    throwableQuantity: 0
   - temporaryBuff: {fileID: 0}
+    consumable: {fileID: 0}
     consumableQuantity: 0
-  testTemporaryBuff: {fileID: 11400000, guid: 638adbeb79260924c86a4e5e68a45879, type: 2}
+    throwable: {fileID: 0}
+    throwableQuantity: 0
+  testThrowable: {fileID: 0}
 --- !u!1 &1634152277
 GameObject:
   m_ObjectHideFlags: 0
@@ -9524,11 +9554,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraScript
   player: {fileID: 1627904528}
+  rotateVelocity: 0.1
+  playerPos: {x: 0, y: 0, z: 0}
+  shouldSwitch: 0
+  edgeSize: 0
+  offsets:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
   velocity: {x: 0, y: 0, z: 0}
   minCameraSize: 4
   cameraEdgeBuffer: 1.5
   camDampTime: 0.5
-  rotateVelocity: 0.1
 --- !u!1 &1859968790
 GameObject:
   m_ObjectHideFlags: 0
@@ -9582,28 +9620,39 @@ MonoBehaviour:
   accelerationDueToGravity: -100
   player: {fileID: 1627904528}
   maxDistanceBeforeStart: 50
+  distanceToStop: 5
   stoppingDistance: 20
   velocity: {x: 0, y: 0, z: 0}
   cc: {fileID: 0}
   maxSpeed: 5
   maxIdleTime: 2
   rotateSpeed: 10
+  dirUpdateDelay: 0.5
   maxChaseTime: 20
+  minChaseTime: 2
   maxLaserAttackDelay: 2
   laserLifetime: 2
   laserGunJoint: {fileID: 1799464048}
   laserRotateSpeed: 10
-  laserDamage: 10
+  laserDamageSpeed: 10
   lr: {fileID: 0}
   noLaserEffect:
     serializedVersion: 2
     m_Bits: 256
+  rotateRig: {fileID: 0}
+  rotatePivote: {fileID: 0}
   rollSpeed: 50
+  rollSpinFactor: 1
   bodyAnim: {fileID: 1235089215}
   rollTime: 10
   rollReflectLayer: 6
+  bodyCollider: {fileID: 0}
   minSlamUpwardVelocity: 100
   maxSlamUpwardVelocity: 200
+  slamForce: 1000
+  slamRadius: 20
+  upwardsModifier: 2
+  slamEndAnimationTImer: 0.14
 --- !u!120 &1859968795
 LineRenderer:
   serializedVersion: 3
@@ -9852,6 +9901,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HotbarSlotUI
   icon: {fileID: 419128299}
   selectedHighlight: {fileID: 1604424646}
+  quantityText: {fileID: 0}
 --- !u!1 &1900159820
 GameObject:
   m_ObjectHideFlags: 0
@@ -10960,6 +11010,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HotbarSlotUI
   icon: {fileID: 959000857}
   selectedHighlight: {fileID: 46811467}
+  quantityText: {fileID: 0}
 --- !u!1 &2092147911
 GameObject:
   m_ObjectHideFlags: 0
