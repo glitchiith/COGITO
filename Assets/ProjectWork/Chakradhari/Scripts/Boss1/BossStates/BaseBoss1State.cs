@@ -5,7 +5,7 @@ public enum Boss1State
     Laser,
     Chase,
     Slam
-}
+ }
 
 public abstract class BaseBoss1State
 {

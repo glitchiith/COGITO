@@ -1,10 +1,11 @@
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 
 public class NormalState : BasePlayerState
 {
     public NormalState()
     {
-        state = PlayerState.NormalMoving;
+        this.state = PlayerState.NormalMoving;
     }
     public override void EnterState(PlayerScript ps)
     {
@@ -12,8 +13,16 @@ public class NormalState : BasePlayerState
     }
     public override void UpdateState(PlayerScript ps)
     {
-        ps.transform.RotateAround(ps.transform.position, ps.transform.up, ps.turnSpeed*ps.moveInput.x*Time.deltaTime);
-        ps.velocity = ps._speed * ps.transform.forward/* moveInput.y + right * moveInput.x)*/ + ps.velocity.y * ps.transform.up;
+        //ps.transform.RotateAround(ps.transform.position, ps.transform.up, ps.turnSpeed*ps.moveInput.x*Time.deltaTime);
+        ps.velocity = ps._speed * (ps.forwardDir * ps.moveInput.y + ps.rightDir * ps.moveInput.x) + ps.velocity.y * ps.transform.up;
+        if (ps._speed > 0)
+        {
+            ps.transform.rotation = Quaternion.RotateTowards(
+                to: Quaternion.LookRotation(ps.velocity, ps.transform.up),
+                from: ps.transform.rotation, 
+                maxDegreesDelta: ps.maxTurnSpeed *Time.deltaTime
+            );
+        }
         if (!ps.cc.isGrounded)
         {
             ps.velocity -= 9.8f * Time.deltaTime * ps.transform.up;

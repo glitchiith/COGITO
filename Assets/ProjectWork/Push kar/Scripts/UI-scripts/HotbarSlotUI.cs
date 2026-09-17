@@ -51,6 +51,21 @@ public class HotbarSlotUI : MonoBehaviour
     //     icon.enabled = false;
     // }
 
+    public void SetThrowable(ThrowableData throwable, int quantity)
+    {
+        if (throwable == null)
+        {
+            Clear();
+            return;
+        }
+
+        icon.sprite = throwable.Icon;
+        icon.enabled = true;
+
+        if (quantityText != null)
+            quantityText.text = quantity > 1 ? quantity.ToString() : "";
+    }
+
     public void SetSelected(bool selected)
     {
         if (selectedHighlight != null)

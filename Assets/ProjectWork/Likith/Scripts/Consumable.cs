@@ -10,5 +10,9 @@ public abstract class Consumable : ScriptableObject
     public Sprite Icon;
     public int Cost;
 
+    [Header("Throwable")]
+    public bool IsThrowable;
+    public GameObject ThrowablePrefab;
+
     public abstract void Use(PlayerScript player);
 }

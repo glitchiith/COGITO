@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class HealthScript : MonoBehaviour
 {
+    private static readonly int HitHash = Animator.StringToHash("Hit");
     public PlayerScript ps;
     float _maxHealth = 100f;
     public const float normalHealth = 100f;
@@ -11,6 +12,7 @@ public class HealthScript : MonoBehaviour
     public float targetHealth;
     public float healthDampTime = 1f;
     float healthVelocity = 0;
+    public float damageStallTime = 1f;
     void Start()
     {
         targetHealth = _maxHealth;
@@ -19,15 +21,16 @@ public class HealthScript : MonoBehaviour
     {
         healthBar.value = Mathf.SmoothDamp(healthBar.value, targetHealth, ref healthVelocity, healthDampTime);
     }
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, bool shouldStall)
     {
-        if (!ps.playerAnim.GetBool("Hit"))
+        if (!ps.playerAnim.GetBool(HitHash) && shouldStall)
         {
-            ps.playerAnim.SetTrigger("Hit");
+            ps.playerAnim.SetTrigger(HitHash);
         }
-        else
+        if (shouldStall)
         {
-            Debug.Log("Already started Animation");
+            //Debug.Log("[HealthScript] Entering stall");
+            ps.StallNow(damageStallTime);
         }
         targetHealth -= damage;
         if (targetHealth < 0)

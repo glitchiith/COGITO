@@ -1,18 +1,26 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(HealthScript))]
 [RequireComponent(typeof(BuffManager))]
+
+[RequireComponent(typeof(HotbarManager))]
 public class PlayerScript : MonoBehaviour
 {
+    public static PlayerScript ps;
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    public CameraScript cameraScript;
     public BasePlayerState currentState;
     public BasePlayerState normalState = new NormalState();
+    public BasePlayerState stallState = new StallState();
+    public float stallTime = 1f;
+    public BasePlayerState punchState = new PunchState();
     //Player Control variables -----------------------
     // current velocity of the player
     public Vector3 velocity;
-    public float turnSpeed = 6f;
+    public Vector3 forwardDir;
+    public Vector3 rightDir;
+    public float maxTurnSpeed = 60f;
     //public Vector3 forward = Vector3.forward;
     //Vector3 right;
     public CharacterController cc;
@@ -22,7 +30,7 @@ public class PlayerScript : MonoBehaviour
     public float _speed;
     //public float maxSpeed;
     // input provided by the player
-    bool isActive = true;
+    //bool isActive = true;
     public Vector2 moveInput;
     public float jumpHeight = 1f;
     //rotation varibales
@@ -43,15 +51,29 @@ public class PlayerScript : MonoBehaviour
     //UI -----------
     //public PlayerUIScript playerUIScript;
     public UIController uIController;
-    public float inputVal= 0;
+    public float inputVal = 0;
     // Resources
     public ResourceManager resourceManager;
+    // Punch Settings
+    [Header("Punch Settings")]
+    public float punchDamage = 10f;
+    public float punchStallTime = 2f;
+    //public float maxPunchDelay = 1f;
+    //Attack Settings
+    [Header("Attack Settings")]
+    public float forwardOffset = 2f;
+    public float upwardOffset = 1f;
+    public float size = 2f;
+    void OnDrawGizmos()
+    {
+        Gizmos.DrawSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size);
+    }
+
     void Start()
     {
-        if(Time.timeScale < 0.5)
-        {
-            Time.timeScale = 1;
-        }
+        forwardDir = transform.forward;
+        rightDir = transform.right;
+        ps = this;
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
         hotbarManager = GetComponent<HotbarManager>();
@@ -72,10 +94,36 @@ public class PlayerScript : MonoBehaviour
             buffManager.OnActiveTemporaryBuffsChanged -= updateStats;
         }
     }
-    void SetSpeed(float speed)
+    public void applyRecoil(Vector3 vec, float force)
+    {
+
+    }
+    public void ChangeState(PlayerState ps)
+    {
+        currentState.ExitState(this);
+        if (ps == PlayerState.stall)
+        {
+            stallState.EnterState(this);
+        }
+        else if (ps == PlayerState.NormalMoving)
+        {
+            normalState.EnterState(this);
+        }
+        else if (ps == PlayerState.punch)
+        {
+            punchState.EnterState(this);
+        }
+    }
+    public void StallNow(float stallTime)
+    {
+        this.stallTime = stallTime;
+        currentState.ExitState(this);
+        stallState.EnterState(this);
+    }
+    public void SetSpeed(float speed)
     {
         _speed = speed;
-        playerAnim.SetFloat(SpeedHash, _speed / normalSpeed);
+        playerAnim.SetFloat(id: SpeedHash, value: _speed / normalSpeed);
         //Debug.Log("Speed ratio: " + _speed / normalSpeed);
     }
     void Update()
@@ -109,60 +157,58 @@ public class PlayerScript : MonoBehaviour
         //     );
         // }
     }
-    public void SetInputActive(bool toStatus)
-    {
-        if (toStatus == isActive)
-        {
-            Debug.Log("Invalid final state" + toStatus);
-        }
-        else
-        {
-            isActive = toStatus;
-        }
-    }
     public void GameOver()
     {
         uIController.GameOver();
     }
+    // Static methods for enemies
+    public static Vector3 GetPosition()
+    {
+        return ps.transform.position;
+    }
     // All player inputs from input system
     void OnMove(InputValue input)
     {
-        if (isActive)
-        {
-            moveInput = input.Get<Vector2>();
-            SetSpeed(currentSpeed * moveInput.y);
-
-        }
+        moveInput = input.Get<Vector2>();
+        SetSpeed(currentSpeed * moveInput.magnitude);
     }
     void OnPunch()
     {
-        if (isActive)
+        if (currentState.state != PlayerState.punch)
         {
-            //playerAnim.SetTrigger("Punch");
-            //recoil();//only to check recoil
+            playerAnim.SetTrigger("Punch");
+            ChangeState(PlayerState.punch);
         }
     }
     void OnSlash()
     {
-        if (isActive)
-        {
-            //playerAnim.SetTrigger("Slash");
-        }
+        //playerAnim.SetTrigger("Slash");
     }
     void OnDash()
     {
-        if (isActive)
-        {
-            //playerAnim.SetTrigger("Dash");
-        }
+
+
+        //playerAnim.SetTrigger("Dash");
     }
     void OnJump()
     {
-        if (cc.isGrounded && isActive)
+        if (cc.isGrounded)
         {
             jump = true;
         }
     }
-    
+    void OnCameraViewChange(InputValue inputValue)
+    {
+        float val = inputValue.Get<float>();
+        if (val > 0)
+        {
+            cameraScript.FlipView(1);
+        }
+        else if (val < 0)
+        {
+            cameraScript.FlipView(-1);
+        }
+    }
     //--------------------------------------
+
 }
