@@ -3,21 +3,17 @@ using UnityEngine;
 
 public sealed class GeneratedRoomData
 {
-    public Room RoomPrefab { get; }
     public Vector2Int GridPosition { get; }
     public int Depth { get; }
     public RoomDoors Doors { get; }
-    public RoomType RoomType { get; }
     public RoomDoors ConnectedDoors { get; private set; }
     public RoomDoors TerminatedDoors { get; private set; }
 
-    public GeneratedRoomData(Room roomPrefab, Vector2Int gridPosition, int depth)
+    public GeneratedRoomData(RoomDoors doors, Vector2Int gridPosition, int depth)
     {
-        RoomPrefab = roomPrefab;
         GridPosition = gridPosition;
         Depth = depth;
-        Doors = roomPrefab.GetDoors();
-        RoomType = roomPrefab.GetRoomType();
+        Doors = doors;
     }
 
     public bool HasDoors(RoomDoors door)
@@ -41,8 +37,7 @@ public class RoomGenerator : MonoBehaviour
     #region Configuration
 
     [Header("References")]
-    [SerializeField] private RoomLibrary roomLibrary;
-    [SerializeField] private Room startRoomPrefab;
+    [SerializeField] private RoomLayoutLibrary roomLayoutLibrary;
 
     [Header("Generation")]
     [SerializeField] private bool generateOnStart = true;
@@ -63,12 +58,6 @@ public class RoomGenerator : MonoBehaviour
         new Keyframe(7f, 0.6f),
         new Keyframe(8f, 1f)
     );
-
-    [Header("Grid Direction")]
-    [SerializeField] private Vector2Int northGridOffset = new Vector2Int(0, 1);
-    [SerializeField] private Vector2Int southGridOffset = new Vector2Int(0, -1);
-    [SerializeField] private Vector2Int eastGridOffset = new Vector2Int(1, 0);
-    [SerializeField] private Vector2Int westGridOffset = new Vector2Int(-1, 0);
 
     #endregion
 
@@ -126,8 +115,9 @@ public class RoomGenerator : MonoBehaviour
             return;
         }
 
+        RoomLayout startLayout = roomLayoutLibrary.Layouts[roomLayoutLibrary.StartLayoutIndex];
         GeneratedRoomData generatedStartRoom = new GeneratedRoomData(
-            startRoomPrefab,
+            startLayout.Doors,
             Vector2Int.zero,
             0);
 
@@ -158,10 +148,30 @@ public class RoomGenerator : MonoBehaviour
         }
     }
 
+    public void Regenerate()
+    {
+        generatedRooms.Clear();
+        unresolvedConnections.Clear();
+        generatedBranchCount = 0;
+        Generate();
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (Application.isPlaying)
+            return;
+
+        generatedRooms.Clear();
+        unresolvedConnections.Clear();
+        generatedBranchCount = 0;
+    }
+#endif
+
     private void GenerateConnection(RoomConnection connection)
     {
         GeneratedRoomData sourceRoom = connection.SourceRoom;
-        RoomDoors requiredDoor = sourceRoom.RoomPrefab.Opposite(connection.SourceDoor);
+        RoomDoors requiredDoor = Room.Opposite(connection.SourceDoor);
         Vector2Int targetGridPosition = sourceRoom.GridPosition + GetGridOffset(connection.SourceDoor);
 
         if (connection.IsBranch && generatedBranchCount >= maxBranches)
@@ -206,7 +216,7 @@ public class RoomGenerator : MonoBehaviour
         RoomDoors requiredDoor,
         Vector2Int targetGridPosition)
     {
-        List<Room> candidates = GetCandidates(requiredDoor, false);
+        List<RoomLayout> candidates = GetCandidates(requiredDoor, false);
         return TryPlaceFromCandidates(connection, requiredDoor, targetGridPosition, candidates);
     }
 
@@ -215,7 +225,7 @@ public class RoomGenerator : MonoBehaviour
         RoomDoors requiredDoor,
         Vector2Int targetGridPosition)
     {
-        List<Room> candidates = GetCandidates(requiredDoor, true);
+        List<RoomLayout> candidates = GetCandidates(requiredDoor, true);
         return TryPlaceFromCandidates(connection, requiredDoor, targetGridPosition, candidates);
     }
 
@@ -223,15 +233,15 @@ public class RoomGenerator : MonoBehaviour
         RoomConnection connection,
         RoomDoors requiredDoor,
         Vector2Int targetGridPosition,
-        List<Room> candidates)
+        List<RoomLayout> candidates)
     {
         while (candidates.Count > 0)
         {
-            Room candidatePrefab = SelectWeightedCandidate(candidates);
-            candidates.Remove(candidatePrefab);
+            RoomLayout candidate = SelectWeightedCandidate(candidates);
+            candidates.Remove(candidate);
 
             if (!TryPlaceCandidate(
-                    candidatePrefab,
+                    candidate,
                     connection.SourceRoom,
                     connection.SourceDoor,
                     requiredDoor,
@@ -262,7 +272,7 @@ public class RoomGenerator : MonoBehaviour
     #region Placement
 
     private bool TryPlaceCandidate(
-        Room candidatePrefab,
+        RoomLayout candidate,
         GeneratedRoomData sourceRoom,
         RoomDoors sourceDoor,
         RoomDoors candidateDoor,
@@ -271,14 +281,13 @@ public class RoomGenerator : MonoBehaviour
     {
         generatedCandidate = null;
 
-        if (candidatePrefab == null
-            || !sourceRoom.HasDoors(sourceDoor)
-            || !candidatePrefab.HasDoors(candidateDoor)
-            || !IsCompatibleWithOccupiedNeighbours(candidatePrefab, targetGridPosition))
+        if (!sourceRoom.HasDoors(sourceDoor)
+            || (candidate.Doors & candidateDoor) == 0
+            || !IsCompatibleWithOccupiedNeighbours(candidate, targetGridPosition))
             return false;
 
         generatedCandidate = new GeneratedRoomData(
-            candidatePrefab,
+            candidate.Doors,
             targetGridPosition,
             sourceRoom.Depth + 1);
         return true;
@@ -288,41 +297,41 @@ public class RoomGenerator : MonoBehaviour
 
     #region Candidate Selection
 
-    private List<Room> GetCandidates(RoomDoors requiredDoor, bool deadEndsOnly)
+    private List<RoomLayout> GetCandidates(RoomDoors requiredDoor, bool deadEndsOnly)
     {
-        List<Room> candidates = new List<Room>();
+        List<RoomLayout> candidates = new List<RoomLayout>();
 
-        foreach (Room roomPrefab in roomLibrary.RoomPrefabs)
+        foreach (RoomLayout layout in roomLayoutLibrary.Layouts)
         {
-            if (roomPrefab == null || !roomPrefab.HasDoors(requiredDoor))
+            if ((layout.Doors & requiredDoor) == 0)
                 continue;
 
-            bool isDeadEnd = roomPrefab.GetRoomType() == RoomType.DEADEND;
+            bool isDeadEnd = layout.Type == RoomType.DEADEND;
 
             if (isDeadEnd != deadEndsOnly)
                 continue;
 
-            candidates.Add(roomPrefab);
+            candidates.Add(layout);
         }
 
         return candidates;
     }
 
-    private Room SelectWeightedCandidate(List<Room> candidates)
+    private RoomLayout SelectWeightedCandidate(List<RoomLayout> candidates)
     {
         float totalWeight = 0f;
 
-        foreach (Room candidate in candidates)
-            totalWeight += Mathf.Max(0f, candidate.GetSpawnWeight());
+        foreach (RoomLayout candidate in candidates)
+            totalWeight += Mathf.Max(0f, candidate.SpawnWeight);
 
         if (totalWeight <= 0f)
             return candidates[Random.Range(0, candidates.Count)];
 
         float selection = Random.value * totalWeight;
 
-        foreach (Room candidate in candidates)
+        foreach (RoomLayout candidate in candidates)
         {
-            selection -= Mathf.Max(0f, candidate.GetSpawnWeight());
+            selection -= Mathf.Max(0f, candidate.SpawnWeight);
 
             if (selection <= 0f)
                 return candidate;
@@ -443,7 +452,7 @@ public class RoomGenerator : MonoBehaviour
             || (sourceRoom.TerminatedDoors & sourceDoor) != 0
             || (targetRoom.ConnectedDoors & targetDoor) != 0
             || (targetRoom.TerminatedDoors & targetDoor) != 0
-            || sourceRoom.RoomPrefab.Opposite(sourceDoor) != targetDoor)
+            || Room.Opposite(sourceDoor) != targetDoor)
         {
             return false;
         }
@@ -465,7 +474,7 @@ public class RoomGenerator : MonoBehaviour
 
     #region Placement Helpers
 
-    private bool IsCompatibleWithOccupiedNeighbours(Room candidate, Vector2Int targetGridPosition)
+    private bool IsCompatibleWithOccupiedNeighbours(RoomLayout candidate, Vector2Int targetGridPosition)
     {
         foreach (RoomDoors door in DoorDirections)
         {
@@ -474,8 +483,8 @@ public class RoomGenerator : MonoBehaviour
             if (!generatedRooms.TryGetValue(neighbourPosition, out GeneratedRoomData neighbour))
                 continue;
 
-            RoomDoors neighbourDoor = candidate.Opposite(door);
-            bool candidateHasDoor = candidate.HasDoors(door);
+            RoomDoors neighbourDoor = Room.Opposite(door);
+            bool candidateHasDoor = (candidate.Doors & door) != 0;
             bool neighbourHasDoor = neighbour.HasDoors(neighbourDoor);
 
             if (candidateHasDoor != neighbourHasDoor)
@@ -499,31 +508,36 @@ public class RoomGenerator : MonoBehaviour
     {
         branchChance = Mathf.Clamp01(branchChance);
 
-        if (roomLibrary == null || roomLibrary.RoomPrefabs == null || roomLibrary.RoomPrefabs.Length == 0)
+        if (roomLayoutLibrary == null
+            || roomLayoutLibrary.Layouts == null
+            || roomLayoutLibrary.Layouts.Length == 0)
         {
-            Debug.LogError("RoomGenerator requires a RoomLibrary with room prefabs.");
+            Debug.LogError("RoomGenerator requires a RoomLayoutLibrary with room layouts.");
             return false;
         }
 
-        if (startRoomPrefab == null)
+        if (roomLayoutLibrary.StartLayoutIndex < 0
+            || roomLayoutLibrary.StartLayoutIndex >= roomLayoutLibrary.Layouts.Length)
         {
-            Debug.LogError("RoomGenerator requires a starting room prefab.");
+            Debug.LogError("RoomLayoutLibrary has an invalid starting layout index.");
             return false;
         }
 
-        if (startRoomPrefab.GetDoors() == RoomDoors.None)
+        RoomLayout startLayout = roomLayoutLibrary.Layouts[roomLayoutLibrary.StartLayoutIndex];
+
+        if (startLayout.Doors == RoomDoors.None)
         {
-            Debug.LogError($"Starting room prefab '{startRoomPrefab.name}' requires at least one door.");
+            Debug.LogError("Starting room layout requires at least one door.");
             return false;
         }
 
         try
         {
-            startRoomPrefab.GetRoomType();
+            startLayout.Type.ToString();
         }
         catch (System.Exception exception)
         {
-            Debug.LogError($"Starting room prefab '{startRoomPrefab.name}' is invalid: {exception.Message}");
+            Debug.LogError($"Starting room layout is invalid: {exception.Message}");
             return false;
         }
 
@@ -538,35 +552,29 @@ public class RoomGenerator : MonoBehaviour
             return false;
         }
 
-        HashSet<Room> uniquePrefabs = new HashSet<Room>();
+        HashSet<RoomDoors> uniqueLayouts = new HashSet<RoomDoors>();
 
-        foreach (Room roomPrefab in roomLibrary.RoomPrefabs)
+        foreach (RoomLayout layout in roomLayoutLibrary.Layouts)
         {
-            if (roomPrefab == null)
+            if (layout.Doors == RoomDoors.None)
             {
-                Debug.LogError("RoomLibrary contains a null room prefab.");
+                Debug.LogError("RoomLayoutLibrary contains a layout with no doors.");
                 return false;
             }
 
-            if (!uniquePrefabs.Add(roomPrefab))
+            if (!uniqueLayouts.Add(layout.Doors))
             {
-                Debug.LogError($"RoomLibrary contains duplicate room prefab '{roomPrefab.name}'.");
-                return false;
-            }
-
-            if (roomPrefab.GetDoors() == RoomDoors.None)
-            {
-                Debug.LogError($"Room prefab '{roomPrefab.name}' requires at least one door.");
+                Debug.LogError($"RoomLayoutLibrary contains duplicate layout '{layout.Doors}'.");
                 return false;
             }
 
             try
             {
-                roomPrefab.GetRoomType();
+                layout.Type.ToString();
             }
             catch (System.Exception exception)
             {
-                Debug.LogError($"Room prefab '{roomPrefab.name}' is invalid: {exception.Message}");
+                Debug.LogError($"Room layout '{layout.Doors}' is invalid: {exception.Message}");
                 return false;
             }
         }
@@ -575,9 +583,9 @@ public class RoomGenerator : MonoBehaviour
         {
             bool hasDeadEnd = false;
 
-            foreach (Room roomPrefab in roomLibrary.RoomPrefabs)
+            foreach (RoomLayout layout in roomLayoutLibrary.Layouts)
             {
-                if (roomPrefab.GetRoomType() == RoomType.DEADEND && roomPrefab.HasDoors(door))
+                if (layout.Type == RoomType.DEADEND && (layout.Doors & door) != 0)
                 {
                     hasDeadEnd = true;
                     break;
@@ -586,7 +594,7 @@ public class RoomGenerator : MonoBehaviour
 
             if (!hasDeadEnd)
             {
-                Debug.LogError($"RoomLibrary requires a DeadEnd with a {door} door.");
+                Debug.LogError($"RoomLayoutLibrary requires a DeadEnd with a {door} door.");
                 return false;
             }
         }
@@ -598,10 +606,10 @@ public class RoomGenerator : MonoBehaviour
     {
         return door switch
         {
-            RoomDoors.North => northGridOffset,
-            RoomDoors.South => southGridOffset,
-            RoomDoors.East => eastGridOffset,
-            RoomDoors.West => westGridOffset,
+            RoomDoors.North => new Vector2Int(0, 1),
+            RoomDoors.South => new Vector2Int(0, -1),
+            RoomDoors.East => new Vector2Int(1, 0),
+            RoomDoors.West => new Vector2Int(-1, 0),
             _ => Vector2Int.zero
         };
     }

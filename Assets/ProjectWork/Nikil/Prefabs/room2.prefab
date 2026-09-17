@@ -1094,7 +1094,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
   roomCollider: {fileID: 2503450684504577379}
-  roomDoors: 15
+  roomDoors: 1
   northDoor: {fileID: 532385907578189823}
   southDoor: {fileID: 2848050075494106931}
   eastDoor: {fileID: 3406024028897276324}

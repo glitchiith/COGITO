@@ -151,8 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a3f8abd4c8bccbb68761e11e5571142, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomGenerator
-  roomLibrary: {fileID: 11400000, guid: 8b7ce9e6bebd4433abf82aa007a2a791, type: 2}
-  startRoomPrefab: {fileID: 7626790044041190049, guid: 877dc107b3e098ab7aee8741118a2815, type: 3}
+  roomLayoutLibrary: {fileID: 11400000, guid: 7481b8043fbf411e8de9b93e01801065, type: 2}
   generateOnStart: 1
   minTotalRooms: 6
   maxTotalRooms: 18
@@ -247,10 +246,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  northGridOffset: {x: 0, y: 1}
-  southGridOffset: {x: 0, y: -1}
-  eastGridOffset: {x: 1, y: 0}
-  westGridOffset: {x: -1, y: 0}
 --- !u!4 &77377918
 Transform:
   m_ObjectHideFlags: 0

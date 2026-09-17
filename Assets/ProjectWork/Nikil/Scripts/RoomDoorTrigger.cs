@@ -54,7 +54,7 @@ public sealed class RoomDoorTrigger : MonoBehaviour
         }
     }
 
-    private void TryStartNavigation()
+    private bool TryStartNavigation()
     {
         if (!playerInside
             || !holdComplete
@@ -64,13 +64,28 @@ public sealed class RoomDoorTrigger : MonoBehaviour
             || (room.UnlockedDoors & door) == 0
             || roomNavigator == null)
         {
-            return;
+            return false;
         }
 
         navigationStarted = roomNavigator.TryNavigate(door);
 
         if (navigationStarted)
             holdComplete = false;
+
+        return navigationStarted;
+    }
+
+    private void OnDisable()
+    {
+        if (holdCoroutine != null)
+        {
+            StopCoroutine(holdCoroutine);
+            holdCoroutine = null;
+        }
+
+        playerInside = false;
+        navigationStarted = false;
+        holdComplete = false;
     }
 
     private IEnumerator WaitForHoldDuration()
@@ -90,6 +105,11 @@ public sealed class RoomDoorTrigger : MonoBehaviour
             yield break;
 
         holdComplete = true;
-        TryStartNavigation();
+
+        if (!TryStartNavigation() && playerInside)
+        {
+            holdComplete = false;
+            holdCoroutine = StartCoroutine(WaitForHoldDuration());
+        }
     }
 }

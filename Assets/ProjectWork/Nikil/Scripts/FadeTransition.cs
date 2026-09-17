@@ -29,7 +29,6 @@ public sealed class FadeTransition : MonoBehaviour
 
         Instance = this;
         canvasGroup = GetComponent<CanvasGroup>();
-        DontDestroyOnLoad(gameObject);
     }
 
     private void Start()
@@ -46,32 +45,12 @@ public sealed class FadeTransition : MonoBehaviour
 
     public void FadeIn()
     {
-        FadeIn(fadeDuration, fadeInAlpha);
-    }
-
-    public void FadeIn(float duration)
-    {
-        FadeIn(duration, fadeInAlpha);
-    }
-
-    public void FadeIn(float duration, float targetAlpha)
-    {
-        StartFade(targetAlpha, duration);
+        StartFade(fadeInAlpha, fadeDuration);
     }
 
     public void FadeOut()
     {
-        FadeOut(fadeDuration, fadeOutAlpha);
-    }
-
-    public void FadeOut(float duration)
-    {
-        FadeOut(duration, fadeOutAlpha);
-    }
-
-    public void FadeOut(float duration, float targetAlpha)
-    {
-        StartFade(targetAlpha, duration);
+        StartFade(fadeOutAlpha, fadeDuration);
     }
 
     private void StartFade(float targetAlpha, float duration)

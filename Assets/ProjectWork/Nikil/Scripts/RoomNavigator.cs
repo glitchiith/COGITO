@@ -7,11 +7,15 @@ public sealed class RoomNavigator : MonoBehaviour
     [SerializeField] private RoomGenerator roomGenerator;
     [SerializeField] private Room visibleRoom;
     [SerializeField] private Transform player;
+    [SerializeField] private EnemySpawner enemySpawner;
 
     private Vector2Int currentGridPosition;
     private PlayerInput playerInput;
     private NikilPlayerController playerController;
     private bool isTransitioning;
+    private bool transitionStateCaptured;
+    private bool playerInputWasEnabled;
+    private bool playerControllerWasEnabled;
 
     public bool IsInitialized { get; private set; }
     public Vector2Int CurrentGridPosition => currentGridPosition;
@@ -23,6 +27,9 @@ public sealed class RoomNavigator : MonoBehaviour
 
         if (visibleRoom == null)
             visibleRoom = FindFirstObjectByType<Room>();
+
+        if (enemySpawner == null)
+            enemySpawner = FindFirstObjectByType<EnemySpawner>();
 
         if (player == null)
         {
@@ -89,6 +96,9 @@ public sealed class RoomNavigator : MonoBehaviour
         isTransitioning = true;
 
         FadeTransition fade = FadeTransition.Instance;
+        playerInputWasEnabled = playerInput.enabled;
+        playerControllerWasEnabled = playerController.enabled;
+        transitionStateCaptured = true;
         playerInput.enabled = false;
         playerController.enabled = false;
 
@@ -101,17 +111,41 @@ public sealed class RoomNavigator : MonoBehaviour
         fade.FadeOut();
         yield return new WaitUntil(() => !fade.IsFading);
 
-        playerController.enabled = true;
-        playerInput.enabled = true;
+        RestorePlayerState();
         isTransitioning = false;
     }
 
     private void ApplyRoom(GeneratedRoomData room)
     {
         currentGridPosition = room.GridPosition;
-        visibleRoom.SetDoors(room.Doors);
-        visibleRoom.SetUnlockedDoors(room.ConnectedDoors);
+        visibleRoom.SetDoorState(room.Doors, room.ConnectedDoors);
+        if (enemySpawner != null)
+            enemySpawner.ResetForRoom();
         IsInitialized = true;
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        RestorePlayerState();
+        isTransitioning = false;
+
+        if (FadeTransition.Instance != null)
+            FadeTransition.Instance.FadeOut();
+    }
+
+    private void RestorePlayerState()
+    {
+        if (!transitionStateCaptured)
+            return;
+
+        if (playerInput != null)
+            playerInput.enabled = playerInputWasEnabled;
+
+        if (playerController != null)
+            playerController.enabled = playerControllerWasEnabled;
+
+        transitionStateCaptured = false;
     }
 
     private void ResetPlayerToRoomCenter()

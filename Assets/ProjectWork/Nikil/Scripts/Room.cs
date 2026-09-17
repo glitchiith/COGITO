@@ -51,51 +51,21 @@ public class Room : MonoBehaviour
     [SerializeField] private Transform eastDoorBlock;
     [SerializeField] private Transform westDoorBlock;
 
-    public BoxCollider RoomCollider => roomCollider;
     public RoomDoors UnlockedDoors => unlockedDoors;
-    public Transform NorthDoor => northDoor;
-    public Transform SouthDoor => southDoor;
-    public Transform EastDoor => eastDoor;
-    public Transform WestDoor => westDoor;
 
     #endregion
 
     #region Door Calculations
-
-    public Vector3 GetDoorPosition(RoomDoors door)
-    {
-        Transform doorReference = door switch
-        {
-            RoomDoors.North => northDoor,
-            RoomDoors.South => southDoor,
-            RoomDoors.East => eastDoor,
-            RoomDoors.West => westDoor,
-            _ => null
-        };
-
-        if (doorReference == null)
-            throw new InvalidOperationException($"Room has no {door} door reference.");
-
-        return transform.InverseTransformPoint(doorReference.position);
-    }
-
-    public Vector3 GetRoomSize()
-    {
-        if (roomCollider == null)
-            throw new InvalidOperationException("Room has no collider reference.");
-
-        return roomCollider.size;
-    }
 
     public RoomDoors GetDoors()
     {
         return roomDoors;
     }
 
-    public void SetDoors(RoomDoors doors)
+    public void SetDoorState(RoomDoors doors, RoomDoors unlocked)
     {
         roomDoors = doors;
-        unlockedDoors = roomDoors;
+        unlockedDoors = unlocked & roomDoors;
         ApplyDoorConfiguration();
     }
 
@@ -114,18 +84,19 @@ public class Room : MonoBehaviour
     {
         bool hasDoor = HasDoors(door);
         bool isUnlocked = (unlockedDoors & door) != 0;
+        bool isOpen = hasDoor && isUnlocked;
 
         if (doorReference != null)
         {
-            doorReference.gameObject.SetActive(hasDoor);
+            doorReference.gameObject.SetActive(isOpen);
 
             BoxCollider doorCollider = doorReference.GetComponent<BoxCollider>();
             if (doorCollider != null)
-                doorCollider.isTrigger = hasDoor && isUnlocked;
+                doorCollider.isTrigger = isOpen;
         }
 
         if (doorBlockReference != null)
-            doorBlockReference.gameObject.SetActive(!hasDoor);
+            doorBlockReference.gameObject.SetActive(!isOpen);
     }
 
     public bool HasDoors(RoomDoors door)
@@ -133,13 +104,7 @@ public class Room : MonoBehaviour
         return (GetDoors() & door) != 0;
     }
 
-    public void SetUnlockedDoors(RoomDoors doors)
-    {
-        unlockedDoors = doors & roomDoors;
-        ApplyDoorConfiguration();
-    }
-
-    public RoomDoors Opposite(RoomDoors door)
+    public static RoomDoors Opposite(RoomDoors door)
     {
         return door switch
         {
@@ -157,16 +122,21 @@ public class Room : MonoBehaviour
 
     public RoomType GetRoomType()
     {
+        return GetRoomType(roomDoors);
+    }
+
+    public static RoomType GetRoomType(RoomDoors doors)
+    {
         int count = 0;
-        if (HasDoors(RoomDoors.North)) count++;
-        if (HasDoors(RoomDoors.South)) count++;
-        if (HasDoors(RoomDoors.East)) count++;
-        if (HasDoors(RoomDoors.West)) count++;
+        if ((doors & RoomDoors.North) != 0) count++;
+        if ((doors & RoomDoors.South) != 0) count++;
+        if ((doors & RoomDoors.East) != 0) count++;
+        if ((doors & RoomDoors.West) != 0) count++;
 
         return count switch
         {
             1 => RoomType.DEADEND,
-            2 => IsStraight() ? RoomType.CORRIDOR : RoomType.CORNER,
+            2 => IsStraight(doors) ? RoomType.CORRIDOR : RoomType.CORNER,
             3 => RoomType.T_SHAPE,
             4 => RoomType.JUNCTION,
             _ => throw new SystemException(
@@ -177,7 +147,12 @@ public class Room : MonoBehaviour
 
     public float GetSpawnWeight()
     {
-        return GetRoomType() switch
+        return GetSpawnWeight(GetRoomType());
+    }
+
+    public static float GetSpawnWeight(RoomType roomType)
+    {
+        return roomType switch
         {
             RoomType.DEADEND => 0.45f,
             RoomType.CORNER => 0.45f,
@@ -188,9 +163,8 @@ public class Room : MonoBehaviour
         };
     }
 
-    bool IsStraight()
+    private static bool IsStraight(RoomDoors doors)
     {
-        RoomDoors doors = GetDoors();
         return doors == (RoomDoors.North | RoomDoors.South)
         || doors == (RoomDoors.East | RoomDoors.West);
     }

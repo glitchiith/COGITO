@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
 [ExecuteAlways]
 [RequireComponent(typeof(RoomGenerator))]
@@ -28,9 +29,11 @@ public sealed class RoomMinimap : MonoBehaviour
     [SerializeField] private Color connectorColor = new Color(0.35f, 0.88f, 1f, 0.92f);
 
     [Header("Markers")]
-    [SerializeField] private Color originOutlineColor = new Color(0.18f, 0.9f, 1f, 1f);
+    [FormerlySerializedAs("originOutlineColor")]
+    [SerializeField] private Color currentRoomOutlineColor = new Color(0.18f, 0.9f, 1f, 1f);
     [SerializeField] private Color roomOutlineColor = new Color(0.01f, 0.04f, 0.1f, 0.96f);
-    [SerializeField, Min(0f)] private float originOutlineThickness = 5f;
+    [FormerlySerializedAs("originOutlineThickness")]
+    [SerializeField, Min(0f)] private float currentRoomOutlineThickness = 5f;
     [SerializeField, Min(0f)] private float roomOutlineThickness = 3f;
 
     [Header("Room Color")]
@@ -66,6 +69,10 @@ public sealed class RoomMinimap : MonoBehaviour
     private bool previewDirty = true;
     private bool hasDisplayedCurrentPosition;
     private Vector2Int displayedCurrentPosition;
+    private readonly Dictionary<Vector2Int, RectTransform> markerElements = new Dictionary<Vector2Int, RectTransform>();
+    private readonly Dictionary<Vector2Int, Outline> markerOutlines = new Dictionary<Vector2Int, Outline>();
+    private bool hasCurrentMarker;
+    private Vector2Int currentMarkerPosition;
 
     private readonly struct ConnectionKey : System.IEquatable<ConnectionKey>
     {
@@ -111,15 +118,7 @@ public sealed class RoomMinimap : MonoBehaviour
 
     private void OnEnable()
     {
-        roomGenerator = GetComponent<RoomGenerator>();
-        roomNavigator = GetComponent<RoomNavigator>();
-
-        if (minimapCanvas != null)
-            DestroyCanvas();
-        else
-            DestroyStaleCanvas();
-
-        Initialize();
+        Setup();
 
 #if UNITY_EDITOR
         if (!Application.isPlaying)
@@ -130,19 +129,19 @@ public sealed class RoomMinimap : MonoBehaviour
 #endif
     }
 
-    private void Awake()
+    private void OnDisable()
     {
-        Initialize();
+        Cleanup();
     }
 
-    private void Initialize()
+    private void Setup()
     {
         roomGenerator = GetComponent<RoomGenerator>();
         roomNavigator = GetComponent<RoomNavigator>();
         SanitizeConfiguration();
 
         if (!Application.isPlaying && roomGenerator.GeneratedRoomCount == 0)
-            roomGenerator.Generate();
+            roomGenerator.Regenerate();
 
         if (Application.isPlaying || showScenePreview)
         {
@@ -168,7 +167,7 @@ public sealed class RoomMinimap : MonoBehaviour
                 && roomGenerator != null
                 && roomGenerator.GeneratedRoomCount == 0)
             {
-                roomGenerator.Generate();
+                roomGenerator.Regenerate();
             }
         }
 
@@ -187,7 +186,7 @@ public sealed class RoomMinimap : MonoBehaviour
             {
                 displayedCurrentPosition = currentPosition;
                 hasDisplayedCurrentPosition = true;
-                mapBuilt = false;
+                UpdateCurrentMarker();
             }
         }
 
@@ -202,7 +201,13 @@ public sealed class RoomMinimap : MonoBehaviour
 
     private void OnDestroy()
     {
+        Cleanup();
+    }
+
+    private void Cleanup()
+    {
         DestroyCanvas();
+        hasDisplayedCurrentPosition = false;
     }
 
     private void OnDrawGizmos()
@@ -220,6 +225,14 @@ public sealed class RoomMinimap : MonoBehaviour
             return;
         }
 
+        Vector2 panelSize = panelReferenceSize;
+        Vector2 contentSize = new Vector2(
+            Mathf.Max(1f, panelSize.x - panelPadding * 2f),
+            Mathf.Max(1f, panelSize.y - panelPadding * 2f));
+
+        if (!TryCalculateMapLayout(contentSize, out Dictionary<Vector2Int, Vector2> markerPositions))
+            return;
+
         Matrix4x4 previousMatrix = Gizmos.matrix;
         Color previousColor = Gizmos.color;
         Gizmos.matrix = transform.localToWorldMatrix
@@ -228,35 +241,8 @@ public sealed class RoomMinimap : MonoBehaviour
                 Quaternion.Euler(scenePreviewRotation),
                 Vector3.one * scenePreviewScale);
 
-        Vector2 panelSize = panelReferenceSize;
-        Vector2 contentSize = new Vector2(
-            Mathf.Max(1f, panelSize.x - panelPadding * 2f),
-            Mathf.Max(1f, panelSize.y - panelPadding * 2f));
-
         DrawGizmoRect(panelSize, Vector2.zero, 0f, panelColor);
         DrawGizmoGrid(contentSize);
-
-        GetGridBounds(out Vector2Int minimum, out Vector2Int maximum);
-
-        float contentWidth = Mathf.Max(1f, contentSize.x);
-        float contentHeight = Mathf.Max(1f, contentSize.y);
-        int spanX = Mathf.Max(1, maximum.x - minimum.x);
-        int spanY = Mathf.Max(1, maximum.y - minimum.y);
-        float cellSize = Mathf.Min(
-            Mathf.Max(1f, maxCellSize),
-            contentWidth / spanX,
-            contentHeight / spanY);
-        Vector2 center = new Vector2(
-            (minimum.x + maximum.x) * 0.5f,
-            (minimum.y + maximum.y) * 0.5f);
-
-        Dictionary<Vector2Int, Vector2> markerPositions = new Dictionary<Vector2Int, Vector2>();
-
-        foreach (KeyValuePair<Vector2Int, GeneratedRoomData> pair in roomGenerator.GeneratedMap)
-        {
-            Vector2Int gridPosition = pair.Value.GridPosition;
-            markerPositions[gridPosition] = (gridPosition - center) * cellSize;
-        }
 
         DrawGizmoConnections(markerPositions);
 
@@ -267,15 +253,13 @@ public sealed class RoomMinimap : MonoBehaviour
                 && roomNavigator.IsInitialized
                 && gridPosition == roomNavigator.CurrentGridPosition;
             float size = isCurrent ? markerSize + 2f : markerSize;
-            Color roomColor = GetRoomColor();
-
             DrawGizmoRect(
                 Vector2.one * (size + (isCurrent
-                    ? originOutlineThickness
+                    ? currentRoomOutlineThickness
                     : roomOutlineThickness) * 2f),
                 markerPositions[gridPosition],
                 0.14f,
-                isCurrent ? originOutlineColor : roomOutlineColor);
+                isCurrent ? currentRoomOutlineColor : roomOutlineColor);
             DrawGizmoRect(
                 Vector2.one * size,
                 markerPositions[gridPosition],
@@ -367,14 +351,6 @@ public sealed class RoomMinimap : MonoBehaviour
         Gizmos.matrix = previousMatrix;
     }
 
-    private void DestroyStaleCanvas()
-    {
-        Transform staleCanvas = transform.Find("RoomMinimapCanvas");
-
-        if (staleCanvas != null)
-            DestroyOwnedObject(staleCanvas.gameObject);
-    }
-
     private void SanitizeConfiguration()
     {
         panelReferenceSize.x = Mathf.Max(1f, panelReferenceSize.x);
@@ -385,7 +361,7 @@ public sealed class RoomMinimap : MonoBehaviour
         connectorThickness = Mathf.Max(0.5f, connectorThickness);
         maxCellSize = Mathf.Max(1f, maxCellSize);
         gridSpacing = Mathf.Max(1f, gridSpacing);
-        originOutlineThickness = Mathf.Max(0f, originOutlineThickness);
+        currentRoomOutlineThickness = Mathf.Max(0f, currentRoomOutlineThickness);
         roomOutlineThickness = Mathf.Max(0f, roomOutlineThickness);
         scenePreviewScale = Mathf.Max(0.0001f, scenePreviewScale);
     }
@@ -497,6 +473,9 @@ public sealed class RoomMinimap : MonoBehaviour
         whiteSprite = null;
         whiteTexture = null;
         mapBuilt = false;
+        markerElements.Clear();
+        markerOutlines.Clear();
+        hasCurrentMarker = false;
     }
 
     private void DestroyOwnedObject(Object target)
@@ -569,10 +548,35 @@ public sealed class RoomMinimap : MonoBehaviour
 
         ClearMapContent();
 
+        if (!TryCalculateMapLayout(contentRoot.rect.size, out Dictionary<Vector2Int, Vector2> markerPositions))
+            return false;
+
+        DrawConnections(markerPositions);
+
+        foreach (KeyValuePair<Vector2Int, GeneratedRoomData> pair in roomGenerator.GeneratedMap)
+        {
+            Vector2Int gridPosition = pair.Value.GridPosition;
+            DrawMarker(gridPosition, markerPositions[gridPosition]);
+        }
+
+        UpdateCurrentMarker();
+
+        return true;
+    }
+
+    private bool TryCalculateMapLayout(
+        Vector2 mapSize,
+        out Dictionary<Vector2Int, Vector2> markerPositions)
+    {
+        markerPositions = new Dictionary<Vector2Int, Vector2>();
+
+        if (roomGenerator.GeneratedMap == null || roomGenerator.GeneratedMap.Count == 0)
+            return false;
+
         GetGridBounds(out Vector2Int minimum, out Vector2Int maximum);
 
-        float contentWidth = Mathf.Max(1f, contentRoot.rect.width);
-        float contentHeight = Mathf.Max(1f, contentRoot.rect.height);
+        float contentWidth = Mathf.Max(1f, mapSize.x);
+        float contentHeight = Mathf.Max(1f, mapSize.y);
         int spanX = Mathf.Max(1, maximum.x - minimum.x);
         int spanY = Mathf.Max(1, maximum.y - minimum.y);
         float cellSize = Mathf.Min(
@@ -583,23 +587,10 @@ public sealed class RoomMinimap : MonoBehaviour
             (minimum.x + maximum.x) * 0.5f,
             (minimum.y + maximum.y) * 0.5f);
 
-        Dictionary<Vector2Int, Vector2> markerPositions = new Dictionary<Vector2Int, Vector2>();
-
         foreach (KeyValuePair<Vector2Int, GeneratedRoomData> pair in roomGenerator.GeneratedMap)
         {
             Vector2Int gridPosition = pair.Value.GridPosition;
             markerPositions[gridPosition] = (gridPosition - center) * cellSize;
-        }
-
-        DrawConnections(markerPositions);
-
-        foreach (KeyValuePair<Vector2Int, GeneratedRoomData> pair in roomGenerator.GeneratedMap)
-        {
-            Vector2Int gridPosition = pair.Value.GridPosition;
-            bool isCurrent = roomNavigator != null
-                && roomNavigator.IsInitialized
-                && gridPosition == roomNavigator.CurrentGridPosition;
-            DrawMarker(gridPosition, markerPositions[gridPosition], isCurrent);
         }
 
         return true;
@@ -660,25 +651,57 @@ public sealed class RoomMinimap : MonoBehaviour
 
     }
 
-    private void DrawMarker(Vector2Int gridPosition, Vector2 position, bool isCurrent)
+    private void DrawMarker(Vector2Int gridPosition, Vector2 position)
     {
-        float size = isCurrent ? markerSize + 2f : markerSize;
-
         RectTransform marker = CreateUiElement($"RoomMarker_{gridPosition.x}_{gridPosition.y}");
-        marker.sizeDelta = Vector2.one * size;
+        marker.sizeDelta = Vector2.one * markerSize;
         marker.anchoredPosition = position;
 
         Image image = marker.GetComponent<Image>();
-        image.color = GetRoomColor();
+        image.color = roomColor;
 
         Outline markerOutline = marker.gameObject.AddComponent<Outline>();
+        markerOutline.effectColor = roomOutlineColor;
+        markerOutline.effectDistance = Vector2.one * roomOutlineThickness;
+        markerOutline.useGraphicAlpha = false;
+
+        markerElements[gridPosition] = marker;
+        markerOutlines[gridPosition] = markerOutline;
+    }
+
+    private void UpdateCurrentMarker()
+    {
+        bool hasNextMarker = roomNavigator != null
+            && roomNavigator.IsInitialized
+            && markerElements.ContainsKey(roomNavigator.CurrentGridPosition);
+
+        if (hasCurrentMarker && (!hasNextMarker || currentMarkerPosition != roomNavigator.CurrentGridPosition))
+            SetMarkerStyle(currentMarkerPosition, false);
+
+        if (hasNextMarker)
+        {
+            currentMarkerPosition = roomNavigator.CurrentGridPosition;
+            SetMarkerStyle(currentMarkerPosition, true);
+        }
+
+        hasCurrentMarker = hasNextMarker;
+    }
+
+    private void SetMarkerStyle(Vector2Int gridPosition, bool isCurrent)
+    {
+        if (!markerElements.TryGetValue(gridPosition, out RectTransform marker)
+            || !markerOutlines.TryGetValue(gridPosition, out Outline markerOutline))
+        {
+            return;
+        }
+
+        marker.sizeDelta = Vector2.one * (isCurrent ? markerSize + 2f : markerSize);
         markerOutline.effectColor = isCurrent
-            ? originOutlineColor
+            ? currentRoomOutlineColor
             : roomOutlineColor;
         markerOutline.effectDistance = isCurrent
-            ? Vector2.one * originOutlineThickness
+            ? Vector2.one * currentRoomOutlineThickness
             : Vector2.one * roomOutlineThickness;
-        markerOutline.useGraphicAlpha = false;
     }
 
     private void CreateLine(Vector2 start, Vector2 end)
@@ -709,6 +732,10 @@ public sealed class RoomMinimap : MonoBehaviour
 
     private void ClearMapContent()
     {
+        markerElements.Clear();
+        markerOutlines.Clear();
+        hasCurrentMarker = false;
+
         for (int index = contentRoot.childCount - 1; index >= 0; index--)
         {
             string elementName = contentRoot.GetChild(index).name;
@@ -720,11 +747,6 @@ public sealed class RoomMinimap : MonoBehaviour
 
             DestroyOwnedObject(contentRoot.GetChild(index).gameObject);
         }
-    }
-
-    private Color GetRoomColor()
-    {
-        return roomColor;
     }
 
     private static int CompareGridPositions(Vector2Int left, Vector2Int right)

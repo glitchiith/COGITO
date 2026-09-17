@@ -28,21 +28,20 @@ public class EnemySpawner : MonoBehaviour
     #region Runtime State
 
     private bool hasSpawned;
-
-    #endregion
-
-    #region Unity Lifecycle
-
-    private void Start()
-    {
-        SpawnEnemies();
-    }
+    private readonly List<GameObject> spawnedEnemies = new List<GameObject>();
 
     #endregion
 
     #region Spawning
 
-    public void SpawnEnemies()
+    public void ResetForRoom()
+    {
+        ClearSpawnedEnemies();
+        hasSpawned = false;
+        SpawnEnemies();
+    }
+
+    private void SpawnEnemies()
     {
         if (!allowMultipleSpawns && hasSpawned)
             return;
@@ -81,10 +80,22 @@ public class EnemySpawner : MonoBehaviour
 
             TryGetRandomEnemyPrefab(out GameObject enemyPrefab);
             Vector3 spawnPosition = hit.point + Vector3.up * spawnHeightAboveGround;
-            Instantiate(enemyPrefab, spawnPosition, spawnPoint.rotation, transform);
+            GameObject spawnedEnemy = Instantiate(enemyPrefab, spawnPosition, spawnPoint.rotation, transform);
+            spawnedEnemies.Add(spawnedEnemy);
         }
 
         hasSpawned = true;
+    }
+
+    private void ClearSpawnedEnemies()
+    {
+        for (int index = spawnedEnemies.Count - 1; index >= 0; index--)
+        {
+            if (spawnedEnemies[index] != null)
+                Destroy(spawnedEnemies[index]);
+        }
+
+        spawnedEnemies.Clear();
     }
 
     private bool HasValidEnemyOptions()
