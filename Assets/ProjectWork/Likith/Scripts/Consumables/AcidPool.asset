@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61cb4e1b6632d2d46b5fc4cb43808ef0, type: 3}
+  m_Name: AcidPool
+  m_EditorClassIdentifier: Assembly-CSharp::ThrowableData
+  ThrowableName: AcidPool
+  Icon: {fileID: 0}
+  Prefab: {fileID: 5261846079665452538, guid: f6f6308cb208ed24cbb8a808ba5b7e3e, type: 3}
+  InitialVelocity: 10
+  Quantity: 1
+  GravityMultiplier: 1
+  MaxRange: 15
+  IsArcThrow: 1
