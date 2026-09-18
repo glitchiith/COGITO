@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 
 public class Boss1Laser : BaseBoss1State
@@ -14,25 +15,18 @@ public class Boss1Laser : BaseBoss1State
     {
         timer = 0f;
         bs.bodyAnim.enabled = false;
-        laserAttackDelay = bs.maxLaserAttackDelay * Random.value;
+        laserAttackDelay = bs.maxLaserAttackDelay;
         base.EnterState(bs);
         lookRotation = Quaternion.LookRotation(bs.player.position - bs.laserGunJoint.transform.position);
-        bs.laserGunJoint.transform.position += 0.002f*Vector3.up;
+        bs.laserGunJoint.transform.position = bs.laserStartLocation.position;
     }
 
     public override void UpdateState(Boss1Script bs)
     {
-        
-        timer += Time.deltaTime;
-        //Debug.Log(timer);
+            timer += Time.deltaTime;
         if (timer > laserAttackDelay)
         {
-            if(!ShootLaser(bs))
-            {
-                bs.bodyAnim.enabled = true;
-                bs.ChangeState(bs.chasingState);
-            }
-            if (timer > laserAttackDelay + bs.laserLifetime)
+            if (!ShootLaser(bs) || timer > laserAttackDelay + bs.laserLifetime)
             {
                 bs.bodyAnim.enabled = true;
                 bs.ChangeState(bs.chasingState);
@@ -41,17 +35,17 @@ public class Boss1Laser : BaseBoss1State
         }
         else
         {
-            bs.laserGunJoint.transform.rotation = Quaternion.Lerp(bs.laserGunJoint.transform.rotation, lookRotation, bs.laserRotateSpeed * Time.deltaTime);
-            //bs.laserGunJoint.transform.LookAt(bs.player.position);
+            bs.laserGunJoint.transform.rotation = Quaternion.Lerp(bs.laserGunJoint.transform.rotation, lookRotation, timer / laserAttackDelay);
+            Debug.Log("Ratio: " + timer / laserAttackDelay + " " + bs.laserGunJoint.transform.rotation + " " + lookRotation + ";");
         }
     }
     public override void ExitState(Boss1Script bs)
     {
         bs.bodyAnim.enabled = true;
-        bs.laserGunJoint.transform.position -= 0.002f*Vector3.up;
         //bs.StopLaser();
         bs.lr.enabled = false;
         bs.laserGunJoint.transform.rotation.SetLookRotation(bs.transform.forward, bs.transform.up);
+        bs.laserGunJoint.transform.position = bs.laserEndLocation;
     }
     public bool ShootLaser(Boss1Script bs)
     {
@@ -71,7 +65,7 @@ public class Boss1Laser : BaseBoss1State
 
             if (ray.collider.TryGetComponent(out HealthScript hs))
             {
-                hs.TakeDamage(bs.laserDamageSpeed * Time.deltaTime, false);
+                hs.TakeDamage(bs.laserDamageSpeed * Time.deltaTime, false, 0);
             }
             //Invoke(nameof(StopLaser), laserLifetime);
             return true;

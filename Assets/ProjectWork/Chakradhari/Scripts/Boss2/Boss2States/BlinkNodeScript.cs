@@ -5,9 +5,13 @@ using UnityEngine;
 public class BlinkNodeScript : MonoBehaviour
 {
     float blinkTime;
+    public int switchMultiplier = 10;
+    float switchTime = 0.5f;
     public Renderer ColorRenderer;
-    public MaterialPropertyBlock color1;
-    public MaterialPropertyBlock color2;
+    MaterialPropertyBlock color1;
+    MaterialPropertyBlock color2;
+    public Color colorOf1;
+    public Color colorOf2;
     bool is1 = true;
     void Start()
     {
@@ -17,8 +21,8 @@ public class BlinkNodeScript : MonoBehaviour
 
         ColorRenderer.GetPropertyBlock(color1);
         ColorRenderer.GetPropertyBlock(color2);
-        color1.SetColor("_BaseColor", Color.blue);
-        color2.SetColor("_BaseColor", Color.red);
+        color1.SetColor("_BaseColor", colorOf1);
+        color2.SetColor("_BaseColor", colorOf2);
         ColorRenderer.SetPropertyBlock(color1);
         //Debug.Log("Color changed");
         //SetNext(1f);
@@ -26,17 +30,18 @@ public class BlinkNodeScript : MonoBehaviour
     public void SetNext(float blinkTime)
     {
         this.blinkTime = blinkTime;
+        this.switchTime = blinkTime / switchMultiplier;
         StartCoroutine(StartBlink());
     }
     IEnumerator StartBlink()
     {
         float timer = 0f;
-        float blinkTimer  = 0f;
+        float blinkTimer = 0f;
         while (timer < blinkTime)
         {
             timer += Time.deltaTime;
             blinkTimer += Time.deltaTime;
-            if(blinkTimer > 0.1f)
+            if (blinkTimer > switchTime)
             {
                 blinkTimer = 0;
                 if (is1)

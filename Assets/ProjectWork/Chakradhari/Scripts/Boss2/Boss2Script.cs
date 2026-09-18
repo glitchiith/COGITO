@@ -54,8 +54,13 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public List<int> order;
     public float moveTime = 3f;
     int currentNode = 0;
+    public Vector3 nodeStart;
+    public float stepSize = 1f;
+    public int maxSteps = 40;
+    Coroutine laserCoroutine;
     [Header("Death State")]
     public float deathTime = 3f;
+    public int deathPoints = 70;
     // bool isTeleporting = false;
     void Awake()
     {
@@ -196,6 +201,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     }
     public void Die()
     {
+        StopCoroutine(laserCoroutine);
         ChangeState(deathState);
     }
     void SetUpTeleportBlink()
@@ -228,7 +234,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         Debug.Log("[Tele] completed setup");
         lr.enabled = true;
         lr.positionCount = 0;
-        StartCoroutine(RunBlink());
+        laserCoroutine = StartCoroutine(RunBlink());
     }
     IEnumerator RunBlink()
     {
@@ -247,6 +253,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
                     teleportState.EnterState(this);
                     yield break;
                 }
+                blinkNodes[order[currentNode]].transform.position = nodeStart + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
                 lr.positionCount += 1;
                 lr.SetPosition(currentNode, blinkNodes[order[currentNode]].GetPos());
                 blinkNodes[order[currentNode]].gameObject.SetActive(true);

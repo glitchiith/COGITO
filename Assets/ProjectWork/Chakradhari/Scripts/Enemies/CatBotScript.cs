@@ -9,6 +9,9 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     private static readonly int DieHash = Animator.StringToHash("Die");
     private static readonly int WalkHash = Animator.StringToHash("Walk");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
+    public int deathPoints = 10;
+    public int attackPenalty = 1;
+    public float attackDamage = 10f;
     NavMeshAgent agent;
     float timer = 0f;
     public float attackTimer = 10f;
@@ -86,7 +89,8 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
         {
             if (colliders[0].TryGetComponent(out HealthScript hs))
             {
-                hs.TakeDamage(10, false);
+                ScoreManager.Instance.RemoveScore(attackPenalty);
+                hs.TakeDamage(attackDamage, false, attackPenalty);
             }
         }
     }
@@ -105,6 +109,7 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     }
     public void RemoveGameObject()
     {
+        ScoreManager.Instance.AddScore(deathPoints);
         Destroy(gameObject);
     }
 }

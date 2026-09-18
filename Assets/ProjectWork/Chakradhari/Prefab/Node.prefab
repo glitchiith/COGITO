@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3889606044004026053
 Transform:
   m_ObjectHideFlags: 0
@@ -103,3 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dee0786ecfa13c993bf5b68d1a281614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlinkNodeScript
+  switchMultiplier: 10
+  ColorRenderer: {fileID: 0}
+  colorOf1: {r: 1, g: 0, b: 0, a: 0}
+  colorOf2: {r: 0, g: 0.25365877, b: 1, a: 0}

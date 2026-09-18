@@ -46,7 +46,7 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
         {
             bs.ChangeState(bs.chasingState);
         }
-        bs.rotateRig.transform.RotateAround(bs.rotatePivote.transform.position, bs.transform.right, Time.deltaTime*bs.rollSpeed*bs.rollSpinFactor);
+        bs.rotateRig.transform.RotateAround(bs.rotatePivote.transform.position, -bs.transform.right, Time.deltaTime*bs.rollSpeed*bs.rollSpinFactor);
     }
 
     // public void OnBossTriggerEnter(Collider other, Boss1Script bs)
