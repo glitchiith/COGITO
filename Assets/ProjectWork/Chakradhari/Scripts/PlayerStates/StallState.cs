@@ -14,12 +14,14 @@ public class StallState : BasePlayerState
         //ps.SetSpeed(0);
         timer = 0;
         maxTimer = ps.stallTime;
+        ps.playerAnim.enabled = false;
         //Debug.Log("Entered Stall state");
     }
     public override void ExitState(PlayerScript ps)
     {
         //ps.SetSpeed(ps.normalSpeed);
         //Debug.Log("Exited Stall state");
+        ps.playerAnim.enabled = true;
     }
 
     public override void UpdateState(PlayerScript ps)

@@ -3,10 +3,11 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class DroneScript : MonoBehaviour
+public class DroneScript : MonoBehaviour, IEnemyHealth
 {
+    public int deathPoints = 10;
     NavMeshAgent agent;
-    public Transform player;
+    //public Transform player;
     public Transform drone;
     public GameObject bullets;
     float timer = 0f;
@@ -16,6 +17,11 @@ public class DroneScript : MonoBehaviour
     //Rotation Settings
     Quaternion targetRotation;
     public float rotateSpeed = 60f;
+    [Header("Death")]
+    public float fallForwardVelocity;
+    public AnimationCurve fallY;
+    public float deathFallTime = 2f;
+    Coroutine LockCoroutine;
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -24,47 +30,36 @@ public class DroneScript : MonoBehaviour
     {
         if (isLock) return;
         timer += Time.deltaTime;
-        if (Vector3.Distance(player.position + Vector3.up * 2, transform.position) < agent.stoppingDistance)
+        if (Vector3.Distance(PlayerScript.GetPosition() + Vector3.up * 2, transform.position) < agent.stoppingDistance)
         {
             isLock = true;
             agent.SetDestination(transform.position);
-            StartCoroutine(StartLock());
+            LockCoroutine = StartCoroutine(StartLock());
         }
         else if (timer > dirUpdateTime)
         {
             timer = 0f;
             drone.transform.LookAt(drone.transform.position + transform.forward);
-            agent.SetDestination(player.position);
+            agent.SetDestination(PlayerScript.GetPosition());
             //Debug.Log("Going to player because " + Vector3.Distance(player.position + Vector3.up * 2, transform.position) + ">" + agent.stoppingDistance);
         }
     }
-    // IEnumerator RotateDrone(Quaternion target)
-    // {
-    //     targetRotation = target;
-    //     float timer = 0f;
-    //     while (timer < rotateTime)
-    //     {
-    //         timer += Time.deltaTime;
-    //         transform.rotation = Quaternion.Lerp(prevRotation, targetRotation, timer / rotateTime);
-    //         yield return null;
-    //     }
-    //     prevRotation = targetRotation;
-    //     yield break;
-    // }
     IEnumerator StartLock()
     {
         float timer = 0f;
         float dist;
+        Vector3 playerPosition;
         while (timer < lockTime)
         {
-            dist = Vector3.Distance(player.position + Vector3.up * 2, transform.position);
+            playerPosition = PlayerScript.GetPosition();
+            dist = Vector3.Distance(playerPosition+ Vector3.up * 2, transform.position);
             if (dist < agent.stoppingDistance)
             {
                 timer += Time.deltaTime;
                 if (dist > 2f)
                 {
                     //drone.transform.LookAt(player.position + 2 * Vector3.up);
-                    targetRotation = Quaternion.LookRotation(player.position - drone.transform.position);
+                    targetRotation = Quaternion.LookRotation(playerPosition - drone.transform.position);
                 }
                 else
                 {
@@ -81,7 +76,7 @@ public class DroneScript : MonoBehaviour
             }
         }
         Debug.Log("Shoot");
-        Instantiate(bullets, drone.transform.position, Quaternion.LookRotation(player.position - drone.transform.position));
+        Instantiate(bullets, drone.transform.position, Quaternion.LookRotation(PlayerScript.GetPosition() - drone.transform.position));
         // if (dist > 2f)
         // {
         //     drone.transform.LookAt(player.position + 2 * Vector3.up);
@@ -94,5 +89,30 @@ public class DroneScript : MonoBehaviour
         this.timer = 0f;
         isLock = false;
         yield break;
+    }
+    public void Die()
+    {
+        if (LockCoroutine != null)
+        {
+            StopCoroutine(LockCoroutine);
+        }
+        isLock = true;
+        StartCoroutine(DieCoroutine());
+    }
+    IEnumerator DieCoroutine()
+    {
+        float timer = 0f;
+        float y = drone.transform.position.y;
+        while (timer < deathFallTime)
+        {
+            timer += Time.deltaTime;
+            drone.transform.position = new Vector3(
+                drone.transform.position.x,
+                y * fallY.Evaluate(timer / deathFallTime),
+                drone.transform.position.z
+            ) + fallForwardVelocity * Time.deltaTime * drone.transform.forward;
+            yield return null;
+        }
+        Destroy(gameObject);
     }
 }

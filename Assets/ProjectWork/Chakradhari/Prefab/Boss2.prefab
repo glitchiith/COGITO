@@ -591,6 +591,9 @@ MonoBehaviour:
   blinkTime: 0.5
   order: 
   moveTime: 0.5
+  nodeStart: {x: -22, y: 0, z: -10}
+  stepSize: 1
+  maxSteps: 40
   deathTime: 3
 --- !u!143 &8955180520173412966
 CharacterController:

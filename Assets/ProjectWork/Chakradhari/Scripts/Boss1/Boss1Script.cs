@@ -1,10 +1,10 @@
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.AI;
 [RequireComponent(typeof(LineRenderer))]
 [RequireComponent(typeof(CharacterController))]
 public class Boss1Script : MonoBehaviour, IEnemyHealth
 {
+    public int deathPoints = 50;
     public float speed;
     public float accelerationDueToGravity = -9.8f;
     //public NavMeshAgent agent;
@@ -34,7 +34,9 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public float minChaseTime = 2f;
     // LaserState
     [Header("Laser Settings")]
-    public float maxLaserAttackDelay = 5f;
+    public float maxLaserAttackDelay = 1f;
+    public Transform laserStartLocation;
+    public Vector3 laserEndLocation;
     public float laserLifetime = 2f;
     public GameObject laserGunJoint;
     public float laserRotateSpeed = 10f;
@@ -59,14 +61,18 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public float slamRadius = 20f;
     public float upwardsModifier = 2f;
     public float slamEndAnimationTImer = 0.14f;
+    public float slamDamageModifier = 1f;
+    public int slamPenalty = 5;
 
     //public float delayToAppearSlam = 2f;
     void Awake()
     {
+        Time.timeScale = 0.5f;
+        laserEndLocation = laserGunJoint.transform.position;
         lr = GetComponent<LineRenderer>();
         cc = GetComponent<CharacterController>();
         lr.enabled = false;
-        currentState = slamState;
+        currentState = chasingState;
         speed = maxSpeed;
         path = new NavMeshPath();
         currentState.EnterState(this);
@@ -162,12 +168,12 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
                     return;
                 }
                 float rand = Random.value;
-                if (rand < 0.3f)
+                if(rand < 0f)
                 {
                     Debug.Log("[Boss1Script]Choosing slam");
                     slamState.EnterState(this);
                 }
-                else if (rand < 0.7f)
+                else if (rand < 0f)
                 {
                     Debug.Log("[Boss1Script]Choosing Laser");
                     laserState.EnterState(this);
@@ -205,6 +211,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     // }
     public void Die()
     {
+        ScoreManager.Instance.AddScore(deathPoints);
         Destroy(gameObject);
     }
 
