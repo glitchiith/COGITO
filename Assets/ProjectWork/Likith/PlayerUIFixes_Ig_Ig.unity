@@ -4821,11 +4821,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!224 &884809695 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-  m_PrefabInstance: {fileID: 1633008380}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &890600410
 GameObject:
   m_ObjectHideFlags: 0
@@ -8859,6 +8854,9 @@ MonoBehaviour:
   normalSpeed: 10
   currentSpeed: 0
   _speed: 0
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
   moveInput: {x: 0, y: 0}
   jumpHeight: 1.2
   targetRotation: {x: 0, y: 0, z: 0, w: 0}
@@ -9192,115 +9190,6 @@ MonoBehaviour:
   timeStep: 0.1
   throwAngle: 3
   rangeScrollSpeed: 2
---- !u!1001 &1633008380
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2126897491}
-    m_Modifications:
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 853.28784
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 479.77014
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.55567384
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.55567384
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.55567384
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -2.0443115
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 1.1925049
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3299753697577859124, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8251002448233493786, guid: 532c0191015075145976a35529067cdd, type: 3}
-      propertyPath: m_Name
-      value: TutorialPanel (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 532c0191015075145976a35529067cdd, type: 3}
 --- !u!1 &1634152277
 GameObject:
   m_ObjectHideFlags: 0
@@ -10954,6 +10843,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e2182b528500b5819030735db224d0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossScript
+  deathPoints: 50
   speed: 0
   accelerationDueToGravity: -100
   player: {fileID: 1627904528}
@@ -10969,6 +10859,8 @@ MonoBehaviour:
   maxChaseTime: 20
   minChaseTime: 2
   maxLaserAttackDelay: 2
+  laserStartLocation: {fileID: 0}
+  laserEndLocation: {x: 0, y: 0, z: 0}
   laserLifetime: 2
   laserGunJoint: {fileID: 1799464048}
   laserRotateSpeed: 10
@@ -10991,6 +10883,8 @@ MonoBehaviour:
   slamRadius: 20
   upwardsModifier: 2
   slamEndAnimationTImer: 0.14
+  slamDamageModifier: 1
+  slamPenalty: 5
 --- !u!120 &1859968795
 LineRenderer:
   serializedVersion: 3
@@ -13335,7 +13229,6 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 884809695}
   - {fileID: 961493577}
   - {fileID: 2106705847}
   - {fileID: 102945113}
