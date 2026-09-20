@@ -5,6 +5,7 @@ public class PunchState : BasePlayerState, IPlayerAttack
 {
     float timer = 0;
     //float maxTimer = 1f;
+
     public PunchState()
     {
         state = PlayerState.punch;
@@ -45,7 +46,10 @@ public class PunchState : BasePlayerState, IPlayerAttack
         float damageEach = ps.punchDamage / enemyHealthScripts.Count;
         foreach (EnemyHealthScript enemyHealthScript in enemyHealthScripts)
         {
-            enemyHealthScript.TakeDamage(damageEach);
+            if (enemyHealthScript != null)
+            {
+                enemyHealthScript.TakeDamage(damageEach);
+            }
         }
         //Debug.Log(counter);
     }

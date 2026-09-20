@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(BuffManager))]
 
 [RequireComponent(typeof(HotbarManager))]
+[RequireComponent(typeof(ScrapManager))]
+[RequireComponent(typeof(ParticleSystem))]
 public class PlayerScript : MonoBehaviour
 {
     public static PlayerScript ps;
@@ -15,6 +17,8 @@ public class PlayerScript : MonoBehaviour
     public BasePlayerState stallState = new StallState();
     public float stallTime = 1f;
     public BasePlayerState punchState = new PunchState();
+    public BasePlayerState dogeState = new DogeState();
+    
     //Player Control variables -----------------------
     // current velocity of the player
     public Vector3 velocity;
@@ -22,7 +26,6 @@ public class PlayerScript : MonoBehaviour
     public Vector3 rightDir;
     public float maxTurnSpeed = 60f;
     //public Vector3 forward = Vector3.forward;
-    //Vector3 right;
     public CharacterController cc;
     //max spped of the player
     public float normalSpeed = 10f;
@@ -66,6 +69,12 @@ public class PlayerScript : MonoBehaviour
     public float upwardOffset = 1f;
     public float size = 2f;
     ParticleSystem shockSystem;
+    ScrapManager scrapManager;
+    [Header("Doge Settings")]
+    public float dogeTime;
+    public float dogeSpeed = 20;
+    public bool canDoge = true;
+    public float minDogeInterval = 5f;
     void OnDrawGizmos()
     {
         Gizmos.DrawSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size);
@@ -73,6 +82,7 @@ public class PlayerScript : MonoBehaviour
 
     void Start()
     {
+        scrapManager = GetComponent<ScrapManager>();
         shockSystem = GetComponent<ParticleSystem>();
         forwardDir = transform.forward;
         rightDir = transform.right;
@@ -115,6 +125,9 @@ public class PlayerScript : MonoBehaviour
         else if (ps == PlayerState.punch)
         {
             punchState.EnterState(this);
+        }else if (ps == PlayerState.doge)
+        {
+            dogeState.EnterState(this);
         }
     }
     public void StallNow(float stallTime)
@@ -126,10 +139,15 @@ public class PlayerScript : MonoBehaviour
     public void ElectricShock(float stallTime)
     {
         shockSystem.Play();
+        Invoke(nameof(stopShock), 2);
         //Should apply a electric shock effect here 
         this.stallTime = stallTime;
         currentState.ExitState(this);
         stallState.EnterState(this);
+    }
+    void stopShock()
+    {
+        
     }
     public void SetSpeed(float speed)
     {
@@ -154,6 +172,11 @@ public class PlayerScript : MonoBehaviour
         //print("Health set to" + finalHealth);
         healthScript.SetMaxHealth(finalHealth);
         UpdateUI();
+    }
+    public void addScrap( int value)
+    {
+        Debug.Log("A scrap should be added of value" + value);
+        scrapManager.GainScrap(value);
     }
     public void UpdateUI()
     {
@@ -246,6 +269,18 @@ public class PlayerScript : MonoBehaviour
             forwardDir = newForwardDir.normalized;
             rightDir = Vector3.Cross(Vector3.up, forwardDir);
         }
+    }
+    void OnDoge()
+    {
+        if(canDoge){
+        ChangeState(dogeState.state);
+        canDoge = false;
+        Invoke(nameof(ReEnableDoge), minDogeInterval);
+        }
+    }
+    void ReEnableDoge()
+    {
+        canDoge = true;
     }
     //--------------------------------------
 

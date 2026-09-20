@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(LineRenderer))]
 public class Boss2Script : MonoBehaviour, IEnemyHealth
@@ -54,13 +56,13 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public List<int> order;
     public float moveTime = 3f;
     int currentNode = 0;
-    public Vector3 nodeStart;
     public float stepSize = 1f;
     public int maxSteps = 40;
     Coroutine laserCoroutine;
     [Header("Death State")]
     public float deathTime = 3f;
     public int deathPoints = 70;
+    public float maxTileSpawnRadius = 104f;
     // bool isTeleporting = false;
     void Awake()
     {
@@ -253,12 +255,19 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
                     teleportState.EnterState(this);
                     yield break;
                 }
-                blinkNodes[order[currentNode]].transform.position = nodeStart + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+                Vector3 newPosition = PlayerScript.GetPosition() + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+                int count = 0;
+                while (newPosition.magnitude > maxTileSpawnRadius)//&& count < 10)
+                {
+                    count++;
+                    newPosition = PlayerScript.GetPosition() + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+                }
+                Debug.Log("Position Node:" + newPosition + newPosition.magnitude);
+                blinkNodes[order[currentNode]].transform.position = newPosition;
                 lr.positionCount += 1;
                 lr.SetPosition(currentNode, blinkNodes[order[currentNode]].GetPos());
                 blinkNodes[order[currentNode]].gameObject.SetActive(true);
                 blinkNodes[order[currentNode]].SetNext(blinkTime);
-                //Debug.Log("Activated "+ currentNode);
                 currentNode++;
                 yield return null;
             }

@@ -23,7 +23,7 @@ public class Boss1Laser : BaseBoss1State
 
     public override void UpdateState(Boss1Script bs)
     {
-            timer += Time.deltaTime;
+        timer += Time.deltaTime;
         if (timer > laserAttackDelay)
         {
             if (!ShootLaser(bs) || timer > laserAttackDelay + bs.laserLifetime)
