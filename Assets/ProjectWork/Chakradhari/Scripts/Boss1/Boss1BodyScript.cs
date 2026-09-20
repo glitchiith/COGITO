@@ -4,11 +4,13 @@ using UnityEngine;
 public class Boss1BodyScript : MonoBehaviour
 {
     public Boss1Script bs;
+    public float triggerEnterDamage = 10f;
+    public int triggerEnterPenalty = 5;
     void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent(out HealthScript hs))
         {
-            hs.TakeDamage(10f, true);
+            hs.TakeDamage(triggerEnterDamage, true, triggerEnterPenalty);
         }
     }
     // public void SetPlayerAsDestination()

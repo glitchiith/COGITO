@@ -28,6 +28,7 @@ public class PlayerScript : MonoBehaviour
     public float normalSpeed = 10f;
     public float currentSpeed;
     public float _speed;
+    public LayerMask groundLayer;
     //public float maxSpeed;
     // input provided by the player
     //bool isActive = true;
@@ -64,6 +65,7 @@ public class PlayerScript : MonoBehaviour
     public float forwardOffset = 2f;
     public float upwardOffset = 1f;
     public float size = 2f;
+    ParticleSystem shockSystem;
     void OnDrawGizmos()
     {
         Gizmos.DrawSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size);
@@ -71,6 +73,7 @@ public class PlayerScript : MonoBehaviour
 
     void Start()
     {
+        shockSystem = GetComponent<ParticleSystem>();
         forwardDir = transform.forward;
         rightDir = transform.right;
         ps = this;
@@ -116,6 +119,14 @@ public class PlayerScript : MonoBehaviour
     }
     public void StallNow(float stallTime)
     {
+        this.stallTime = stallTime;
+        currentState.ExitState(this);
+        stallState.EnterState(this);
+    }
+    public void ElectricShock(float stallTime)
+    {
+        shockSystem.Play();
+        //Should apply a electric shock effect here 
         this.stallTime = stallTime;
         currentState.ExitState(this);
         stallState.EnterState(this);
@@ -207,6 +218,33 @@ public class PlayerScript : MonoBehaviour
         else if (val < 0)
         {
             cameraScript.FlipView(-1);
+        }
+    }
+    void OnMouseMove(InputValue inputValue)
+    {
+        Vector2 dir = inputValue.Get<Vector2>();
+        //Debug.Log(dir+ "("+ Screen.width +","+ Screen.height +")");
+        Ray ray = Camera.main.ScreenPointToRay(dir);
+        //Debug.Log("CameHere");
+        if (Physics.Raycast(
+            ray: ray,
+            maxDistance: 200f,
+            hitInfo: out RaycastHit hitdata,
+            layerMask: groundLayer
+        ))
+        {
+            //Debug.Log("Set dir");
+            dir = new Vector2(hitdata.point.x, hitdata.point.z);
+        }
+        else
+        {
+            return;
+        }
+        Vector3 newForwardDir = new(dir.x - transform.position.x, 0, dir.y - transform.position.z);
+        if (newForwardDir.magnitude > 3f)
+        {
+            forwardDir = newForwardDir.normalized;
+            rightDir = Vector3.Cross(Vector3.up, forwardDir);
         }
     }
     //--------------------------------------

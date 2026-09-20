@@ -3,6 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class TurretScript : MonoBehaviour, IEnemyHealth
 {
+    public int deathPoints = 10;
     public Transform lookController;
     public GameObject bulletPair;
     public Transform bulletSpawn;
@@ -13,13 +14,14 @@ public class TurretScript : MonoBehaviour, IEnemyHealth
     public float minRotate90Time = 0.5f;
     float nextTime = 0f;
     bool canShoot = true;
+    public float deathTime = 2f;
     Animator anim;
+    Quaternion deathRotation;
     void Start()
     {
         nextTime = rotate90Time;
         prevRotation = lookController.transform.rotation;
-        //InvokeRepeating(nameof(Shoot), 2, 2);
-        anim =GetComponent<Animator>();
+        anim = GetComponent<Animator>();
         anim.enabled = false;
     }
     void Update()
@@ -29,13 +31,13 @@ public class TurretScript : MonoBehaviour, IEnemyHealth
         timer += Time.deltaTime;
         if (timer > nextTime)
         {
-            timer = 0f;
-            prevRotation = lookController.transform.rotation;
-            targetRotation = Quaternion.LookRotation(playerPos - lookController.transform.position);
-            nextTime = Mathf.Max(rotate90Time * Quaternion.Angle(prevRotation, targetRotation) / 180f, minRotate90Time);
             //Debug.Log(Quaternion.Angle(prevRotation, targetRotation));
             if (canShoot)
             {
+                timer = 0f;
+                prevRotation = lookController.transform.rotation;
+                targetRotation = Quaternion.LookRotation(playerPos - lookController.transform.position);
+                nextTime = Mathf.Max(rotate90Time * Quaternion.Angle(prevRotation, targetRotation) / 180f, minRotate90Time);
                 Shoot();
             }
         }
@@ -48,9 +50,25 @@ public class TurretScript : MonoBehaviour, IEnemyHealth
     public void Die()
     {
         canShoot = false;
-        anim.enabled = true;
+        nextTime = 1f;
+        deathRotation = lookController.transform.rotation * Quaternion.Euler(45f, 0, 0);
+        targetRotation = deathRotation;
         Invoke(nameof(Clean), 3f);
+        //anim.enabled = true;
+        //StartCoroutine(DieAnim());
     }
+    // IEnumerator DieAnim()
+    // {
+    //     float timer = 0f;
+    //     prevRotation = lookController.transform.rotation;
+    //     while (timer < deathTime)
+    //     {
+    //         timer += Time.deltaTime;
+    //         lookController.transform.rotation = Quaternion.Lerp(prevRotation, deathRotation, timer / nextTime);
+    //         yield return null;
+    //     }
+    //     yield break;
+    // }
     public void Clean()
     {
         Destroy(gameObject);

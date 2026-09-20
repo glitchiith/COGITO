@@ -7,6 +7,8 @@ using UnityEngine.AI;
 [RequireComponent(typeof(LineRenderer))]
 public class NeckoBot : MonoBehaviour, IEnemyHealth
 {
+    public int deathPoints = 10;
+    public int attackPenalty = 1;
     private static readonly int DieHash = Animator.StringToHash("Die");
     private static readonly int ChaseHash = Animator.StringToHash("Chase");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
@@ -120,7 +122,7 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
 
             if (ray.collider.TryGetComponent(out HealthScript hs))
             {
-                hs.TakeDamage(laserDamageSpeed * Time.deltaTime, false);
+                hs.TakeDamage(laserDamageSpeed * Time.deltaTime, false, attackPenalty);
             }
             //Invoke(nameof(StopLaser), laserLifetime);
         }

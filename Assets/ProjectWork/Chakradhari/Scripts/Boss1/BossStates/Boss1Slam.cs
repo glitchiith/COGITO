@@ -41,7 +41,14 @@ public class Boss1Slam : BaseBoss1State
             {
                 if (c.TryGetComponent(out HealthScript hs))
                 {
-                    hs.TakeDamage(Vector3.Distance(bs.transform.position, bs.player.position), true);
+                    float dist = Vector3.Distance(bs.transform.position, bs.player.position);
+                    if (dist < bs.slamRadius)
+                    {
+                        hs.TakeDamage(
+                            dist * bs.slamDamageModifier,
+                            true,
+                            bs.slamPenalty);
+                    }
                     if (c.TryGetComponent(out PlayerScript ps))
                     {
                         ps.applyRecoil(bs.player.position - bs.transform.position, bs.slamForce);

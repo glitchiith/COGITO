@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject tutorialPanel;
+    [SerializeField] private GameObject playPanel;
 
     public Slider Master, SFX, BGM;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -32,13 +34,30 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.instance.PlaySFX("Click");
         settingsPanel.SetActive(true);
+        playPanel.SetActive(false);
     }
 
     public void OnSettingsClose()
     {
         AudioManager.instance.PlaySFX("Click");
         settingsPanel.SetActive(false);
+        playPanel.SetActive(true);
     }
+
+    public void OnTutorialClicked()
+    {
+        AudioManager.instance.PlaySFX("Click");
+        tutorialPanel.SetActive(true);
+        playPanel.SetActive(false);
+    }
+
+    public void OnTutorialClose()
+    {
+        AudioManager.instance.PlaySFX("Click");
+        tutorialPanel.SetActive(false);
+        playPanel.SetActive(true);
+    }
+
 
     public void OnQuitClicked()
     {

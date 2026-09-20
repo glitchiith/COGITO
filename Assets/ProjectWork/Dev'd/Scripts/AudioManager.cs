@@ -27,11 +27,21 @@ public class AudioManager : MonoBehaviour
     public void PlaySFX(string name)
     {
         Sound s = Array.Find(SFX, x => x.name == name);
+        if (s == null)
+        {
+            Debug.LogWarning($"SFX '{name}' was not found!");
+            return;
+        }
         SFXSource.PlayOneShot(s.clip);
     }
     public void PlayBGM(string name)
     {
         Sound s = Array.Find(BGM, x => x.name == name);
+        if (s == null)
+        {
+            Debug.LogWarning($"BGM '{name}' was not found!");
+            return;
+        }
         BGMSource.clip = s.clip;
         BGMSource.Play();
     }

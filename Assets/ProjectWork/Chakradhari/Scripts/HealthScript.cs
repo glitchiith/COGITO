@@ -21,8 +21,9 @@ public class HealthScript : MonoBehaviour
     {
         healthBar.value = Mathf.SmoothDamp(healthBar.value, targetHealth, ref healthVelocity, healthDampTime);
     }
-    public void TakeDamage(float damage, bool shouldStall)
+    public void TakeDamage(float damage, bool shouldStall, int attackPenalty)
     {
+        ScoreManager.Instance.RemoveScore(attackPenalty);
         if (!ps.playerAnim.GetBool(HitHash) && shouldStall)
         {
             ps.playerAnim.SetTrigger(HitHash);
