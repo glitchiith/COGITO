@@ -604,10 +604,65 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyOptions:
-  - prefab: {fileID: 120000000000000001, guid: 186defb668854332a6f1f55276a2e8d0, type: 3}
+  - prefab: {fileID: 8002841919755858226, guid: 5bc9658ae6cbe0cdaacfe37d5344027e, type: 3}
     weight: 1
+    difficultyScore: 2
+  - prefab: {fileID: 2315641353440118232, guid: 679ee655b284e21d3afd7826d9e913a7, type: 3}
+    weight: 1
+    difficultyScore: 1
   spawns: {fileID: 1400000011}
-  allowMultipleSpawns: 0
+  enemyCountByDepth:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 2
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2
+      value: 3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4
+      value: 4
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 8
+      value: 5
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  difficultyBudgetPerEnemy: 2
   raycastHeight: 50
   raycastDistance: 100
   groundLayers:

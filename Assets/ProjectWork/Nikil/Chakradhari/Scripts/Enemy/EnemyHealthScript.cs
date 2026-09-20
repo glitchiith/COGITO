@@ -1,14 +1,18 @@
 namespace Nikil.Chakradhari
 {
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EnemyHealthScript : MonoBehaviour
+public class EnemyHealthScript : MonoBehaviour, IEnemyDefeatNotifier
 {
     public float maxHealth = 100f;
     public Slider healthDisplay;
     float currentHealth;
     IEnemyHealth eh;
+    private bool hasDefeated;
+    public event Action Defeated;
+
     void Start()
     {
         currentHealth = maxHealth;
@@ -18,8 +22,10 @@ public class EnemyHealthScript : MonoBehaviour
     {
         Debug.Log("Boss is attacked");
         currentHealth -= damage;
-        if (currentHealth < 0)
+        if (currentHealth <= 0f && !hasDefeated)
         {
+            hasDefeated = true;
+            Defeated?.Invoke();
             eh.Die();
         }
         if (healthDisplay != null)

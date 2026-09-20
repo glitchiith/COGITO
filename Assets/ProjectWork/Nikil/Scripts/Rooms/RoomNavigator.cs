@@ -29,6 +29,8 @@ public sealed class RoomNavigator : MonoBehaviour
         if (enemySpawner == null)
             enemySpawner = FindFirstObjectByType<EnemySpawner>();
 
+        SubscribeToEncounterCleared();
+
         if (player == null)
         {
             GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
@@ -112,20 +114,63 @@ public sealed class RoomNavigator : MonoBehaviour
     private void ApplyRoom(GeneratedRoomData room)
     {
         currentGridPosition = room.GridPosition;
-        visibleRoom.SetDoorState(room.Doors, room.ConnectedDoors);
-        if (enemySpawner != null)
-            enemySpawner.ResetForRoom();
+        bool encounterStarted = enemySpawner == null
+            || enemySpawner.EnterRoom(room.GridPosition, room.Depth);
+        bool roomWasCleared = enemySpawner == null
+            || enemySpawner.IsRoomCleared(room.GridPosition);
+        RoomDoors unlockedDoors = !encounterStarted || roomWasCleared
+            ? room.ConnectedDoors
+            : RoomDoors.None;
+
+        visibleRoom.SetDoorState(room.Doors, unlockedDoors);
         IsInitialized = true;
+    }
+
+    private void OnEnable()
+    {
+        SubscribeToEncounterCleared();
     }
 
     private void OnDisable()
     {
+        UnsubscribeFromEncounterCleared();
         StopAllCoroutines();
         RestorePlayerState();
         isTransitioning = false;
 
         if (FadeTransition.Instance != null)
             FadeTransition.Instance.FadeOut();
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeFromEncounterCleared();
+    }
+
+    private void SubscribeToEncounterCleared()
+    {
+        if (enemySpawner == null)
+            return;
+
+        enemySpawner.EncounterCleared -= HandleEncounterCleared;
+        enemySpawner.EncounterCleared += HandleEncounterCleared;
+    }
+
+    private void UnsubscribeFromEncounterCleared()
+    {
+        if (enemySpawner != null)
+            enemySpawner.EncounterCleared -= HandleEncounterCleared;
+    }
+
+    private void HandleEncounterCleared(Vector2Int roomPosition)
+    {
+        if (roomPosition != currentGridPosition)
+            return;
+
+        if (!roomGenerator.TryGetRoom(roomPosition, out GeneratedRoomData currentRoom))
+            return;
+
+        visibleRoom.SetDoorState(currentRoom.Doors, currentRoom.ConnectedDoors);
     }
 
     private void RestorePlayerState()
