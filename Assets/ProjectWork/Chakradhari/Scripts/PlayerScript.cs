@@ -71,6 +71,8 @@ public class PlayerScript : MonoBehaviour
     public float upwardOffset = 1f;
     public float size = 2f;
     ParticleSystem shockSystem;
+    [SerializeField] private ThrowableController throwableController;
+
     [Header("Doge Settings")]
     public float dogeTime;
     public float dogeSpeed = 20;
@@ -271,6 +273,29 @@ public class PlayerScript : MonoBehaviour
         {
             forwardDir = newForwardDir.normalized;
             rightDir = Vector3.Cross(Vector3.up, forwardDir);
+        }
+    }
+    void OnThrowInput(InputValue input)
+    {
+        Debug.Log(
+            $"[Player] ThrowInput: pressed={input.isPressed}, state={currentState.state}"
+        );
+
+        if (currentState.state != PlayerState.NormalMoving)
+        {
+            Debug.Log("[Player] Cannot throw - not in NormalMoving state.");
+            return;
+        }
+
+        if (input.isPressed)
+        {
+            Debug.Log("[Player] Start aiming");
+            throwableController.StartAiming();
+        }
+        else
+        {
+            Debug.Log("[Player] Release throw");
+            throwableController.ReleaseThrow();
         }
     }
     void OnDoge()
