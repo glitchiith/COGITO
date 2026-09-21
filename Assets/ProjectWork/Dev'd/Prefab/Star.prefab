@@ -48,7 +48,7 @@ GameObject:
   - component: {fileID: 2203373924085972299}
   - component: {fileID: 435448253392943672}
   - component: {fileID: 2033790664308876796}
-  - component: {fileID: 3735948802264113373}
+  - component: {fileID: 1675773143597515973}
   m_Layer: 5
   m_Name: Star_img
   m_TagString: Untagged
@@ -103,7 +103,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b3d82dc9e285b47468323294c010e07d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f325764d831f5f54d956e8fc6657e257, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -113,7 +113,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3735948802264113373
+--- !u!114 &1675773143597515973
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,10 +122,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 5027978597567544187}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18c9c5cda293c70418cf5a61158d1ba1, type: 3}
+  m_Script: {fileID: 11500000, guid: 326c06ad2017ce743a01f1f542475da7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarCreditHover
-  nameHover: {fileID: 2509428568655111106}
+  nameHover: {fileID: 8026614297076323410}
 --- !u!1 &6388654120425798793
 GameObject:
   m_ObjectHideFlags: 0
@@ -137,8 +137,8 @@ GameObject:
   - component: {fileID: 7818499407496638888}
   - component: {fileID: 7255635085480754496}
   - component: {fileID: 8828684866365102549}
-  - component: {fileID: 6944073052805314064}
-  - component: {fileID: 2509428568655111106}
+  - component: {fileID: 5737520179473924941}
+  - component: {fileID: 8026614297076323410}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -193,7 +193,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Name
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 66007137ede42c342bf79f0773036ec9, type: 2}
   m_sharedMaterial: {fileID: 2709610427996144402, guid: 66007137ede42c342bf79f0773036ec9, type: 2}
@@ -265,7 +265,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &6944073052805314064
+--- !u!114 &5737520179473924941
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -274,15 +274,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 6388654120425798793}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 990fc60caca26ca459bc289175ff490d, type: 3}
+  m_Script: {fileID: 11500000, guid: d53210bd25c7407429923f09710da1b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextOnCircle
-  radius: -250
-  angleSpread: 80
+  radius: 300
+  angleSpread: 0
   autoDegreesPerChar: 7
   centerAngleDeg: 90
   alpha: 1
---- !u!114 &2509428568655111106
+--- !u!114 &8026614297076323410
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -291,7 +291,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6388654120425798793}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58b6a0b150cd2f245aaf49bb643703b7, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f0a7267fcaeb8948bb6daac34c360e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CircleTextHover
   startAngle: 45

@@ -5,7 +5,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private GameObject playPanel;
-
+    void Start()
+    {
+        settingsPanel.SetActive(false);
+        tutorialPanel.SetActive(false);
+        playPanel.SetActive(true);
+        AudioManager.instance.PlayBGM("MainMenu");
+    }
     public Slider Master, SFX, BGM;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void MusicVolume()

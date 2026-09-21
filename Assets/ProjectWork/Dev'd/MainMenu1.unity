@@ -996,7 +996,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 710853702}
-  - component: {fileID: 710853701}
+  - component: {fileID: 710853703}
   m_Layer: 0
   m_Name: Pivot
   m_TagString: Untagged
@@ -1004,19 +1004,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &710853701
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 710853700}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50a2b41c8b43ab744a7fe6709fbdd3ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Rotate
-  rotationSpeed: 5
 --- !u!4 &710853702
 Transform:
   m_ObjectHideFlags: 0
@@ -1033,6 +1020,19 @@ Transform:
   - {fileID: 775028440}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &710853703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 710853700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6410f248f8b1914db811ab4a92a7771, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rotate
+  rotationSpeed: 5
 --- !u!1 &760605084
 GameObject:
   m_ObjectHideFlags: 0
@@ -3199,8 +3199,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 73ac629c78144dd45a8b08ff050db494, type: 2}
   BGM:
   - {fileID: 11400000, guid: f37c71faeb62fbd42beb358b3ea8efcc, type: 2}
+  - {fileID: 11400000, guid: 3a6c906a8c9f1e749a0474e97912b339, type: 2}
+  - {fileID: 11400000, guid: 2058334daa8d64e4c98c8b3c75546c70, type: 2}
   SFXSource: {fileID: 834957402}
   BGMSource: {fileID: 1660367808}
+  minDistance: 3
+  maxDistance: 50
 --- !u!4 &2142996462
 Transform:
   m_ObjectHideFlags: 0
@@ -3318,6 +3322,9 @@ MonoBehaviour:
   transition: {fileID: 5593155230026450554}
   transitionTime: 1
   hasWon: 1
+  deathString: 'player, YOU MUST NOT GIVE UP!
+
+    STAY DETERMINED TILL THE END...!'
 --- !u!114 &3682917160154800011
 MonoBehaviour:
   m_ObjectHideFlags: 0
