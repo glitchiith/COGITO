@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject settingsPanel;
@@ -27,9 +26,8 @@ public class UIManager : MonoBehaviour
         ScoreManager.Instance.ResetScore();
         AudioManager.instance.PlaySFX("Click");
         AudioManager.instance.BGMSource.Stop();
-        SceneManager.LoadScene(1);  
+        LevelLoader.instance.LoadLevel(1);
     }
-
     public void OnSettingsClicked()
     {
         AudioManager.instance.PlaySFX("Click");
