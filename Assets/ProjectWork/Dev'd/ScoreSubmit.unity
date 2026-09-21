@@ -3975,6 +3975,7 @@ MonoBehaviour:
   submitButton: {fileID: 1744324546}
   WinCredits: {fileID: 1385592084}
   Both: {fileID: 1243518082}
+  deathText: {fileID: 1515526035}
 --- !u!1 &1385592084
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class UIBinder : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class UIBinder : MonoBehaviour
     [SerializeField] private Button submitButton;
     public GameObject WinCredits; // Reference to the ScoreManager GameObject
     public GameObject Both; // Reference to the ScoreManager GameObject
+    public TextMeshProUGUI deathText; // Reference to the TextMeshProUGUI component of the ScoreManager GameObject
     // RectTransform rectTransform; // Reference to the RectTransform component of the ScoreManager GameObject
 
     void Start()
@@ -15,6 +17,7 @@ public class UIBinder : MonoBehaviour
         WinCredits.SetActive(LevelLoader.instance.hasWon); // Set the active state based on the HasWon property
         if(!LevelLoader.instance.hasWon)
         {
+            deathText.text = LevelLoader.instance.deathString; // Update the text with the current score
             Both.GetComponent<RectTransform>().anchoredPosition = new Vector2(250f, 0); // Center the Both panel
         }
         var sm = ScoreManager.Instance; // your singleton

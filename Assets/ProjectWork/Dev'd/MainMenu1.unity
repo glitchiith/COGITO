@@ -3317,6 +3317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   transition: {fileID: 5593155230026450554}
   transitionTime: 1
+  hasWon: 1
 --- !u!114 &3682917160154800011
 MonoBehaviour:
   m_ObjectHideFlags: 0

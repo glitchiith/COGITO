@@ -8,6 +8,7 @@ public class LevelLoader : MonoBehaviour
     public float transitionTime = 1f;
     public static LevelLoader instance;
     public bool hasWon = false;
+    public string deathString = "player, YOU MUST NOT GIVE UP!\nSTAY DETERMINED TILL THE END...!";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
