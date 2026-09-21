@@ -587,14 +587,16 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  - {fileID: 0}
   lr: {fileID: 0}
   blinkTime: 0.5
   order: 
-  moveTime: 0.5
-  nodeStart: {x: -22, y: 0, z: -10}
+  moveTime: 0.3
   stepSize: 1
-  maxSteps: 40
+  maxSteps: 10
   deathTime: 3
+  deathPoints: 70
+  maxTileSpawnRadius: 32
 --- !u!143 &8955180520173412966
 CharacterController:
   m_ObjectHideFlags: 0
@@ -634,6 +636,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
   maxHealth: 1
   healthDisplay: {fileID: 0}
+  scraps:
+  - {fileID: 8967621476364091553, guid: 8cbe23f4daccafe6f897e500fe8ab59b, type: 3}
+  - {fileID: 5974303353005373636, guid: f6ebe639cc15f4d3b96bb7534b8bfe8a, type: 3}
+  - {fileID: 8505920016174029215, guid: 8e7c800f9226b2b0c830aee9b5d2590f, type: 3}
+  - {fileID: 6851174385616755287, guid: b2bb2561c9bdecff89145361b142e901, type: 3}
+  scrapeVal: 5
 --- !u!136 &2387988911619747091
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -683,7 +691,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 91e08ed413600ed9aaa9124ff9f72932, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private GameObject playPanel;
 
     public Slider Master, SFX, BGM;
@@ -42,6 +43,21 @@ public class UIManager : MonoBehaviour
         settingsPanel.SetActive(false);
         playPanel.SetActive(true);
     }
+
+    public void OnTutorialClicked()
+    {
+        AudioManager.instance.PlaySFX("Click");
+        tutorialPanel.SetActive(true);
+        playPanel.SetActive(false);
+    }
+
+    public void OnTutorialClose()
+    {
+        AudioManager.instance.PlaySFX("Click");
+        tutorialPanel.SetActive(false);
+        playPanel.SetActive(true);
+    }
+
 
     public void OnQuitClicked()
     {

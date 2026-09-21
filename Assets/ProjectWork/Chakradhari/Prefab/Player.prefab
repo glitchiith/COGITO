@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 3116879767210291668}
   - component: {fileID: 2441264272810817947}
   - component: {fileID: 8067188313014290568}
+  - component: {fileID: 7723670996910772899}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -111,6 +112,10 @@ MonoBehaviour:
   forwardOffset: 3
   upwardOffset: 2
   size: 2
+  dogeTime: 0
+  dogeSpeed: 20
+  canDoge: 1
+  minDogeInterval: 5
 --- !u!114 &5591796468157604393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5065,6 +5070,19 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &7723670996910772899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6868454898270631784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1a3d55897c8b744824c4f2be0d1925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapManager
+  currentScrap: 2
 --- !u!1001 &6360311490688519245
 PrefabInstance:
   m_ObjectHideFlags: 0

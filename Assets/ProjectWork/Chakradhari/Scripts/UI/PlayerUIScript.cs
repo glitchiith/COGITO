@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class PlayerUIScript : MonoBehaviour
 {
+
     public Text[] tempBuffTextList;
     public Text activeBuffText;
     public Text speedText;

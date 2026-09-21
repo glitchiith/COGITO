@@ -67,7 +67,6 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     //public float delayToAppearSlam = 2f;
     void Awake()
     {
-        Time.timeScale = 0.5f;
         laserEndLocation = laserGunJoint.transform.position;
         lr = GetComponent<LineRenderer>();
         cc = GetComponent<CharacterController>();
@@ -168,12 +167,12 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
                     return;
                 }
                 float rand = Random.value;
-                if(rand < 0f)
+                if(rand < 0)
                 {
                     Debug.Log("[Boss1Script]Choosing slam");
                     slamState.EnterState(this);
                 }
-                else if (rand < 0f)
+                else if (rand < 1.1f)
                 {
                     Debug.Log("[Boss1Script]Choosing Laser");
                     laserState.EnterState(this);

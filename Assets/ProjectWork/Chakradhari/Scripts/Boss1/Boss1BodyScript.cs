@@ -13,17 +13,6 @@ public class Boss1BodyScript : MonoBehaviour
             hs.TakeDamage(triggerEnterDamage, true, triggerEnterPenalty);
         }
     }
-    // public void SetPlayerAsDestination()
-    // {
-    //     if (bs.currentState.state == Boss1State.Roll)
-    //     {
-    //         bs.SetPlayerAsDestination();
-    //     }
-    // }
-    // public void EndSlam()
-    // {
-    //     bs.ChangeState(bs.chasingState);
-    // }
     public void ApplyIdleEnd()
     {
         if (bs.currentState.state == Boss1State.Roll)

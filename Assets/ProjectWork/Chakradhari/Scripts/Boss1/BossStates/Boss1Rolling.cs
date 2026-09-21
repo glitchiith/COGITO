@@ -9,6 +9,7 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
     }
     private static readonly int RollingHash = Animator.StringToHash("StartRoll");
     Quaternion originalRotation;
+    Vector3 position;
     float timer = 0f;
     public override void EnterState(Boss1Script bs)
     {
@@ -18,15 +19,19 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
         bs.speed = bs.rollSpeed;
         bs.SetDestination(bs.transform.position);
         bs.bodyCollider.isTrigger = true;
-        originalRotation = bs.rotateRig.transform.rotation;
+        originalRotation = bs.rotateRig.transform.localRotation;
+        position = bs.rotateRig.transform.localPosition;
     }
 
     public override void ExitState(Boss1Script bs)
     {
         bs.bodyAnim.enabled = true;
         bs.speed = bs.maxSpeed;
+        bs.rotateRig.transform.localRotation = originalRotation;
+        bs.rotateRig.transform.localPosition = position;
+        Debug.Log("Start position"+position);
+        Debug.Log("Start rotation"+originalRotation);
         bs.bodyCollider.isTrigger = false;
-        bs.rotateRig.transform.rotation = originalRotation;
     }
 
     public void OnBossCollide(ControllerColliderHit hit, Boss1Script bs)
@@ -46,14 +51,6 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
         {
             bs.ChangeState(bs.chasingState);
         }
-        bs.rotateRig.transform.RotateAround(bs.rotatePivote.transform.position, -bs.transform.right, Time.deltaTime*bs.rollSpeed*bs.rollSpinFactor);
+        bs.rotateRig.transform.RotateAround(bs.rotatePivote.transform.position,bs.transform.right, Time.deltaTime*bs.rollSpeed*bs.rollSpinFactor);
     }
-
-    // public void OnBossTriggerEnter(Collider other, Boss1Script bs)
-    // {
-    //     if(other.TryGetComponent(out HealthScript hs))
-    //     {
-    //         hs.TakeDamage(10f, false);
-    //     }
-    // }
 }
