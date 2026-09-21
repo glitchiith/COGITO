@@ -35,6 +35,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     // LaserState
     [Header("Laser Settings")]
     public float maxLaserAttackDelay = 1f;
+    public float minLaserDistance = 4f;
     public Transform laserStartLocation;
     public Vector3 laserEndLocation;
     public float laserLifetime = 2f;
@@ -43,6 +44,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public float laserDamageSpeed = 10;
     public LineRenderer lr;
     public LayerMask noLaserEffect;
+    public LaserParticleScript laserParticleScript;
     // Rolling state
     [Header("Rolling State")]
     public GameObject rotateRig;
@@ -52,6 +54,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public Animator bodyAnim;
     public float rollTime;
     public int rollReflectLayer;
+    public ParticleSystem boss1RollParticles;
     public Collider bodyCollider;
     //public float toRollTimer = 0.14f;
     [Header("Slam State")]
@@ -167,7 +170,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
                     return;
                 }
                 float rand = Random.value;
-                if(rand < 0)
+                if(rand < 0f)
                 {
                     Debug.Log("[Boss1Script]Choosing slam");
                     slamState.EnterState(this);

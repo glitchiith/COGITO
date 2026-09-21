@@ -24,6 +24,7 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
     public AnimationCurve fallY;
     public float deathFallTime = 2f;
     Coroutine LockCoroutine;
+    public LaserParticleScript laserParticleScript;
     void Start()
     {
         lr = GetComponent<LineRenderer>();
@@ -77,6 +78,7 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
         }
         timer = 0;
         lr.enabled = true;
+        laserParticleScript.StartAfterDelay(0);
         lr.SetPosition(0, drone.position);
         while (timer < lockTime)
         {
@@ -89,6 +91,7 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
             ))
             {
                 lr.SetPosition(1, hitdata.point);
+                laserParticleScript.SetPosition(hitdata.point);
                 if (hitdata.collider.TryGetComponent(out HealthScript hs))
                 {
                     hs.TakeDamage(Time.deltaTime * damageSpeed, false, 0);
@@ -97,6 +100,7 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
             yield return null;
         }
         //      Debug.Log("Shoot");
+        laserParticleScript.StopParticles();
         lr.enabled = false;
         isLock = false;
         yield break;

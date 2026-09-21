@@ -13,6 +13,8 @@ public class HealthScript : MonoBehaviour
     public float healthDampTime = 1f;
     float healthVelocity = 0;
     public float damageStallTime = 1f;
+    public float damageMultiplier;
+    
     void Start()
     {
         targetHealth = _maxHealth;
@@ -45,5 +47,10 @@ public class HealthScript : MonoBehaviour
         healthBarBackground.value = maxHealth;
         _maxHealth = maxHealth;
         targetHealth = maxHealth;
+    }
+    public void Heal(float health)
+    {
+        targetHealth += health;
+        targetHealth = Mathf.Min(targetHealth, _maxHealth);
     }
 }

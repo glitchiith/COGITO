@@ -67,6 +67,12 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
         shouldChase = false;
         lr.positionCount = points;
         anim.SetTrigger(AttackHash);
+        float timer = 0f;
+        while (timer < lightningDelay)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
         Vector3 playerPosition = PlayerScript.GetPosition() + 2 * Vector3.up;
         lr.SetPosition(0, transform.position);
         lr.SetPosition(points - 1, playerPosition);
@@ -76,20 +82,15 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
             pos[i] = UnityEngine.Random.value;
         }
         Array.Sort(pos);
+        lr.enabled = false;
         for (int i = 1; i < points - 1; i++)
         {
             lr.SetPosition(i, transform.position + (playerPosition - transform.position) * pos[i - 1] + new Vector3(UnityEngine.Random.value * 2 - 1, transform.position.y, UnityEngine.Random.value * 2 - 1) * deviationModifier);
             //Debug.Log("[SpiderScript]" + transform.position + (playerPosition - transform.position) * Random.value + Random.onUnitSphere * 2);
         }
-        lr.enabled = true;
-        float timer = 0f;
-        while (timer < lightningDelay)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
         timer = 0f;
         lr.enabled = true;
+        PlayerScript.ps.ElectricShock(playerFreezeTime);
         while (timer < lightningTime)
         {
             timer += Time.deltaTime;
@@ -98,7 +99,6 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
         lr.enabled = false;
         shouldChase = true;
         ScoreManager.Instance.RemoveScore(attackPenalty);
-        PlayerScript.ps.ElectricShock(playerFreezeTime);
     }
     public void Die()
     {

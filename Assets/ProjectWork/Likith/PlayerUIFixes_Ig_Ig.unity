@@ -10785,9 +10785,11 @@ MonoBehaviour:
   buffManager: {fileID: 1627904536}
   hotbarManager: {fileID: 1627904539}
   testBuff: {fileID: 11400000, guid: bd175bc713514293da4701c28440a6af, type: 2}
+  healthScript: {fileID: 0}
   uIController: {fileID: 2126897493}
   inputVal: 0
   resourceManager: {fileID: 1627904540}
+  normalPunchDamage: 10
   punchDamage: 10
   punchStallTime: 2
   forwardOffset: 2
@@ -10929,6 +10931,7 @@ MonoBehaviour:
   targetHealth: 50
   healthDampTime: 1
   damageStallTime: 1
+  damageMultiplier: 0
 --- !u!114 &1627904539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17627,6 +17630,7 @@ MonoBehaviour:
   maxChaseTime: 20
   minChaseTime: 2
   maxLaserAttackDelay: 2
+  minLaserDistance: 4
   laserStartLocation: {fileID: 0}
   laserEndLocation: {x: 0, y: 0, z: 0}
   laserLifetime: 2
@@ -17637,6 +17641,7 @@ MonoBehaviour:
   noLaserEffect:
     serializedVersion: 2
     m_Bits: 256
+  laserParticleScript: {fileID: 0}
   rotateRig: {fileID: 0}
   rotatePivote: {fileID: 0}
   rollSpeed: 50
@@ -17644,6 +17649,7 @@ MonoBehaviour:
   bodyAnim: {fileID: 1235089215}
   rollTime: 10
   rollReflectLayer: 6
+  boss1RollParticles: {fileID: 0}
   bodyCollider: {fileID: 0}
   minSlamUpwardVelocity: 100
   maxSlamUpwardVelocity: 200
@@ -18995,7 +19001,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.014587402, y: 0.2871399}
+  m_AnchoredPosition: {x: -0.014587402, y: 0.28710938}
   m_SizeDelta: {x: 0.029053, y: -0.57123}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2031359472

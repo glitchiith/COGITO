@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.ProBuilder;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(HealthScript))]
 [RequireComponent(typeof(BuffManager))]
 
 [RequireComponent(typeof(HotbarManager))]
-[RequireComponent(typeof(ScrapManager))]
+[RequireComponent(typeof(ResourceManager))]
 [RequireComponent(typeof(ParticleSystem))]
 public class PlayerScript : MonoBehaviour
 {
@@ -18,7 +19,7 @@ public class PlayerScript : MonoBehaviour
     public float stallTime = 1f;
     public BasePlayerState punchState = new PunchState();
     public BasePlayerState dogeState = new DogeState();
-    
+
     //Player Control variables -----------------------
     // current velocity of the player
     public Vector3 velocity;
@@ -51,7 +52,7 @@ public class PlayerScript : MonoBehaviour
     public HotbarManager hotbarManager;
     public Buff testBuff;
     //Health
-    HealthScript healthScript;
+    public HealthScript healthScript;
     //UI -----------
     //public PlayerUIScript playerUIScript;
     public UIController uIController;
@@ -60,6 +61,7 @@ public class PlayerScript : MonoBehaviour
     public ResourceManager resourceManager;
     // Punch Settings
     [Header("Punch Settings")]
+    public float normalPunchDamage = 10f;
     public float punchDamage = 10f;
     public float punchStallTime = 2f;
     //public float maxPunchDelay = 1f;
@@ -69,7 +71,6 @@ public class PlayerScript : MonoBehaviour
     public float upwardOffset = 1f;
     public float size = 2f;
     ParticleSystem shockSystem;
-    ScrapManager scrapManager;
     [Header("Doge Settings")]
     public float dogeTime;
     public float dogeSpeed = 20;
@@ -82,7 +83,7 @@ public class PlayerScript : MonoBehaviour
 
     void Start()
     {
-        scrapManager = GetComponent<ScrapManager>();
+        resourceManager = GetComponent<ResourceManager>();
         shockSystem = GetComponent<ParticleSystem>();
         forwardDir = transform.forward;
         rightDir = transform.right;
@@ -125,7 +126,8 @@ public class PlayerScript : MonoBehaviour
         else if (ps == PlayerState.punch)
         {
             punchState.EnterState(this);
-        }else if (ps == PlayerState.doge)
+        }
+        else if (ps == PlayerState.doge)
         {
             dogeState.EnterState(this);
         }
@@ -139,7 +141,7 @@ public class PlayerScript : MonoBehaviour
     public void ElectricShock(float stallTime)
     {
         shockSystem.Play();
-        Invoke(nameof(stopShock), 2);
+        Invoke(nameof(stopShock), stallTime);
         //Should apply a electric shock effect here 
         this.stallTime = stallTime;
         currentState.ExitState(this);
@@ -147,7 +149,7 @@ public class PlayerScript : MonoBehaviour
     }
     void stopShock()
     {
-        
+        shockSystem.Stop();
     }
     public void SetSpeed(float speed)
     {
@@ -167,16 +169,17 @@ public class PlayerScript : MonoBehaviour
     }
     void updateStats()
     {
+        punchDamage = normalPunchDamage * buffManager.GetPercentMultiplier(StatType.Strength) + buffManager.GetFlatBonus(StatType.Strength);
         currentSpeed = normalSpeed * buffManager.GetPercentMultiplier(StatType.Speed) + buffManager.GetFlatBonus(StatType.Speed);
         float finalHealth = HealthScript.normalHealth * buffManager.GetPercentMultiplier(StatType.Health) + buffManager.GetFlatBonus(StatType.Health);
         //print("Health set to" + finalHealth);
         healthScript.SetMaxHealth(finalHealth);
         UpdateUI();
     }
-    public void addScrap( int value)
+    public void addScrap(int value)
     {
         Debug.Log("A scrap should be added of value" + value);
-        scrapManager.GainScrap(value);
+        resourceManager.GainScrap(value);
     }
     public void UpdateUI()
     {
@@ -272,10 +275,11 @@ public class PlayerScript : MonoBehaviour
     }
     void OnDoge()
     {
-        if(canDoge){
-        ChangeState(dogeState.state);
-        canDoge = false;
-        Invoke(nameof(ReEnableDoge), minDogeInterval);
+        if (canDoge)
+        {
+            ChangeState(dogeState.state);
+            canDoge = false;
+            Invoke(nameof(ReEnableDoge), minDogeInterval);
         }
     }
     void ReEnableDoge()

@@ -14,13 +14,14 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
     public override void EnterState(Boss1Script bs)
     {
         timer = 0f;
-        bs.bodyAnim.SetTrigger(RollingHash);
         base.EnterState(bs);
         bs.speed = bs.rollSpeed;
         bs.SetDestination(bs.transform.position);
         bs.bodyCollider.isTrigger = true;
         originalRotation = bs.rotateRig.transform.localRotation;
         position = bs.rotateRig.transform.localPosition;
+        bs.boss1RollParticles.Play();
+        bs.bodyAnim.SetTrigger(RollingHash);
     }
 
     public override void ExitState(Boss1Script bs)
@@ -32,6 +33,7 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
         Debug.Log("Start position"+position);
         Debug.Log("Start rotation"+originalRotation);
         bs.bodyCollider.isTrigger = false;
+        bs.boss1RollParticles.Stop();
     }
 
     public void OnBossCollide(ControllerColliderHit hit, Boss1Script bs)

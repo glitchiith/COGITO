@@ -13,9 +13,13 @@ public class BlinkNodeScript : MonoBehaviour
     public Color colorOf1;
     public Color colorOf2;
     bool is1 = true;
-    void Start()
+    void Awake()
     {
         ColorRenderer = GetComponent<Renderer>();
+
+    }
+    void Start()
+    {
         color1 = new MaterialPropertyBlock();
         color2 = new MaterialPropertyBlock();
 

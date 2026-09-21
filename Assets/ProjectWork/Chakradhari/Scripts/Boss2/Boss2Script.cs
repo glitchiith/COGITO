@@ -1,9 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Rendering;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(LineRenderer))]
 public class Boss2Script : MonoBehaviour, IEnemyHealth
