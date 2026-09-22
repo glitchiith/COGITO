@@ -35,6 +35,8 @@ public class PG_StoreUI : MonoBehaviour
         if (!added)
             return;
 
+        AudioManager.instance.PlaySFX("Shop Buy");
+
         playerScript.UpdateUI();
 
         // Clear the purchased slot before rerolling

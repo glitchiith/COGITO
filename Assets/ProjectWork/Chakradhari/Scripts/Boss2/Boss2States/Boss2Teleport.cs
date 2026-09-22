@@ -12,6 +12,10 @@ public class Boss2Teleport : BaseBoss2State
     {
         bs.SetDestination(bs.transform.position);
         base.EnterState(bs);
+        AudioManager.instance.PlaySFXAtPosition(
+            "Boss2 Special Attack",
+            bs.transform.position
+        );
         timer = bs.moveTime + 1;
         currOrderIdx = 0;
         // Vector3 target = bs.blinkNodes[bs.order[currOrderIdx]].GetPos();

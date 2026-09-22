@@ -91,6 +91,11 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
             {
                 ScoreManager.Instance.RemoveScore(attackPenalty);
                 hs.TakeDamage(attackDamage, false, attackPenalty);
+
+                AudioManager.instance.PlaySFXAtPosition(
+                    "NekoBot scratch",
+                    transform.position
+                );
             }
         }
     }

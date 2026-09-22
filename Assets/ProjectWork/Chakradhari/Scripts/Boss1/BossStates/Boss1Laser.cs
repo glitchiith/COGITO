@@ -12,6 +12,7 @@ public class Boss1Laser : BaseBoss1State
     }
     float timer = 0f;
     float laserAttackDelay = 0;
+    private AudioSource laserAudio;
     public override void EnterState(Boss1Script bs)
     {
         if (Vector3.Distance(bs.player.position, bs.transform.position) < bs.minLaserDistance)
@@ -46,6 +47,8 @@ public class Boss1Laser : BaseBoss1State
     }
     public override void ExitState(Boss1Script bs)
     {
+        AudioManager.instance.StopSFXLoop(laserAudio);
+        laserAudio = null;
         bs.bodyAnim.enabled = true;
         //bs.StopLaser();
         bs.lr.enabled = false;
@@ -70,6 +73,13 @@ public class Boss1Laser : BaseBoss1State
                 return false;
             }
             bs.lr.enabled = true;
+            if (laserAudio == null)
+            {
+                laserAudio = AudioManager.instance.PlaySFXLoop(
+                    "Boss1 Laser",
+                    bs.laserGunJoint.transform
+                );
+            }
             bs.lr.SetPosition(0, bs.laserGunJoint.transform.position);
             bs.lr.SetPosition(1, ray.point);
             bs.laserParticleScript.SetPosition(ray.point);

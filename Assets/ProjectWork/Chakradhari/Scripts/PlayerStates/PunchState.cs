@@ -35,6 +35,7 @@ public class PunchState : BasePlayerState, IPlayerAttack
                 //      counter ++;
                 Debug.Log("[PunchState] Damaged the boss1");
                 //ehs.TakeDamage(20);
+                AudioManager.instance.PlaySFXAtPosition("Robot Punch", ehs.transform.position);
                 enemyHealthScripts.Add(ehs);
                 //break;
             }
@@ -43,6 +44,13 @@ public class PunchState : BasePlayerState, IPlayerAttack
                 Debug.Log("[PunchState] ehs undetected for" + collider.name);
             }
         }
+
+        if (enemyHealthScripts.Count == 0)
+        {
+            AudioManager.instance.PlaySFX("Robot Punch Air");
+            return;
+        }
+        
         float damageEach = ps.punchDamage / enemyHealthScripts.Count;
         foreach (EnemyHealthScript enemyHealthScript in enemyHealthScripts)
         {

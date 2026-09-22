@@ -33,6 +33,10 @@ public class Boss1Slam : BaseBoss1State
     {
         if (bs.cc.isGrounded && teleported && !damageApplied)
         {
+            AudioManager.instance.PlaySFXAtPosition(
+                "Boss1 Slam",
+                bs.transform.position
+            );
             bs.bodyAnim.enabled = true;
             Collider[] obj = Physics.OverlapSphere(bs.transform.position, 10f);
             //Debug.Log("Number of collisions " + obj.Length);

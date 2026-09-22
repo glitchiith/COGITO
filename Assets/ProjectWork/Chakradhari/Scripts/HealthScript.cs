@@ -14,6 +14,9 @@ public class HealthScript : MonoBehaviour
     float healthVelocity = 0;
     public float damageStallTime = 1f;
     public float damageMultiplier;
+
+    private float hitSoundCooldown = 0.15f;
+    private float hitSoundTimer = 0f;
     
     void Start()
     {
@@ -22,6 +25,10 @@ public class HealthScript : MonoBehaviour
     void Update()
     {
         healthBar.value = Mathf.SmoothDamp(healthBar.value, targetHealth, ref healthVelocity, healthDampTime);
+        if (hitSoundTimer > 0f)
+        {
+            hitSoundTimer -= Time.deltaTime;
+        }
     }
     public void TakeDamage(float damage, bool shouldStall, int attackPenalty)
     {
@@ -36,6 +43,13 @@ public class HealthScript : MonoBehaviour
             ps.StallNow(damageStallTime);
         }
         targetHealth -= damage;
+
+        if (hitSoundTimer <= 0f)
+        {
+            AudioManager.instance.PlaySFX("Player Hit");
+            hitSoundTimer = hitSoundCooldown;
+        }
+
         if (targetHealth < 0)
         {
             print("Game Over");
