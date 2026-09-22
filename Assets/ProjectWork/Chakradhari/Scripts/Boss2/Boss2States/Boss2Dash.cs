@@ -14,6 +14,10 @@ public class Boss2Dash : BaseBoss2State
         bs.SetPlayerAsDestination();
         bs.anim.SetTrigger(DashHash);
         base.EnterState(bs);
+        AudioManager.instance.PlaySFXAtPosition(
+            "Boss2 Slash",
+            bs.transform.position
+        );
     }
 
     public override void UpdateState(Boss2Script bs)

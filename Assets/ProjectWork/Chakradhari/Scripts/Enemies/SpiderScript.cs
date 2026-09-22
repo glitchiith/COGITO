@@ -90,6 +90,10 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
         }
         timer = 0f;
         lr.enabled = true;
+        AudioManager.instance.PlaySFXAtPosition(
+            "Spider Zap",
+            transform.position
+        );
         PlayerScript.ps.ElectricShock(playerFreezeTime);
         while (timer < lightningTime)
         {
@@ -106,6 +110,10 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
         anim.SetBool(AttackHash, false);
         anim.SetBool(WalkHash, false);
         anim.SetTrigger(DieHash);
+        AudioManager.instance.PlaySFXAtPosition(
+            "Robot Death",
+            transform.position
+        );
         Invoke(nameof(RemoveGameObject), 3f);
     }
     public void RemoveGameObject()

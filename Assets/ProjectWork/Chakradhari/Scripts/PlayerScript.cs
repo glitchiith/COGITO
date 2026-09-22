@@ -196,6 +196,14 @@ public class PlayerScript : MonoBehaviour
         //     );
         // }
     }
+
+    public void PlayFootstep()
+    {
+        AudioManager.instance.PlaySFXAtPosition(
+            "Robot Walk",
+            transform.position
+        );
+    }
     public void GameOver()
     {
         uIController.GameOver();

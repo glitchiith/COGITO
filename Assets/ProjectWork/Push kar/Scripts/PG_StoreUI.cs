@@ -212,6 +212,8 @@ public class PG_StoreUI : MonoBehaviour
         bool added = playerScript.buffManager.AddBuff(buff);
         if (!added) return;
 
+        AudioManager.instance.PlaySFX("Shop Buy");
+
         playerScript.UpdateUI();
 
         // reroll that slot

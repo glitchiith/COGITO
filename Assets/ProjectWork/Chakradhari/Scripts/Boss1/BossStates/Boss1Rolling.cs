@@ -11,10 +11,15 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
     Quaternion originalRotation;
     Vector3 position;
     float timer = 0f;
+    private AudioSource rollAudio;
     public override void EnterState(Boss1Script bs)
     {
         timer = 0f;
         base.EnterState(bs);
+        rollAudio = AudioManager.instance.PlaySFXLoop(
+            "Boss1 Roll",
+            bs.transform
+        );
         bs.speed = bs.rollSpeed;
         bs.SetDestination(bs.transform.position);
         bs.bodyCollider.isTrigger = true;
@@ -26,6 +31,9 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
 
     public override void ExitState(Boss1Script bs)
     {
+        AudioManager.instance.StopSFXLoop(rollAudio);
+        rollAudio = null;
+
         bs.bodyAnim.enabled = true;
         bs.speed = bs.maxSpeed;
         bs.rotateRig.transform.localRotation = originalRotation;
@@ -40,6 +48,10 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
     {
         if (hit.gameObject.layer == bs.rollReflectLayer)
         {
+            AudioManager.instance.PlaySFXAtPosition(
+                "Boss1 Wall Hit",
+                hit.point
+            );
             //Debug.Log("reflect wall");
             Vector3 normalComp = Vector3.Project(bs.velocity, hit.normal);
             bs.SetVelocity(bs.velocity - 2 * normalComp);

@@ -78,6 +78,10 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
         }
         timer = 0;
         lr.enabled = true;
+        AudioManager.instance.PlaySFXAtPosition(
+            "Drone Shoot",
+            drone.transform.position
+        );
         laserParticleScript.StartAfterDelay(0);
         lr.SetPosition(0, drone.position);
         while (timer < lockTime)

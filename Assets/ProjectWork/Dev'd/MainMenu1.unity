@@ -3196,7 +3196,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   SFX:
-  - {fileID: 11400000, guid: 73ac629c78144dd45a8b08ff050db494, type: 2}
+  - {fileID: 11400000, guid: 87d7bd83ec7e75a45a769141f8de377a, type: 2}
+  - {fileID: 11400000, guid: 7ba5881d8d880d04e8b71b9efa7dcc68, type: 2}
+  - {fileID: 11400000, guid: 2eff84d96a7e8f2479e05920107b9724, type: 2}
+  - {fileID: 11400000, guid: 6e01efc604057a44eaef883481ded235, type: 2}
+  - {fileID: 11400000, guid: 2ecc632b0f6635649a6c65e5088b3b3c, type: 2}
+  - {fileID: 11400000, guid: eb1ffb0bd87133347a1c9d9339a5a38a, type: 2}
+  - {fileID: 11400000, guid: 9dd52b13d475f864881a14ad58d15f52, type: 2}
+  - {fileID: 11400000, guid: 7fa7ca794b4b5ac49911f2de27dc00d9, type: 2}
+  - {fileID: 11400000, guid: 44c27c07dd8528d49841c1a5d174ef4a, type: 2}
+  - {fileID: 11400000, guid: 84c2bb17b0e8123439a608cccff09314, type: 2}
+  - {fileID: 11400000, guid: 0f485fe1a561b484a8b2be84645ee2b4, type: 2}
+  - {fileID: 11400000, guid: 0d804aded9322b540977469d891d2d39, type: 2}
+  - {fileID: 11400000, guid: 11ef11603feb18343b5a843cbcb3fd5e, type: 2}
+  - {fileID: 11400000, guid: 5c1323a2a9cf240458a7dad3c7666136, type: 2}
+  - {fileID: 11400000, guid: c62788a271df66948a7aba5537a452c7, type: 2}
+  - {fileID: 11400000, guid: 7bda1dc3e7aa30247a1bd64ddc5d124a, type: 2}
+  - {fileID: 11400000, guid: cee3da5a80343904a8df920c8ce895dd, type: 2}
+  - {fileID: 11400000, guid: a43ac25466bb1c245b94a9a387ce672c, type: 2}
+  - {fileID: 11400000, guid: 940fb56edd0f4794bbae99186ccb8962, type: 2}
+  - {fileID: 11400000, guid: b51a121b2772a65449bd2a2325bdade2, type: 2}
   BGM:
   - {fileID: 11400000, guid: f37c71faeb62fbd42beb358b3ea8efcc, type: 2}
   - {fileID: 11400000, guid: 3a6c906a8c9f1e749a0474e97912b339, type: 2}

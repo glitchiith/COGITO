@@ -17,6 +17,7 @@ public class DogeState : BasePlayerState, IPlayerAttack
             return;
         }
         base.EnterState(ps);
+        AudioManager.instance.PlaySFX("Robot DodgeRoll");
         ps.playerAnim.SetTrigger(DogeHash);
         timer = 0;
         ps.SetSpeed(ps.dogeSpeed);
