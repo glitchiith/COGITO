@@ -11,6 +11,7 @@ public class BuffCardUI : MonoBehaviour
     public TMP_Text costText;
 
     public Button buyButton;
+    public Image iconImage;
 
     private Buff buff;
 
@@ -34,6 +35,8 @@ public class BuffCardUI : MonoBehaviour
 
         buffNameText.text = buff.BuffName;
         costText.text = $"Cost: {buff.Cost}";
+        if (iconImage != null)                 // ← null check
+            iconImage.sprite = buff.Icon;
 
         if (buff.BuffType == BuffType.Permanent)
             typeText.text = "Permanent";
@@ -41,6 +44,27 @@ public class BuffCardUI : MonoBehaviour
             typeText.text = $"Temporary ({buff.Duration:F0}s)";
 
         modifierText.text = BuildModifierString(buff);
+    }
+    public void SetConsumable(Consumable consumable)
+    {
+        buffNameText.text = consumable.ConsumableName;
+        costText.text = $"{consumable.Cost} Scrap";
+        modifierText.text = "Restores health";
+        typeText.text = "Consumable";          // ← also set this
+
+        if (iconImage != null)                 // ← null check
+            iconImage.sprite = consumable.Icon;
+    }
+
+    public void SetThrowable(ThrowableData throwable, int quantity)
+    {
+        buffNameText.text = throwable.ThrowableName;
+        costText.text = $"{throwable.Cost} Scrap";
+        modifierText.text = $"x{quantity} throwables";
+        typeText.text = "Throwable";           // ← also set this
+
+        if (iconImage != null)                 // ← null check
+            iconImage.sprite = throwable.Icon;
     }
 
     private string BuildModifierString(Buff buff)

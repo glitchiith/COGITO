@@ -14,4 +14,6 @@ public class ThrowableData : ScriptableObject
     public float GravityMultiplier = 1f;
     public float MaxRange = 20f;               // max distance
     public bool IsArcThrow = true;             // true = grenade, false = dagger
+    public int Cost = 40;       
+    public int ShopQuantity = 5;    
 }

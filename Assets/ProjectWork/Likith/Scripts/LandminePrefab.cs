@@ -23,7 +23,7 @@ public class LandminePrefab : MonoBehaviour
             rb.angularVelocity = Vector3.zero;
             rb.isKinematic = true;      
 
-            transform.rotation = Quaternion.identity;
+            // transform.rotation = Quaternion.identity;
 
             isArmed = true;
             Debug.Log("[Landmine] Armed and stuck to ground.");

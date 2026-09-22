@@ -131,13 +131,23 @@ void Update()
             return;
         }
 
-        Vector3 spawnPos = transform.position + transform.up * 1.5f + transform.forward * 1f;
+        Vector3 spawnPos = transform.position + transform.up * 1.5f + transform.forward * 2f;
 
         GameObject thrown = Instantiate(
             currentThrowable.Prefab,
             spawnPos,
-            Quaternion.identity
+            currentThrowable.Prefab.transform.rotation
         );
+
+        if (thrown != null)
+        {
+            Debug.Log($"[ThrowableController] Spawned {thrown.name} at {spawnPos}");
+        }
+        else
+        {
+            Debug.LogWarning("[ThrowableController] Failed to spawn throwable!");
+            return;
+        }
 
         Rigidbody rb = thrown.GetComponent<Rigidbody>();
         Vector3 aimDirection = transform.forward;
