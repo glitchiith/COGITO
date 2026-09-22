@@ -1,3 +1,6 @@
+
+//using System.Numerics;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
@@ -19,6 +22,7 @@ public class PlayerScript : MonoBehaviour
     public float stallTime = 1f;
     public BasePlayerState punchState = new PunchState();
     public BasePlayerState dogeState = new DogeState();
+    public BasePlayerState deathState = new DeathState();
 
     //Player Control variables -----------------------
     // current velocity of the player
@@ -63,7 +67,9 @@ public class PlayerScript : MonoBehaviour
     [Header("Punch Settings")]
     public float normalPunchDamage = 10f;
     public float punchDamage = 10f;
-    public float punchStallTime = 2f;
+    //public float punchStallTime = 2f;
+    public PlayerAttack normalPunch;
+    public PlayerAttack[] otherAttacks;
     //public float maxPunchDelay = 1f;
     //Attack Settings
     [Header("Attack Settings")]
@@ -78,18 +84,30 @@ public class PlayerScript : MonoBehaviour
     public float dogeSpeed = 20;
     public bool canDoge = true;
     public float minDogeInterval = 5f;
+    [Header("death Settings")]
+    public float deathDelay = 2f;
     void OnDrawGizmos()
     {
         Gizmos.DrawSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size);
     }
-
+    void Awake()
+    {
+        if (ps == null)
+        {
+            ps = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
     void Start()
     {
         resourceManager = GetComponent<ResourceManager>();
         shockSystem = GetComponent<ParticleSystem>();
         forwardDir = transform.forward;
         rightDir = transform.right;
-        ps = this;
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
         hotbarManager = GetComponent<HotbarManager>();
@@ -102,7 +120,14 @@ public class PlayerScript : MonoBehaviour
         UpdateUI();
         currentState = normalState;
     }
-
+    public void AssignNewReferences(RespawnScript rs)
+    {
+        cameraScript = rs.cameraScript;
+        uIController = rs.uIController;
+        healthScript.healthBar = rs.HealthBar;
+        healthScript.healthBarBackground = rs.HealthBarBackground;
+        transform.position = rs.transform.position;
+    }
     private void OnDestroy()
     {
         if (buffManager != null)
@@ -132,6 +157,10 @@ public class PlayerScript : MonoBehaviour
         else if (ps == PlayerState.doge)
         {
             dogeState.EnterState(this);
+        }
+        else if (ps == PlayerState.death)
+        {
+            deathState.EnterState(this);
         }
     }
     public void StallNow(float stallTime)
@@ -173,7 +202,7 @@ public class PlayerScript : MonoBehaviour
     {
         punchDamage = normalPunchDamage * buffManager.GetPercentMultiplier(StatType.Strength) + buffManager.GetFlatBonus(StatType.Strength);
         currentSpeed = normalSpeed * buffManager.GetPercentMultiplier(StatType.Speed) + buffManager.GetFlatBonus(StatType.Speed);
-        float finalHealth = HealthScript.normalHealth * buffManager.GetPercentMultiplier(StatType.Health) + buffManager.GetFlatBonus(StatType.Health);
+        float finalHealth = healthScript.normalHealth * buffManager.GetPercentMultiplier(StatType.Health) + buffManager.GetFlatBonus(StatType.Health);
         //print("Health set to" + finalHealth);
         healthScript.SetMaxHealth(finalHealth);
         UpdateUI();
@@ -206,12 +235,25 @@ public class PlayerScript : MonoBehaviour
     }
     public void GameOver()
     {
+        ChangeState(PlayerState.death);
+        Invoke(nameof(ShowGameOverUI), deathDelay);
+    }
+    void ShowGameOverUI()
+    {
         uIController.GameOver();
+
     }
     // Static methods for enemies
     public static Vector3 GetPosition()
     {
-        return ps.transform.position;
+        if (ps != null)
+        {
+            return ps.transform.position;
+        }
+        else
+        {
+            return Vector3.zero;
+        }
     }
     // All player inputs from input system
     void OnMove(InputValue input)
@@ -223,7 +265,6 @@ public class PlayerScript : MonoBehaviour
     {
         if (currentState.state != PlayerState.punch)
         {
-            playerAnim.SetTrigger("Punch");
             ChangeState(PlayerState.punch);
         }
     }
@@ -322,3 +363,4 @@ public class PlayerScript : MonoBehaviour
     //--------------------------------------
 
 }
+

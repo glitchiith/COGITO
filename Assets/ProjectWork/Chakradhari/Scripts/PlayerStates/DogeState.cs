@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DogeState : BasePlayerState, IPlayerAttack
+public class DogeState : BasePlayerState
 {
     private static readonly int DogeHash = Animator.StringToHash("Doge");
     float timer = 0;
@@ -32,7 +32,7 @@ public class DogeState : BasePlayerState, IPlayerAttack
     {
         timer += Time.deltaTime;
         //Debug.Log("Time is" + timer);
-        if (timer > ps.punchStallTime)
+        if (timer > ps.dogeTime)
         {
             ps.ChangeState(PlayerState.NormalMoving);
         }

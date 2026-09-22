@@ -106,20 +106,24 @@ MonoBehaviour:
   buffManager: {fileID: 5864201724296636639}
   hotbarManager: {fileID: 3116879767210291668}
   testBuff: {fileID: 11400000, guid: bd175bc713514293da4701c28440a6af, type: 2}
-  healthScript: {fileID: 0}
+  healthScript: {fileID: 7928592183796654171}
   uIController: {fileID: 0}
   inputVal: 0
   resourceManager: {fileID: 7007987822939514219}
   normalPunchDamage: 10
   punchDamage: 10
-  punchStallTime: 0.5
+  normalPunch: {fileID: 11400000, guid: d0114ac3381abfee5a52fc295df45185, type: 2}
+  otherAttacks:
+  - {fileID: 11400000, guid: a273fdf15a7156c28a595778339173e3, type: 2}
   forwardOffset: 3
   upwardOffset: 2
   size: 2
+  throwableController: {fileID: 0}
   dogeTime: 0
   dogeSpeed: 20
   canDoge: 1
   minDogeInterval: 5
+  deathDelay: 5
 --- !u!114 &5591796468157604393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,9 +205,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthScript
   ps: {fileID: 6105509757789070036}
+  normalHealth: 1
   healthBar: {fileID: 0}
   healthBarBackground: {fileID: 0}
-  targetHealth: 100
+  targetHealth: 2
   healthDampTime: 0.3
   damageStallTime: 1
   damageMultiplier: 0

@@ -11,6 +11,8 @@ public class Boss2Dash : BaseBoss2State
     public override void EnterState(Boss2Script bs)
     {
         //bs.speed = bs.dashSpeed;
+        bs.leftHandParticles.Play();
+        bs.rightHandParticles.Play();
         bs.SetPlayerAsDestination();
         bs.anim.SetTrigger(DashHash);
         base.EnterState(bs);
@@ -25,7 +27,7 @@ public class Boss2Dash : BaseBoss2State
         bs.MoveBoss();
         //speed += Time.deltaTime * bs.dashAcce;
         bs.SetSpeed(bs.dashSpeed * bs.dashSpeedCurve.Evaluate(timer / bs.dashTimer));
-        Debug.Log("Val   " + bs.dashSpeed * bs.dashSpeedCurve.Evaluate(timer / bs.dashTimer));
+        //Debug.Log("Val   " + bs.dashSpeed * bs.dashSpeedCurve.Evaluate(timer / bs.dashTimer));
         timer += Time.deltaTime;
         if (timer > bs.dashTimer)
         {

@@ -3,7 +3,8 @@ public enum PlayerState
     NormalMoving = 0,
     stall = 1,
     punch = 2,
-    doge = 3
+    doge = 3,
+    death = 4
 }
 public abstract class BasePlayerState
 {

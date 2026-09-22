@@ -8,7 +8,8 @@ public enum UIState
     store,
     gameOver,
     setting,
-    tutorial
+    tutorial,
+    confirmDialog
 }
 public class UIController : MonoBehaviour
 {
@@ -17,7 +18,7 @@ public class UIController : MonoBehaviour
     public GameObject[] UIStates;
     public PlayerUIScript playerUIScript;
     public PG_StoreUI storeUiScript;
-    public GameOverUI gameOverUI;
+    //public GameOverUI gameOverUI;
     IReadOnlyList<Buff> storedBuffList;
     IReadOnlyList<ActiveBuff> activeBuffsList;
     float speed;
@@ -105,6 +106,5 @@ public class UIController : MonoBehaviour
     public void GameOver()
     {
         SetUI((int)UIState.gameOver);
-        gameOverUI.ShowGameOver();
     }
 }

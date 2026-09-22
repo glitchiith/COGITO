@@ -6,7 +6,7 @@ public class HealthScript : MonoBehaviour
     private static readonly int HitHash = Animator.StringToHash("Hit");
     public PlayerScript ps;
     float _maxHealth = 100f;
-    public const float normalHealth = 100f;
+    public float normalHealth = 100f;
     public Slider healthBar;
     public Slider healthBarBackground;
     public float targetHealth;
@@ -17,10 +17,11 @@ public class HealthScript : MonoBehaviour
 
     private float hitSoundCooldown = 0.15f;
     private float hitSoundTimer = 0f;
-    
+
     void Start()
     {
-        targetHealth = _maxHealth;
+        targetHealth = normalHealth;
+        _maxHealth = normalHealth;
     }
     void Update()
     {
@@ -60,7 +61,10 @@ public class HealthScript : MonoBehaviour
     {
         healthBarBackground.value = maxHealth;
         _maxHealth = maxHealth;
-        targetHealth = maxHealth;
+        if (targetHealth > maxHealth)
+        {
+            targetHealth = maxHealth;
+        }
     }
     public void Heal(float health)
     {

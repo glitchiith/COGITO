@@ -47,6 +47,8 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public float dashSpeed = 20f;
     public float dashTimer = 2f;
     public AnimationCurve dashSpeedCurve;
+    public ParticleSystem leftHandParticles;
+    public ParticleSystem rightHandParticles;
     [Header("Teleport State")]
     public BlinkNodeScript[] blinkNodes;
     public LineRenderer lr;
@@ -57,6 +59,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public float stepSize = 1f;
     public int maxSteps = 40;
     Coroutine laserCoroutine;
+    public float minTeleportDistance = 5f;
     [Header("Death State")]
     public float deathTime = 3f;
     public int deathPoints = 70;
@@ -64,6 +67,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     // bool isTeleporting = false;
     void Awake()
     {
+        //Time.timeScale = 0.5f;
         cc = GetComponent<CharacterController>();
         lr = GetComponent<LineRenderer>();
         lr.enabled = false;
@@ -169,7 +173,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         if (nextState == null)
         {
             float rand = Random.value;
-            if (rand < 0.4f)
+            if (rand < 0f)
             {
                 spinState.EnterState(this);
             }
@@ -239,6 +243,8 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     IEnumerator RunBlink()
     {
         float timer = 0f;
+        Vector3 prevPosition = PlayerScript.GetPosition();
+        Vector3 currPosition;
         while (true)
         {
             timer += Time.deltaTime;
@@ -253,15 +259,22 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
                     teleportState.EnterState(this);
                     yield break;
                 }
-                Vector3 newPosition = PlayerScript.GetPosition() + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+
+                currPosition = PlayerScript.GetPosition() + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+
                 int count = 0;
-                while (newPosition.magnitude > maxTileSpawnRadius)//&& count < 10)
+                while (currPosition.magnitude > maxTileSpawnRadius)//&& count < 10)
                 {
                     count++;
-                    newPosition = PlayerScript.GetPosition() + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+                    currPosition = PlayerScript.GetPosition() + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
                 }
-                Debug.Log("Position Node:" + newPosition + newPosition.magnitude);
-                blinkNodes[order[currentNode]].transform.position = newPosition;
+                if (Vector3.Distance(currPosition, prevPosition) < minTeleportDistance)
+                {
+                    currPosition = Random.value * maxTileSpawnRadius * new Vector3(Random.value, 0, Random.value).normalized;
+                }
+                Debug.Log("Position Node:" + currPosition + currPosition.magnitude);
+                blinkNodes[order[currentNode]].transform.position = currPosition;
+                prevPosition = currPosition;
                 lr.positionCount += 1;
                 lr.SetPosition(currentNode, blinkNodes[order[currentNode]].GetPos());
                 blinkNodes[order[currentNode]].gameObject.SetActive(true);
