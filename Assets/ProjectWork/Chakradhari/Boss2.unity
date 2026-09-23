@@ -2422,30 +2422,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1070404350894291967, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
-      propertyPath: gameOverUI
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1070404350894291967, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
-      propertyPath: 'UIStates.Array.data[3]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1074374711262324119, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2834327708760336436, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
-      propertyPath: playerScript
-      value: 
-      objectReference: {fileID: 1627904530}
     - target: {fileID: 4424248191420826116, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
       propertyPath: buffManager
       value: 
       objectReference: {fileID: 1627904533}
-    - target: {fileID: 5742559087215169735, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6786950571630262009, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2459,21 +2439,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1627904533}
     - target: {fileID: 7247134975823469548, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7247134975823469548, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7247134975823469548, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 3175378115094318397}
-    - target: {fileID: 7247134975823469548, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 7252614476030155082, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
       propertyPath: resourceManager
       value: 
@@ -2486,8 +2454,7 @@ PrefabInstance:
       propertyPath: hotbarManager
       value: 
       objectReference: {fileID: 1627904532}
-    m_RemovedComponents:
-    - {fileID: 1063880492071983268, guid: dea86e4baaba888b38b7f3d6cc5bbba3, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -3089,17 +3056,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8840131458168344637, guid: b1c302607191e6ba5909dc3c261749c1, type: 3}
   m_PrefabInstance: {fileID: 3175378115094318396}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1627904530 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6105509757789070036, guid: b1c302607191e6ba5909dc3c261749c1, type: 3}
-  m_PrefabInstance: {fileID: 3175378115094318396}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3175378115094318397}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b550e602cef889e05a94593c5267e885, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
 --- !u!114 &1627904532 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3116879767210291668, guid: b1c302607191e6ba5909dc3c261749c1, type: 3}
@@ -3354,6 +3310,7 @@ MonoBehaviour:
   uIController: {fileID: 1564270262}
   HealthBar: {fileID: 1609887625}
   HealthBarBackground: {fileID: 1841909194}
+  scrapUI: {fileID: 0}
 --- !u!1 &1790280684
 GameObject:
   m_ObjectHideFlags: 0
