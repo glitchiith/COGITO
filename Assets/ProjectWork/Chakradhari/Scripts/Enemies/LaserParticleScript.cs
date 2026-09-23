@@ -19,6 +19,7 @@ public class LaserParticleScript : MonoBehaviour
     void StartParticles()
     {
         ps.Play();
+        
     }
     public void StopParticles()
     {
