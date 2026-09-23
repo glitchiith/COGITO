@@ -47,6 +47,8 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public float dashSpeed = 20f;
     public float dashTimer = 2f;
     public AnimationCurve dashSpeedCurve;
+    public ParticleSystem leftHandParticles;
+    public ParticleSystem rightHandParticles;
     [Header("Teleport State")]
     public BlinkNodeScript[] blinkNodes;
     public LineRenderer lr;
@@ -54,16 +56,18 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public List<int> order;
     public float moveTime = 3f;
     int currentNode = 0;
-    public Vector3 nodeStart;
     public float stepSize = 1f;
     public int maxSteps = 40;
     Coroutine laserCoroutine;
+    public float minTeleportDistance = 5f;
     [Header("Death State")]
     public float deathTime = 3f;
     public int deathPoints = 70;
+    public float maxTileSpawnRadius = 104f;
     // bool isTeleporting = false;
     void Awake()
     {
+        //Time.timeScale = 0.5f;
         cc = GetComponent<CharacterController>();
         lr = GetComponent<LineRenderer>();
         lr.enabled = false;
@@ -99,7 +103,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         float y = velocity.y;
         velocity = newVelocity.normalized * speed;
         velocity.y = y;
-        Debug.Log("Set speed to " + speed);
+        //Debug.Log("Set speed to " + speed);
     }
     public void SetSpeed(float speed)
     {
@@ -169,7 +173,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         if (nextState == null)
         {
             float rand = Random.value;
-            if (rand < 0.4f)
+            if (rand < 0f)
             {
                 spinState.EnterState(this);
             }
@@ -201,6 +205,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     }
     public void Die()
     {
+        LevelLoader.instance.LoadLevel(2);
         StopCoroutine(laserCoroutine);
         ChangeState(deathState);
     }
@@ -239,6 +244,8 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     IEnumerator RunBlink()
     {
         float timer = 0f;
+        Vector3 prevPosition = PlayerScript.GetPosition();
+        Vector3 currPosition;
         while (true)
         {
             timer += Time.deltaTime;
@@ -253,12 +260,26 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
                     teleportState.EnterState(this);
                     yield break;
                 }
-                blinkNodes[order[currentNode]].transform.position = nodeStart + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+
+                currPosition = PlayerScript.GetPosition() + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+
+                int count = 0;
+                while (currPosition.magnitude > maxTileSpawnRadius)//&& count < 10)
+                {
+                    count++;
+                    currPosition = PlayerScript.GetPosition() + stepSize * new Vector3(Mathf.Floor(maxSteps * Random.value), 0, Mathf.Floor(maxSteps * Random.value));
+                }
+                if (Vector3.Distance(currPosition, prevPosition) < minTeleportDistance)
+                {
+                    currPosition = Random.value * maxTileSpawnRadius * new Vector3(Random.value, 0, Random.value).normalized;
+                }
+                //Debug.Log("Position Node:" + currPosition + currPosition.magnitude);
+                blinkNodes[order[currentNode]].transform.position = currPosition;
+                prevPosition = currPosition;
                 lr.positionCount += 1;
                 lr.SetPosition(currentNode, blinkNodes[order[currentNode]].GetPos());
                 blinkNodes[order[currentNode]].gameObject.SetActive(true);
                 blinkNodes[order[currentNode]].SetNext(blinkTime);
-                //Debug.Log("Activated "+ currentNode);
                 currentNode++;
                 yield return null;
             }

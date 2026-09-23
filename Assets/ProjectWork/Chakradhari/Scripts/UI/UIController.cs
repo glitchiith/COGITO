@@ -6,7 +6,10 @@ public enum UIState
     player,
     pause,
     store,
-    gameOver
+    gameOver,
+    setting,
+    tutorial,
+    confirmDialog
 }
 public class UIController : MonoBehaviour
 {
@@ -14,8 +17,8 @@ public class UIController : MonoBehaviour
     private int currentUIIdx = 0;
     public GameObject[] UIStates;
     public PlayerUIScript playerUIScript;
-    public StoreUiScript storeUiScript;
-    public GameOverUI gameOverUI;
+    public PG_StoreUI storeUiScript;
+    //public GameOverUI gameOverUI;
     IReadOnlyList<Buff> storedBuffList;
     IReadOnlyList<ActiveBuff> activeBuffsList;
     float speed;
@@ -32,6 +35,10 @@ public class UIController : MonoBehaviour
         {
             Instance = this;
         }
+    }
+    void Start()
+    {
+        UpdatePlayerUI();
     }
     public static UIController getInstance()
     {
@@ -61,7 +68,7 @@ public class UIController : MonoBehaviour
     }
     public void SetPause(bool final)
     {
-        UIStates[currentUIIdx].SetActive(!final);
+        UIStates[(int)UIState.player].SetActive(!final);
         UIStates[(int)UIState.pause].SetActive(final);
         currentUIIdx = (int)UIState.pause;
         Time.timeScale = final ? 0 : 1;
@@ -100,14 +107,9 @@ public class UIController : MonoBehaviour
         Debug.Log("[UIController] StopInfoMessage");
         toastHolder.SetActive(false);
     }
-    public void ChangeHotBar(float change)
-    {
-        //Debug.Log(change);
-        playerUIScript.ChangeHotBarItem((int)change);
-    }
     public void GameOver()
     {
-        SetUI((int)UIState.gameOver);
-        gameOverUI.ShowGameOver();
+        //SetUI((int)UIState.gameOver);
+        LevelLoader.instance.LoadLevel(2);
     }
 }

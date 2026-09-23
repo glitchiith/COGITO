@@ -26,7 +26,7 @@ public class ActiveTemporaryBuffUI : MonoBehaviour
         UpdateUI();
     }
 
-    private void UpdateUI()
+    public void UpdateUI()
     {
         var buffs = buffManager.GetTemporaryBuffs();
 

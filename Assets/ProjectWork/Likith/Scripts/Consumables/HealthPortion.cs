@@ -10,7 +10,7 @@ public class HealthPotion : Consumable
 
     public override void Use(PlayerScript player)
     {
-        // player.healthScript.Heal(HealAmount);
+        player.healthScript.Heal(HealAmount);
         Debug.Log($"[HealthPotion] Healed {HealAmount} HP");
     }
 }

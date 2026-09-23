@@ -27,6 +27,7 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
     public LayerMask noLaser;
     public float cleanTime = 3f;
     Coroutine laserCoroutine;
+    public LaserParticleScript laserParticleScript;
     LineRenderer lr;
     void Awake()
     {
@@ -72,6 +73,7 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
             yield return null;
         }
         laserTimer = 0f;
+        laserParticleScript.StartAfterDelay(laserGrowDelay);
         while (laserTimer < laserGrowDelay)
         {
             laserTimer += Time.deltaTime;
@@ -93,6 +95,7 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
         shouldChase = true;
         agent.updateRotation = true;
         anim.SetBool(AttackHash, false);
+        laserParticleScript.StopParticles();
         lr.enabled = false;
         yield break;
     }
@@ -113,6 +116,7 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
             if (fraction == null)
             {
                 lr.SetPosition(1, ray.point);
+                laserParticleScript.SetPosition(ray.point);
             }
             else
             {
@@ -142,6 +146,10 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
         anim.SetBool(AttackHash, false);
         anim.SetBool(ChaseHash, false);
         anim.SetTrigger(DieHash);
+        AudioManager.instance.PlaySFXAtPosition(
+            "Robot Death",
+            transform.position
+        );
         Invoke(nameof(Delete), cleanTime);
     }
     void Delete()

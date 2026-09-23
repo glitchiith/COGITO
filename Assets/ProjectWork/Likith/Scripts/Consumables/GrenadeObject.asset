@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: GrenadeObject
   m_EditorClassIdentifier: Assembly-CSharp::ThrowableData
   ThrowableName: Grenade
-  Icon: {fileID: 0}
-  Prefab: {fileID: 3925506033139147498, guid: c5534d6c6144877498720e16f2a72063, type: 3}
+  Icon: {fileID: 21300000, guid: 04fa29952ae1e354997616730790e894, type: 3}
+  Prefab: {fileID: 1747929827908638266, guid: cd1a8f4dd1606e64eb165d5bd0042d61, type: 3}
   InitialVelocity: 15
-  GravityMultiplier: 1
   Quantity: 1
+  GravityMultiplier: 1
+  MaxRange: 20
+  IsArcThrow: 1
+  Cost: 40
+  ShopQuantity: 5

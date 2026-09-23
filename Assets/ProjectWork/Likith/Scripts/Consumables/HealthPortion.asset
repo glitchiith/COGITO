@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: HealthPortion
   m_EditorClassIdentifier: Assembly-CSharp::HealthPotion
   ConsumableName: health Portion
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300042, guid: 56d84991286850f428b4e7df0cca7380, type: 3}
   Cost: 0
+  IsThrowable: 0
+  ThrowablePrefab: {fileID: 0}
   HealAmount: 50

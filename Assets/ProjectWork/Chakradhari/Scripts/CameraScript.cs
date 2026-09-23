@@ -25,6 +25,7 @@ public class CameraScript : MonoBehaviour
     public float camDampTime = 7f;
     Vector3 camVelocity;
     float orthographicSizeVelocity = 0f;
+    public bool isGameOver = false;
     void Start()
     {
         offsets[0] = transform.position - player.position;
@@ -42,6 +43,7 @@ public class CameraScript : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
+        if(isGameOver) return;
         if (shouldSwitch)
         {
 

@@ -6,24 +6,13 @@ public class Boss1BodyScript : MonoBehaviour
     public Boss1Script bs;
     public float triggerEnterDamage = 10f;
     public int triggerEnterPenalty = 5;
-    void OnTriggerEnter(Collider other)
+    void OnTriggerExit(Collider other)
     {
         if (other.TryGetComponent(out HealthScript hs))
         {
-            hs.TakeDamage(triggerEnterDamage, true, triggerEnterPenalty);
+            hs.TakeDamage(triggerEnterDamage, false, triggerEnterPenalty);
         }
     }
-    // public void SetPlayerAsDestination()
-    // {
-    //     if (bs.currentState.state == Boss1State.Roll)
-    //     {
-    //         bs.SetPlayerAsDestination();
-    //     }
-    // }
-    // public void EndSlam()
-    // {
-    //     bs.ChangeState(bs.chasingState);
-    // }
     public void ApplyIdleEnd()
     {
         if (bs.currentState.state == Boss1State.Roll)

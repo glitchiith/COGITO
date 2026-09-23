@@ -2,25 +2,204 @@ using UnityEngine;
 
 public class PG_StoreUI : MonoBehaviour
 {
-    [Header("Available Buffs")]
-    public Buff[] buffs;
+    [Header("Buffs (permanent, random)")]
+    public Buff[] permanentBuffs;
 
-    private Buff[] displayBuffs = new Buff[3];
+    [Header("Consumables (fixed)")]
+    public Consumable[] consumables;
 
-    [Header("UI")]
-    public BuffCardUI[] cards;
+    [Header("Throwables (random)")]
+    public ThrowableData[] throwables;
+
+    [Header("UI — 6 cards total")]
+    public BuffCardUI[] consumableCards;   // 1-2 cards
+    public BuffCardUI[] buffCards;         // 3 cards
+    public BuffCardUI[] throwableCards;    // 1-2 cards
 
     [Header("References")]
     public PlayerScript playerScript;
-    
+
     [Header("Costs")]
-    public int rerollCost = 10; 
+    public int rerollCost = 10;
+
+    // runtime tracking
+    private Buff[] displayBuffs;
+    private ThrowableData[] displayThrowables;
+    private Consumable[] displayConsumables;
+
+    void Awake()
+    {
+        displayBuffs = new Buff[buffCards.Length];
+        displayThrowables = new ThrowableData[throwableCards.Length];
+        displayConsumables = new Consumable[consumableCards.Length];
+    }
+
+    // ================================
+    // ASSIGN ALL SLOTS
+    // ================================
+
+    public void AssignBuffs()
+    {
+        Debug.Log("[Shop] Assigning shop...");
+
+        AssignConsumableSlots();
+        AssignBuffSlots();
+        AssignThrowableSlots();
+    }
+
+    // ---- Consumables (fixed, no randomness) ----
+    private void AssignConsumableSlots()
+    {
+        for (int i = 0; i < consumableCards.Length; i++)
+        {
+            if (i >= consumables.Length) break;
+
+            displayConsumables[i] = consumables[i];
+            consumableCards[i].SetConsumable(consumables[i]);
+
+            int index = i;
+            consumableCards[i].buyButton.onClick.RemoveAllListeners();
+            consumableCards[i].buyButton.onClick.AddListener(
+                () => ConsumableButtonClicked(index)
+            );
+        }
+    }
+
+    // ---- Permanent Buffs (random) ----
+    private void AssignBuffSlots()
+    {
+        for (int i = 0; i < buffCards.Length; i++)
+        {
+            displayBuffs[i] = null;
+            AssignSingleBuff(i);
+
+            int index = i;
+            buffCards[i].buyButton.onClick.RemoveAllListeners();
+            buffCards[i].buyButton.onClick.AddListener(
+                () => BuffButtonClicked(index)
+            );
+        }
+    }
+
+    // ---- Throwables (random) ----
+    private void AssignThrowableSlots()
+    {
+        for (int i = 0; i < throwableCards.Length; i++)
+        {
+            displayThrowables[i] = null;
+            AssignSingleThrowable(i);
+
+            int index = i;
+            throwableCards[i].buyButton.onClick.RemoveAllListeners();
+            throwableCards[i].buyButton.onClick.AddListener(
+                () => ThrowableButtonClicked(index)
+            );
+        }
+    }
+
+    // ================================
+    // RANDOM PICKERS
+    // ================================
+
+    private void AssignSingleBuff(int slot)
+    {
+        int attempts = 0;
+
+        while (attempts < 100)
+        {
+            attempts++;
+
+            Buff candidate = permanentBuffs[
+                Random.Range(0, permanentBuffs.Length)
+            ];
+
+            // skip already owned permanent buffs
+            if (playerScript.buffManager.HasPermanentBuff(candidate))
+                continue;
+
+            // skip duplicates
+            bool duplicate = false;
+            for (int i = 0; i < displayBuffs.Length; i++)
+            {
+                if (i == slot) continue;
+                if (displayBuffs[i] == candidate)
+                {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (duplicate) continue;
+
+            displayBuffs[slot] = candidate;
+            buffCards[slot].SetBuff(candidate);
+            return;
+        }
+
+        Debug.LogWarning("[Shop] No valid buff for slot " + slot);
+    }
+
+    private void AssignSingleThrowable(int slot)
+    {
+        int attempts = 0;
+
+        while (attempts < 100)
+        {
+            attempts++;
+
+            ThrowableData candidate = throwables[
+                Random.Range(0, throwables.Length)
+            ];
+
+            // skip duplicates
+            bool duplicate = false;
+            for (int i = 0; i < displayThrowables.Length; i++)
+            {
+                if (i == slot) continue;
+                if (displayThrowables[i] == candidate)
+                {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (duplicate) continue;
+
+            displayThrowables[slot] = candidate;
+            throwableCards[slot].SetThrowable(
+                candidate, 
+                candidate.ShopQuantity
+            );
+            return;
+        }
+
+        Debug.LogWarning("[Shop] No valid throwable for slot " + slot);
+    }
+
+    // ================================
+    // BUY BUTTONS
+    // ================================
+
+    public void ConsumableButtonClicked(int index)
+    {
+        Consumable consumable = displayConsumables[index];
+        if (consumable == null) return;
+
+        if (!playerScript.resourceManager.CanAfford(consumable.Cost))
+        {
+            Debug.Log("[Shop] Not enough scrap!");
+            return;
+        }
+
+        playerScript.resourceManager.SpendScrap(consumable.Cost);
+        playerScript.hotbarManager.AddConsumable(consumable, 1);
+        playerScript.UpdateUI();
+
+        Debug.Log($"[Shop] Bought {consumable.ConsumableName}");
+    }
+
     public void BuffButtonClicked(int index)
     {
         Buff buff = displayBuffs[index];
-
-        if (buff == null)
-            return;
+        if (buff == null) return;
 
         if (!playerScript.resourceManager.CanAfford(buff.Cost))
         {
@@ -31,93 +210,51 @@ public class PG_StoreUI : MonoBehaviour
         playerScript.resourceManager.SpendScrap(buff.Cost);
 
         bool added = playerScript.buffManager.AddBuff(buff);
+        if (!added) return;
 
-        if (!added)
-            return;
+        AudioManager.instance.PlaySFX("Shop Buy");
 
         playerScript.UpdateUI();
 
-        // Clear the purchased slot before rerolling
+        // reroll that slot
         displayBuffs[index] = null;
-
         AssignSingleBuff(index);
     }
 
-    public void AssignBuffs()
+    public void ThrowableButtonClicked(int index)
     {
-        Debug.Log("Assigning shop...");
+        ThrowableData throwable = displayThrowables[index];
+        if (throwable == null) return;
 
-        for (int i = 0; i < displayBuffs.Length; i++)
+        if (!playerScript.resourceManager.CanAfford(throwable.Cost))
         {
-            displayBuffs[i] = null;
-            AssignSingleBuff(i);
-
-            int index = i;
-
-            cards[i].buyButton.onClick.RemoveAllListeners();
-            cards[i].buyButton.onClick.AddListener(() => BuffButtonClicked(index));
-
-            Debug.Log($"Assigned listener to card {index}");
-        }
-    }
-
-    private void AssignSingleBuff(int slot)
-    {
-        int attempts = 0;
-
-        while (attempts < 100)
-        {
-            attempts++;
-
-            Buff candidate = buffs[Random.Range(0, buffs.Length)];
-
-            // Don't show owned permanent buffs
-            if (candidate.BuffType == BuffType.Permanent &&
-                playerScript.buffManager.HasPermanentBuff(candidate))
-            {
-                continue;
-            }
-
-            // Don't show duplicates
-            bool duplicate = false;
-
-            for (int i = 0; i < displayBuffs.Length; i++)
-            {
-                if (i == slot)
-                    continue;
-
-                if (displayBuffs[i] == candidate)
-                {
-                    duplicate = true;
-                    break;
-                }
-            }
-
-            if (duplicate)
-                continue;
-
-            displayBuffs[slot] = candidate;
-            cards[slot].SetBuff(candidate);
-
+            Debug.Log("[Shop] Not enough scrap!");
             return;
         }
 
-        Debug.LogWarning("No valid buff found for slot " + slot);
+        playerScript.resourceManager.SpendScrap(throwable.Cost);
+        playerScript.hotbarManager.AddThrowable(
+            throwable, 
+            throwable.ShopQuantity
+        );
+        playerScript.UpdateUI();
+
+        Debug.Log($"[Shop] Bought {throwable.ShopQuantity}x {throwable.ThrowableName}");
     }
+
+    // ================================
+    // SHOP CONTROL
+    // ================================
 
     public void StoreUI(bool show)
     {
-        //playerScript.SetInputActive(!show);
         gameObject.SetActive(show);
-
-        if (show)
-            AssignBuffs();
+        if (show) AssignBuffs();
     }
 
-    // In PG_StoreUI.cs
     public void CloseShop()
     {
-        StoreUI(false);  
+        StoreUI(false);
     }
 
     public void Reroll()
@@ -131,9 +268,10 @@ public class PG_StoreUI : MonoBehaviour
         playerScript.resourceManager.SpendScrap(rerollCost);
 
         for (int i = 0; i < displayBuffs.Length; i++)
-        {
             displayBuffs[i] = null;
-        }
+
+        for (int i = 0; i < displayThrowables.Length; i++)
+            displayThrowables[i] = null;
 
         AssignBuffs();
     }

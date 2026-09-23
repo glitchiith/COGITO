@@ -24,6 +24,7 @@ public class ThrowablePrefab : MonoBehaviour
             // EnemyHealth enemy = hit.GetComponent<EnemyHealth>();
             // if (enemy != null)
             //     enemy.TakeDamage(Damage);
+            Debug.Log($"[Throwable] Hit {hit.name} at {hit.transform.position}");
         }
 
         Debug.Log($"[Throwable] Exploded at {transform.position}");

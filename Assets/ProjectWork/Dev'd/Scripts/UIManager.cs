@@ -1,12 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private GameObject playPanel;
-
+    void Start()
+    {
+        settingsPanel.SetActive(false);
+        tutorialPanel.SetActive(false);
+        playPanel.SetActive(true);
+        AudioManager.instance.PlayBGM("MainMenu");
+    }
     public Slider Master, SFX, BGM;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void MusicVolume()
@@ -27,9 +32,8 @@ public class UIManager : MonoBehaviour
         ScoreManager.Instance.ResetScore();
         AudioManager.instance.PlaySFX("Click");
         AudioManager.instance.BGMSource.Stop();
-        SceneManager.LoadScene(1);  
+        LevelLoader.instance.LoadLevel(1);
     }
-
     public void OnSettingsClicked()
     {
         AudioManager.instance.PlaySFX("Click");

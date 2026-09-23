@@ -1,10 +1,16 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PunchState : BasePlayerState, IPlayerAttack
+public class PunchState : BasePlayerState
 {
+    private static readonly int KickHash = Animator.StringToHash("Kick");
+    private static readonly int PunchHash = Animator.StringToHash("Punch");
     float timer = 0;
     //float maxTimer = 1f;
+    int typeCounter = 0;
+    PlayerAttack currentAttack;
+
     public PunchState()
     {
         state = PlayerState.punch;
@@ -14,6 +20,14 @@ public class PunchState : BasePlayerState, IPlayerAttack
         base.EnterState(ps);
         //ps.SetSpeed(0);
         timer = 0;
+        typeCounter++;
+        currentAttack = ps.normalPunch;
+        if (typeCounter >= 3)
+        {
+            typeCounter = 0;
+            currentAttack = ps.otherAttacks[(int)Mathf.Floor(UnityEngine.Random.value * ps.otherAttacks.Length)];
+        }
+        ps.playerAnim.SetTrigger(currentAttack.animTriggerName);
         // if (Physics.Raycast(ps.transform.position + Vector3.up*2, ps.transform.forward, out RaycastHit hit))
         // {
         //     Debug.Log("Sent raycast");
@@ -34,6 +48,7 @@ public class PunchState : BasePlayerState, IPlayerAttack
                 //      counter ++;
                 Debug.Log("[PunchState] Damaged the boss1");
                 //ehs.TakeDamage(20);
+                AudioManager.instance.PlaySFXAtPosition("Robot Punch", ehs.transform.position);
                 enemyHealthScripts.Add(ehs);
                 //break;
             }
@@ -42,10 +57,21 @@ public class PunchState : BasePlayerState, IPlayerAttack
                 Debug.Log("[PunchState] ehs undetected for" + collider.name);
             }
         }
-        float damageEach = ps.punchDamage / enemyHealthScripts.Count;
+
+
+        if (enemyHealthScripts.Count == 0)
+        {
+            AudioManager.instance.PlaySFX("Robot Punch Air");
+            return;
+        }
+
+        float damageEach = currentAttack.damageModifier * ps.punchDamage / enemyHealthScripts.Count;
         foreach (EnemyHealthScript enemyHealthScript in enemyHealthScripts)
         {
-            enemyHealthScript.TakeDamage(damageEach);
+            if (enemyHealthScript != null)
+            {
+                enemyHealthScript.TakeDamage(damageEach);
+            }
         }
         //Debug.Log(counter);
     }
@@ -55,30 +81,11 @@ public class PunchState : BasePlayerState, IPlayerAttack
         //        Debug.Log("[PunchState] Exit Punch");
         timer = 0;
     }
-
-    // public void TriggerStay(Collider collider, PlayerScript ps)
-    // {
-    //     if (shouldPunch)
-    //     {
-    //         Debug.Log("[PunchState] Found a collider " + collider.name);
-    //         if (collider.TryGetComponent(out EnemyHealthScript ehs))
-    //         {
-    //             Debug.Log("[PunchState] Damaged the boss1");
-    //             ehs.TakeDamage(20);
-    //             shouldPunch = false;
-    //         }
-    //         else
-    //         {
-    //             Debug.Log("[PunchState] ehs undetected for" + collider.name);
-    //         }
-    //     }
-    // }
-
     public override void UpdateState(PlayerScript ps)
     {
         timer += Time.deltaTime;
         //Debug.Log("Time is" + timer);
-        if (timer > ps.punchStallTime)
+        if (timer > currentAttack.stallTime)
         {
             ps.ChangeState(PlayerState.NormalMoving);
         }

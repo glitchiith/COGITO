@@ -19,6 +19,9 @@ GameObject:
   - component: {fileID: 3116879767210291668}
   - component: {fileID: 2441264272810817947}
   - component: {fileID: 8067188313014290568}
+  - component: {fileID: 7007987822939514219}
+  - component: {fileID: 1719131011026138110}
+  - component: {fileID: 5425601963746517999}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -85,7 +88,7 @@ MonoBehaviour:
   forwardDir: {x: 0, y: 0, z: 0}
   rightDir: {x: 0, y: 0, z: 0}
   maxTurnSpeed: 300
-  cc: {fileID: 0}
+  cc: {fileID: 3591655888764116068}
   normalSpeed: 20
   currentSpeed: 0
   _speed: 0
@@ -95,22 +98,32 @@ MonoBehaviour:
   moveInput: {x: 0, y: 0}
   jumpHeight: 1.2
   targetRotation: {x: 0, y: 0, z: 0, w: 0}
-  maxRotationSpeed: 10
+  maxRotationSpeed: 20
   jumpSpeed: 0
   jump: 0
   recoilShift: 0.3
   playerAnim: {fileID: 661686320071160284}
   buffManager: {fileID: 5864201724296636639}
-  hotbarManager: {fileID: 0}
+  hotbarManager: {fileID: 3116879767210291668}
   testBuff: {fileID: 11400000, guid: bd175bc713514293da4701c28440a6af, type: 2}
+  healthScript: {fileID: 7928592183796654171}
   uIController: {fileID: 0}
   inputVal: 0
-  resourceManager: {fileID: 0}
+  resourceManager: {fileID: 7007987822939514219}
+  normalPunchDamage: 10
   punchDamage: 10
-  punchStallTime: 0.5
+  normalPunch: {fileID: 11400000, guid: d0114ac3381abfee5a52fc295df45185, type: 2}
+  otherAttacks:
+  - {fileID: 11400000, guid: a273fdf15a7156c28a595778339173e3, type: 2}
   forwardOffset: 3
   upwardOffset: 2
   size: 2
+  throwableController: {fileID: 0}
+  dogeTime: 1
+  dogeSpeed: 20
+  canDoge: 1
+  minDogeInterval: 5
+  deathDelay: 5
 --- !u!114 &5591796468157604393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,7 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9b6dd3a589d92c4fa60b025c253953b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuffManager
-  hotbarManager: {fileID: 0}
+  hotbarManager: {fileID: 3116879767210291668}
 --- !u!114 &7386707119826091054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192,11 +205,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthScript
   ps: {fileID: 6105509757789070036}
+  normalHealth: 100
   healthBar: {fileID: 0}
   healthBarBackground: {fileID: 0}
   targetHealth: 100
   healthDampTime: 0.3
   damageStallTime: 1
+  Kdefence: 100
 --- !u!136 &7809128584321130123
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -232,8 +247,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 571de978fed2cc848884a0c4fe867026, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotbarManager
-  buffManager: {fileID: 0}
-  playerScript: {fileID: 0}
+  buffManager: {fileID: 5864201724296636639}
+  playerScript: {fileID: 6105509757789070036}
   slots:
   - temporaryBuff: {fileID: 0}
     consumable: {fileID: 0}
@@ -5065,6 +5080,147 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &7007987822939514219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6868454898270631784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04416f2845f97c4ab5bfd82708f2c01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceManager
+  currentScrap: 0
+--- !u!114 &1719131011026138110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6868454898270631784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8474035afbbafaf4098c0a1016d3cc5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThrowableController
+  hotbarManager: {fileID: 3116879767210291668}
+  lineRenderer: {fileID: 5425601963746517999}
+  arcResolution: 30
+  timeStep: 0.1
+  throwAngle: 3
+  rangeScrollSpeed: 2
+--- !u!120 &5425601963746517999
+LineRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6868454898270631784}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Positions:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 1}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 1
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_UseWorldSpace: 1
+  m_Loop: 0
+  m_ApplyActiveColorSpace: 1
 --- !u!1001 &6360311490688519245
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6500,13 +6656,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 354df0e20f33545e5a383f57939ee261, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3786054280748759237}
   m_SourcePrefab: {fileID: 100100000, guid: 354df0e20f33545e5a383f57939ee261, type: 3}
 --- !u!95 &661686320071160284 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 354df0e20f33545e5a383f57939ee261, type: 3}
   m_PrefabInstance: {fileID: 6360311490688519245}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6090331571361820956 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 354df0e20f33545e5a383f57939ee261, type: 3}
+  m_PrefabInstance: {fileID: 6360311490688519245}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3786054280748759237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6090331571361820956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a51348a71983cfb319d75e7e9ce434ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimScript
+  ps: {fileID: 6105509757789070036}
 --- !u!4 &6903706960834489254 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 354df0e20f33545e5a383f57939ee261, type: 3}

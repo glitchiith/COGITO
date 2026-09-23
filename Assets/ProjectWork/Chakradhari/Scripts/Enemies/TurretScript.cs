@@ -45,6 +45,10 @@ public class TurretScript : MonoBehaviour, IEnemyHealth
     }
     void Shoot()
     {
+        AudioManager.instance.PlaySFXAtPosition(
+            "Turret Blast",
+            bulletSpawn.position
+        );
         Instantiate(bulletPair, bulletSpawn.position, lookController.transform.rotation);
     }
     public void Die()

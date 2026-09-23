@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Landmine
   m_EditorClassIdentifier: Assembly-CSharp::ThrowableData
   ThrowableName: Landmine
-  Icon: {fileID: 0}
-  Prefab: {fileID: 8349179377774342403, guid: 7164109a739285148a0f938ce44757bc, type: 3}
+  Icon: {fileID: 21300000, guid: c43946d67ff9408438781f95195b1382, type: 3}
+  Prefab: {fileID: 1422649681711751019, guid: d8192c9250aa8cf40845c38715965559, type: 3}
   InitialVelocity: 15
   Quantity: 1
   GravityMultiplier: 2
   MaxRange: 20
   IsArcThrow: 1
+  Cost: 40
+  ShopQuantity: 5

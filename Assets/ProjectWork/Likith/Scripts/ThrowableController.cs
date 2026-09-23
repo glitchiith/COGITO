@@ -26,48 +26,57 @@ public class ThrowableController : MonoBehaviour
 
         hotbarManager.OnSelectedSlotChanged += CancelAim;
     }
-
-    void Update()
+    public void StartAiming()
     {
-        // get throwable from selected hotbar slot
         HotbarSlot slot = hotbarManager.GetSlot(hotbarManager.SelectedSlot);
+        if (slot == null || !slot.ContainsThrowable()) return;
 
+        currentThrowable = slot.throwable;
+        isAiming = true;
+        lineRenderer.enabled = true;
+        currentRange = currentThrowable.MaxRange / 2f;
+    }
+
+    public void ReleaseThrow()
+    {
+        if (!isAiming) return;
+
+        HotbarSlot slot = hotbarManager.GetSlot(hotbarManager.SelectedSlot);
         if (slot == null || !slot.ContainsThrowable())
         {
             CancelAim();
             return;
         }
 
-        currentThrowable = slot.throwable;
-
-        if (Input.GetMouseButtonDown(1))
-            StartAim();
-
-        if (isAiming)
-        {
-            float mouseY = Input.GetAxis("Mouse Y");
-
-            currentRange += mouseY * rangeScrollSpeed;
-            currentRange = Mathf.Clamp(currentRange, 2f, currentThrowable.MaxRange);
-
-            // Draw correct preview
-            if (currentThrowable.IsArcThrow)
-                DrawArc();
-            else
-                DrawStraightLine();
-        }
-
-        // release → throw
-        if (Input.GetMouseButtonUp(1) && isAiming)
-            Throw(slot);
+        Throw(slot);
     }
 
-    private void StartAim()
+void Update()
+{
+    if (!isAiming)
+        return;
+
+    if (currentThrowable == null)
     {
-        isAiming = true;
-        lineRenderer.enabled = true;
-        currentRange = currentThrowable.MaxRange / 2f;
+        CancelAim();
+        return;
     }
+
+    float mouseY = Input.GetAxis("Mouse Y");
+
+    currentRange += mouseY * rangeScrollSpeed;
+
+    currentRange = Mathf.Clamp(
+        currentRange,
+        2f,
+        currentThrowable.MaxRange
+    );
+
+    if (currentThrowable.IsArcThrow)
+        DrawArc();
+    else
+        DrawStraightLine();
+}
 
     private void CancelAim()
     {
@@ -122,13 +131,23 @@ public class ThrowableController : MonoBehaviour
             return;
         }
 
-        Vector3 spawnPos = transform.position + transform.up * 1.5f + transform.forward * 1f;
+        Vector3 spawnPos = transform.position + transform.up * 1.5f + transform.forward * 2f;
 
         GameObject thrown = Instantiate(
             currentThrowable.Prefab,
             spawnPos,
-            Quaternion.identity
+            currentThrowable.Prefab.transform.rotation
         );
+
+        if (thrown != null)
+        {
+            Debug.Log($"[ThrowableController] Spawned {thrown.name} at {spawnPos}");
+        }
+        else
+        {
+            Debug.LogWarning("[ThrowableController] Failed to spawn throwable!");
+            return;
+        }
 
         Rigidbody rb = thrown.GetComponent<Rigidbody>();
         Vector3 aimDirection = transform.forward;

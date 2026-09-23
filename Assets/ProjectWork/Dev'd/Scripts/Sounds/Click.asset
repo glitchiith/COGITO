@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1692c73dcb9702e4a881b33bb5986a4e, type: 3}
   m_Name: Click
   m_EditorClassIdentifier: Assembly-CSharp::Sound
-  clip: {fileID: 8300000, guid: bee669c60a5a22640a6122321ab3b8fc, type: 3}
+  clip: {fileID: 8300000, guid: 4f0c7b7782c537d42bae3a51769e2e25, type: 3}
   name: Click

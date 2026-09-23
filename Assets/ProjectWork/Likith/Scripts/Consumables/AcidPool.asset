@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AcidPool
   m_EditorClassIdentifier: Assembly-CSharp::ThrowableData
   ThrowableName: AcidPool
-  Icon: {fileID: 0}
+  Icon: {fileID: 1610893390, guid: 860cd184be237f14d9669018169f8d68, type: 3}
   Prefab: {fileID: 5261846079665452538, guid: f6f6308cb208ed24cbb8a808ba5b7e3e, type: 3}
   InitialVelocity: 10
   Quantity: 1

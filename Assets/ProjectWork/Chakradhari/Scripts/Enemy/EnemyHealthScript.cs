@@ -7,6 +7,7 @@ public class EnemyHealthScript : MonoBehaviour
     public Slider healthDisplay;
     float currentHealth;
     IEnemyHealth eh;
+    public int scrapeVal = 2;
     void Start()
     {
         currentHealth = maxHealth;
@@ -18,6 +19,7 @@ public class EnemyHealthScript : MonoBehaviour
         currentHealth -= damage;
         if (currentHealth < 0)
         {
+            ScrapeSpawner.Instance.SpawnScrapes(transform.position, scrapeVal);
             eh.Die();
         }
         if (healthDisplay != null)
