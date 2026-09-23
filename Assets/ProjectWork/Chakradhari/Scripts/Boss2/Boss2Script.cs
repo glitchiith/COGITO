@@ -103,7 +103,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         float y = velocity.y;
         velocity = newVelocity.normalized * speed;
         velocity.y = y;
-        Debug.Log("Set speed to " + speed);
+        //Debug.Log("Set speed to " + speed);
     }
     public void SetSpeed(float speed)
     {
@@ -205,6 +205,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     }
     public void Die()
     {
+        LevelLoader.instance.LoadLevel(2);
         StopCoroutine(laserCoroutine);
         ChangeState(deathState);
     }
@@ -272,7 +273,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
                 {
                     currPosition = Random.value * maxTileSpawnRadius * new Vector3(Random.value, 0, Random.value).normalized;
                 }
-                Debug.Log("Position Node:" + currPosition + currPosition.magnitude);
+                //Debug.Log("Position Node:" + currPosition + currPosition.magnitude);
                 blinkNodes[order[currentNode]].transform.position = currPosition;
                 prevPosition = currPosition;
                 lr.positionCount += 1;

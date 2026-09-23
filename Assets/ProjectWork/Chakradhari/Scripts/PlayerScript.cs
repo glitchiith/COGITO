@@ -205,6 +205,7 @@ public class PlayerScript : MonoBehaviour
         float finalHealth = healthScript.normalHealth * buffManager.GetPercentMultiplier(StatType.Health) + buffManager.GetFlatBonus(StatType.Health);
         //print("Health set to" + finalHealth);
         healthScript.SetMaxHealth(finalHealth);
+        healthScript.UpdateDefence(buffManager.GetPercentMultiplier(StatType.Defense) + buffManager.GetFlatBonus(StatType.Defense));
         UpdateUI();
     }
     public void addScrap(int value)
@@ -241,7 +242,7 @@ public class PlayerScript : MonoBehaviour
     void ShowGameOverUI()
     {
         uIController.GameOver();
-
+        cameraScript.isGameOver = true;
     }
     // Static methods for enemies
     public static Vector3 GetPosition()

@@ -215,6 +215,8 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     {
         ScoreManager.Instance.AddScore(deathPoints);
         Destroy(gameObject);
+        Debug.Log("Killing the boss1");
+        LevelLoader.instance.LoadLevel(2);
     }
 
 }

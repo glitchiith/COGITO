@@ -37,8 +37,8 @@ public class Boss2Teleport : BaseBoss2State
                 bs.ChangeState(bs.chasingState);
                 return;
             }
-            Debug.Log("Curridx " + currOrderIdx + " length " + bs.blinkNodes.Length);
-            Debug.Log("currOrderIdx " + currOrderIdx + " bsOrder " + bs.order.Count);
+            //Debug.Log("Curridx " + currOrderIdx + " length " + bs.blinkNodes.Length);
+            //Debug.Log("currOrderIdx " + currOrderIdx + " bsOrder " + bs.order.Count);
             Vector3 target = bs.blinkNodes[bs.order[currOrderIdx]].GetPos();
             bs.SetSpeed(Vector3.Distance(bs.transform.position, target) / bs.moveTime);
             bs.SetDestination(target);

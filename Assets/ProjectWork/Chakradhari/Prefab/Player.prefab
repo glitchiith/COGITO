@@ -119,7 +119,7 @@ MonoBehaviour:
   upwardOffset: 2
   size: 2
   throwableController: {fileID: 0}
-  dogeTime: 0
+  dogeTime: 1
   dogeSpeed: 20
   canDoge: 1
   minDogeInterval: 5
@@ -205,13 +205,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthScript
   ps: {fileID: 6105509757789070036}
-  normalHealth: 1
+  normalHealth: 100
   healthBar: {fileID: 0}
   healthBarBackground: {fileID: 0}
-  targetHealth: 2
+  targetHealth: 100
   healthDampTime: 0.3
   damageStallTime: 1
-  damageMultiplier: 0
+  Kdefence: 100
 --- !u!136 &7809128584321130123
 CapsuleCollider:
   m_ObjectHideFlags: 0

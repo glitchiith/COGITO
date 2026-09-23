@@ -6,11 +6,11 @@ public class Boss1BodyScript : MonoBehaviour
     public Boss1Script bs;
     public float triggerEnterDamage = 10f;
     public int triggerEnterPenalty = 5;
-    void OnTriggerEnter(Collider other)
+    void OnTriggerExit(Collider other)
     {
         if (other.TryGetComponent(out HealthScript hs))
         {
-            hs.TakeDamage(triggerEnterDamage, true, triggerEnterPenalty);
+            hs.TakeDamage(triggerEnterDamage, false, triggerEnterPenalty);
         }
     }
     public void ApplyIdleEnd()

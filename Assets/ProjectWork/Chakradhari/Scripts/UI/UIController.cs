@@ -36,6 +36,10 @@ public class UIController : MonoBehaviour
             Instance = this;
         }
     }
+    void Start()
+    {
+        UpdatePlayerUI();
+    }
     public static UIController getInstance()
     {
         return Instance;
@@ -105,6 +109,7 @@ public class UIController : MonoBehaviour
     }
     public void GameOver()
     {
-        SetUI((int)UIState.gameOver);
+        //SetUI((int)UIState.gameOver);
+        LevelLoader.instance.LoadLevel(2);
     }
 }

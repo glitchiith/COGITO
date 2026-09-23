@@ -13,10 +13,11 @@ public class HealthScript : MonoBehaviour
     public float healthDampTime = 1f;
     float healthVelocity = 0;
     public float damageStallTime = 1f;
-    public float damageMultiplier;
 
     private float hitSoundCooldown = 0.15f;
     private float hitSoundTimer = 0f;
+    public float Kdefence = 100;
+    float defenceModifier = 1;
 
     void Start()
     {
@@ -43,19 +44,23 @@ public class HealthScript : MonoBehaviour
             //Debug.Log("[HealthScript] Entering stall");
             ps.StallNow(damageStallTime);
         }
-        targetHealth -= damage;
+        targetHealth -= defenceModifier * damage;
 
         if (hitSoundTimer <= 0f)
         {
             AudioManager.instance.PlaySFX("Player Hit");
             hitSoundTimer = hitSoundCooldown;
         }
-
+        Debug.Log("Current health" + targetHealth + " defemce "+ defenceModifier);
         if (targetHealth < 0)
         {
             print("Game Over");
             ps.GameOver();
         }
+    }
+    public void UpdateDefence(float defence)
+    {
+        defenceModifier = Kdefence / (Kdefence + defence);
     }
     public void SetMaxHealth(float maxHealth)
     {

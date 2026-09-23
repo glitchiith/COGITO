@@ -4,7 +4,8 @@ public enum Boss1State
     Roll,
     Laser,
     Chase,
-    Slam
+    Slam,
+    Death
  }
 
 public abstract class BaseBoss1State
