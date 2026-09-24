@@ -118,7 +118,7 @@ MonoBehaviour:
   forwardOffset: 3
   upwardOffset: 2
   size: 2
-  throwableController: {fileID: 0}
+  throwableController: {fileID: 1719131011026138110}
   dogeTime: 1
   dogeSpeed: 20
   canDoge: 1

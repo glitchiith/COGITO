@@ -9,6 +9,8 @@ public sealed class GeneratedRoomData
     public RoomDoors ConnectedDoors { get; private set; }
     public RoomDoors TerminatedDoors { get; private set; }
     public bool IsBossRoom { get; private set; }
+    public bool IsCleared { get; private set; }
+    public bool IsLocked => !IsCleared;
 
     public GeneratedRoomData(RoomDoors doors, Vector2Int gridPosition, int depth)
     {
@@ -35,6 +37,11 @@ public sealed class GeneratedRoomData
     internal void MarkBossRoom()
     {
         IsBossRoom = true;
+    }
+
+    internal void MarkCleared()
+    {
+        IsCleared = true;
     }
 }
 

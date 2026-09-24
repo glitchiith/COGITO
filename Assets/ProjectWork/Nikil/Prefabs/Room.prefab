@@ -1599,7 +1599,7 @@ GameObject:
   - component: {fileID: 4060635644476619390}
   - component: {fileID: 8855499691117187922}
   m_Layer: 3
-  m_Name: room2(1) 1
+  m_Name: Room
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1668,6 +1668,15 @@ MonoBehaviour:
   southDoorBlock: {fileID: 103865204361650092}
   eastDoorBlock: {fileID: 7442945492394149534}
   westDoorBlock: {fileID: 3802280548915719949}
+  lockVisualRenderers:
+  - {fileID: 5401773052828457999}
+  - {fileID: 7866012685482706226}
+  - {fileID: 7138207863061256950}
+  - {fileID: 1851899674029327579}
+  - {fileID: 3571512601756240133}
+  lockedMaterial: {fileID: 2100000, guid: 96b2531cd9d101a069517c895d90a265, type: 2}
+  unlockedMaterial: {fileID: 2100000, guid: e35eb916731e0c121969c2eee75bc38e, type: 2}
+  materialTransitionDuration: 0.5
 --- !u!1 &2241655638535831290
 GameObject:
   m_ObjectHideFlags: 0
@@ -3888,7 +3897,7 @@ GameObject:
   - component: {fileID: 424156436824738744}
   - component: {fileID: 3893607482498217007}
   - component: {fileID: 6605645598654990570}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Plane.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}

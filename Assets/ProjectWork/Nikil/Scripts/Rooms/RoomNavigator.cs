@@ -8,6 +8,7 @@ public sealed class RoomNavigator : MonoBehaviour
     [SerializeField] private Room visibleRoom;
     [SerializeField] private Transform player;
 
+    private EnemySpawner enemySpawner;
     private Vector2Int currentGridPosition;
     private PlayerInput playerInput;
     private bool isTransitioning;
@@ -24,6 +25,8 @@ public sealed class RoomNavigator : MonoBehaviour
 
         if (visibleRoom == null)
             visibleRoom = FindFirstObjectByType<Room>();
+
+        enemySpawner = FindFirstObjectByType<EnemySpawner>();
 
         if (player == null)
         {
@@ -108,8 +111,27 @@ public sealed class RoomNavigator : MonoBehaviour
     private void ApplyRoom(GeneratedRoomData room)
     {
         currentGridPosition = room.GridPosition;
-        visibleRoom.SetDoorState(room.Doors, room.ConnectedDoors);
+        visibleRoom.SetDoorState(room.ConnectedDoors, room.ConnectedDoors, room.IsLocked);
         IsInitialized = true;
+
+        if (!room.IsLocked)
+            return;
+
+        if (enemySpawner != null
+            && enemySpawner.SpawnForRoom(room.GridPosition, () => ClearRoom(room)))
+        {
+            return;
+        }
+
+        ClearRoom(room);
+    }
+
+    private void ClearRoom(GeneratedRoomData room)
+    {
+        room.MarkCleared();
+
+        if (currentGridPosition == room.GridPosition)
+            visibleRoom.SetDoorState(room.ConnectedDoors, room.ConnectedDoors, false);
     }
 
     private void OnDisable()

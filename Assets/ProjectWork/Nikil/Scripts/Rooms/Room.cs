@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 #if UNITY_EDITOR
@@ -51,7 +52,19 @@ public class Room : MonoBehaviour
     [SerializeField] private Transform eastDoorBlock;
     [SerializeField] private Transform westDoorBlock;
 
+    [Header("Lock Visuals")]
+    [SerializeField] private Renderer[] lockVisualRenderers;
+    [SerializeField] private Material lockedMaterial;
+    [SerializeField] private Material unlockedMaterial;
+    [SerializeField, Min(0f)] private float materialTransitionDuration = 0.5f;
+
+    private Material transitionMaterial;
+    private Coroutine materialTransition;
+    private float materialBlend;
+    private bool isLocked = true;
+
     public RoomDoors UnlockedDoors => unlockedDoors;
+    public bool IsLocked => isLocked;
 
     #endregion
 
@@ -64,15 +77,28 @@ public class Room : MonoBehaviour
 
     public void SetDoorState(RoomDoors doors, RoomDoors unlocked)
     {
+        SetDoorState(doors, unlocked, false);
+    }
+
+    public void SetDoorState(RoomDoors doors, RoomDoors unlocked, bool locked)
+    {
+        bool lockStateChanged = isLocked != locked;
         roomDoors = doors;
-        unlockedDoors = unlocked & roomDoors;
+        unlockedDoors = locked ? RoomDoors.None : unlocked & roomDoors;
+        isLocked = locked;
         ApplyDoorConfiguration();
+
+        if (Application.isPlaying && lockStateChanged)
+            TransitionLockMaterials(locked);
     }
 
     public void ApplyDoorConfiguration()
     {
         if (!Application.isPlaying)
+        {
             unlockedDoors = roomDoors;
+            isLocked = false;
+        }
 
         SetDoorState(RoomDoors.North, northDoor, northDoorBlock);
         SetDoorState(RoomDoors.South, southDoor, southDoorBlock);
@@ -88,11 +114,31 @@ public class Room : MonoBehaviour
 
         if (doorReference != null)
         {
-            doorReference.gameObject.SetActive(isOpen);
+            doorReference.gameObject.SetActive(hasDoor);
+
+            Renderer doorRenderer = doorReference.GetComponent<Renderer>();
+            if (doorRenderer != null
+                && (lockVisualRenderers == null || Array.IndexOf(lockVisualRenderers, doorRenderer) < 0))
+            {
+                doorRenderer.enabled = isOpen;
+            }
 
             BoxCollider doorCollider = doorReference.GetComponent<BoxCollider>();
             if (doorCollider != null)
+            {
                 doorCollider.isTrigger = isOpen;
+                doorCollider.enabled = isOpen;
+            }
+
+            RoomDoorTrigger[] doorTriggers = doorReference.GetComponentsInChildren<RoomDoorTrigger>(true);
+            foreach (RoomDoorTrigger doorTrigger in doorTriggers)
+            {
+                doorTrigger.enabled = isOpen;
+
+                Collider triggerCollider = doorTrigger.GetComponent<Collider>();
+                if (triggerCollider != null)
+                    triggerCollider.enabled = isOpen;
+            }
         }
 
         if (doorBlockReference != null)
@@ -175,8 +221,120 @@ public class Room : MonoBehaviour
 
     private void Awake()
     {
-        unlockedDoors = roomDoors;
+        unlockedDoors = RoomDoors.None;
+        isLocked = true;
+        materialBlend = 0f;
         ApplyDoorConfiguration();
+        ApplyLockMaterial(lockedMaterial);
+    }
+
+    private void TransitionLockMaterials(bool locked)
+    {
+        Material targetMaterial = locked ? lockedMaterial : unlockedMaterial;
+        if (targetMaterial == null)
+            return;
+
+        if (materialTransition != null)
+            StopCoroutine(materialTransition);
+
+        if (materialTransitionDuration <= 0f
+            || lockedMaterial == null
+            || unlockedMaterial == null
+            || lockedMaterial.shader != unlockedMaterial.shader)
+        {
+            materialBlend = locked ? 0f : 1f;
+            ApplyLockMaterial(targetMaterial);
+            materialTransition = null;
+            return;
+        }
+
+        if (transitionMaterial == null)
+        {
+            transitionMaterial = new Material(unlockedMaterial)
+            {
+                hideFlags = HideFlags.HideAndDontSave
+            };
+
+            if (lockedMaterial.IsKeywordEnabled("_EMISSION")
+                || unlockedMaterial.IsKeywordEnabled("_EMISSION"))
+            {
+                transitionMaterial.EnableKeyword("_EMISSION");
+            }
+        }
+
+        UpdateTransitionMaterial(materialBlend);
+        ApplyLockMaterial(transitionMaterial);
+        materialTransition = StartCoroutine(AnimateLockMaterials(locked));
+    }
+
+    private IEnumerator AnimateLockMaterials(bool locked)
+    {
+        float elapsed = 0f;
+        float startBlend = materialBlend;
+        float targetBlend = locked ? 0f : 1f;
+        while (elapsed < materialTransitionDuration)
+        {
+            float progress = elapsed / materialTransitionDuration;
+            materialBlend = Mathf.Lerp(startBlend, targetBlend, progress);
+            UpdateTransitionMaterial(materialBlend);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        materialBlend = targetBlend;
+        UpdateTransitionMaterial(materialBlend);
+        ApplyLockMaterial(locked ? lockedMaterial : unlockedMaterial);
+        materialTransition = null;
+    }
+
+    private void UpdateTransitionMaterial(float blend)
+    {
+        transitionMaterial.Lerp(lockedMaterial, unlockedMaterial, blend);
+
+        if (!transitionMaterial.HasProperty("_EmissionColor"))
+            return;
+
+        Color lockedEmission = lockedMaterial.IsKeywordEnabled("_EMISSION")
+            ? lockedMaterial.GetColor("_EmissionColor")
+            : Color.black;
+        Color unlockedEmission = unlockedMaterial.IsKeywordEnabled("_EMISSION")
+            ? unlockedMaterial.GetColor("_EmissionColor")
+            : Color.black;
+
+        transitionMaterial.SetColor(
+            "_EmissionColor",
+            Color.Lerp(lockedEmission, unlockedEmission, blend));
+    }
+
+    private void ApplyLockMaterial(Material material)
+    {
+        if (material == null || lockVisualRenderers == null)
+            return;
+
+        foreach (Renderer renderer in lockVisualRenderers)
+        {
+            if (renderer == null)
+                continue;
+
+            Material[] materials = renderer.sharedMaterials;
+            if (materials.Length == 0)
+            {
+                renderer.sharedMaterial = material;
+                continue;
+            }
+
+            for (int i = 0; i < materials.Length; i++)
+                materials[i] = material;
+
+            renderer.sharedMaterials = materials;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (transitionMaterial != null)
+            Destroy(transitionMaterial);
     }
 
 #if UNITY_EDITOR

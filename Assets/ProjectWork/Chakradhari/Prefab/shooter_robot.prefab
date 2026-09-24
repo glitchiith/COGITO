@@ -239,6 +239,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   cleanTime: 3
+  laserParticleScript: {fileID: 7523787956862593830}
 --- !u!120 &942329203191750666
 LineRenderer:
   serializedVersion: 3

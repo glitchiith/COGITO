@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa3c119e1a6745eba7eef4f25341c891, type: 3}
+  m_Name: EnemyProfiles
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProfiles
+  profiles:
+  - prefab: {fileID: 8002841919755858226, guid: abcc46c92e83ec63387775d7c6b843e3, type: 3}
+    weight: 0
+    difficultyScore: 0
+    maxSpawnedPerRoom: 0
+  - prefab: {fileID: 1753331651615088988, guid: 50759bda84cfc52dc81feee2103a2464, type: 3}
+    weight: 0
+    difficultyScore: 0
+    maxSpawnedPerRoom: 0
+  - prefab: {fileID: 2315641353440118232, guid: 55e77ac96080e55448242c3c2f0482fe, type: 3}
+    weight: 0
+    difficultyScore: 0
+    maxSpawnedPerRoom: 0
+  - prefab: {fileID: 722693259017066162, guid: 8e66ffb5a1c908f31b8d13fd9d5aa3dc, type: 3}
+    weight: 0
+    difficultyScore: 0
+    maxSpawnedPerRoom: 0
+  - prefab: {fileID: 7045538073464994300, guid: a1ea2976cd06842f7a9434fd9f795511, type: 3}
+    weight: 0
+    difficultyScore: 0
+    maxSpawnedPerRoom: 0
