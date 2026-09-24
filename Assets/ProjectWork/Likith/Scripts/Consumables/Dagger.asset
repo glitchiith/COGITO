@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: Dagger
   m_EditorClassIdentifier: Assembly-CSharp::ThrowableData
   ThrowableName: Dagger
-  Icon: {fileID: 0}
-  Prefab: {fileID: 1783809949253345835, guid: 451e467cbc69212418502bd171b40b1a, type: 3}
+  Icon: {fileID: 21300000, guid: af8953effb0ecf64eaff65ea7390350e, type: 3}
+  Prefab: {fileID: 8301011746935068853, guid: 31070a986618cb1468cbf5d87dbabfc8, type: 3}
   InitialVelocity: 15
   Quantity: 1
   GravityMultiplier: 0
   MaxRange: 30
   IsArcThrow: 0
+  Cost: 40
+  ShopQuantity: 5
+  RotationOffset: {x: 0, y: -90, z: 0}

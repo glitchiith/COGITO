@@ -16,4 +16,5 @@ public class ThrowableData : ScriptableObject
     public bool IsArcThrow = true;             // true = grenade, false = dagger
     public int Cost = 40;       
     public int ShopQuantity = 5;    
+    public Vector3 RotationOffset;
 }

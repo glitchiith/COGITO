@@ -157,4 +157,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrenadePrefab
   Damage: 50
   ExplosionRadius: 5
-  FuseTime: 10
+  FuseTime: 1.5
+  explosionEffectPrefab: {fileID: 0}
