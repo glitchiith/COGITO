@@ -26,9 +26,9 @@ public class CameraScript : MonoBehaviour
     Vector3 camVelocity;
     float orthographicSizeVelocity = 0f;
     public bool isGameOver = false;
-    void Start()
+    public void SetupOffsets(Vector3 offset0)
     {
-        offsets[0] = transform.position - player.position;
+        offsets[0] = offset0;
         for (int i = 1; i < 4; i++)
         {
             offsets[i] = offsets[0];

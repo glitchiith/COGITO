@@ -19,6 +19,7 @@ public class Boss2Death: BaseBoss2State
         if (timer > bs.deathTime)
         {
             Object.Destroy(bs.gameObject);
+            ExitState(bs);
         }
         //bs.MoveBoss();
     }

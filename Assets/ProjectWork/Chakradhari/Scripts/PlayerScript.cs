@@ -1,6 +1,7 @@
 
 //using System.Numerics;
 
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
@@ -16,6 +17,7 @@ public class PlayerScript : MonoBehaviour
     public static PlayerScript ps;
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     public CameraScript cameraScript;
+    public Vector3 offset0;
     public BasePlayerState currentState;
     public BasePlayerState normalState = new NormalState();
     public BasePlayerState stallState = new StallState();
@@ -86,6 +88,7 @@ public class PlayerScript : MonoBehaviour
     public float minDogeInterval = 5f;
     [Header("death Settings")]
     public float deathDelay = 2f;
+    public static bool halted = false;
     void OnDrawGizmos()
     {
         Gizmos.DrawSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size);
@@ -104,6 +107,8 @@ public class PlayerScript : MonoBehaviour
     }
     void Start()
     {
+        offset0 = cameraScript.transform.position - transform.position;
+        cameraScript.SetupOffsets(offset0);
         resourceManager = GetComponent<ResourceManager>();
         shockSystem = GetComponent<ParticleSystem>();
         forwardDir = transform.forward;
@@ -119,6 +124,8 @@ public class PlayerScript : MonoBehaviour
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
         UpdateUI();
         currentState = normalState;
+        healthScript.enabled = true;
+        cameraScript.enabled  = true;
     }
     public void AssignNewReferences(RespawnScript rs)
     {
@@ -134,10 +141,6 @@ public class PlayerScript : MonoBehaviour
         {
             buffManager.OnActiveTemporaryBuffsChanged -= updateStats;
         }
-    }
-    public void applyRecoil(Vector3 vec, float force)
-    {
-
     }
     public void ChangeState(PlayerState ps)
     {
@@ -237,6 +240,8 @@ public class PlayerScript : MonoBehaviour
     public void GameOver()
     {
         ChangeState(PlayerState.death);
+        healthScript.enabled = false;
+        cameraScript.enabled  = false;
         Invoke(nameof(ShowGameOverUI), deathDelay);
     }
     void ShowGameOverUI()
@@ -254,6 +259,14 @@ public class PlayerScript : MonoBehaviour
         else
         {
             return Vector3.zero;
+        }
+    }
+    public static void haltPlayer()
+    {
+        if(ps != null)
+        {
+            ps.healthScript.enabled = false;
+            ps.cameraScript.enabled = false;
         }
     }
     // All player inputs from input system
@@ -301,7 +314,7 @@ public class PlayerScript : MonoBehaviour
     void OnMouseMove(InputValue inputValue)
     {
         Vector2 dir = inputValue.Get<Vector2>();
-        //Debug.Log(dir+ "("+ Screen.width +","+ Screen.height +")");
+        Debug.Log(dir+ "("+ Screen.width +","+ Screen.height +")");
         Ray ray = Camera.main.ScreenPointToRay(dir);
         //Debug.Log("CameHere");
         if (Physics.Raycast(

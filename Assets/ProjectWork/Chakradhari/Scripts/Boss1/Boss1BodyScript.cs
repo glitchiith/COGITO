@@ -6,7 +6,7 @@ public class Boss1BodyScript : MonoBehaviour
     public Boss1Script bs;
     public float triggerEnterDamage = 10f;
     public int triggerEnterPenalty = 5;
-    void OnTriggerExit(Collider other)
+    void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent(out HealthScript hs))
         {

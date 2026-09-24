@@ -1,8 +1,9 @@
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 [RequireComponent(typeof(LineRenderer))]
 [RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(EnemyHealthScript))]
 public class Boss1Script : MonoBehaviour, IEnemyHealth
 {
     public int deathPoints = 50;
@@ -28,7 +29,6 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public BaseBoss1State rollingState = new Boss1Rolling();
     public BaseBoss1State slamState = new Boss1Slam();
     public BaseBoss1State deathState = new Boss1Death();
-    public GameObject BossUI;
     //Chasing State
     [Header("Chasing State")]
     private NavMeshPath path;
@@ -71,6 +71,9 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public int slamPenalty = 5;
     [Header("Death State")]
     public float deathTime = 3f;
+    public int nextScene = 1;
+    public GameObject door;
+    public BoxCollider doorCollider;
 
     //public float delayToAppearSlam = 2f;
     void Awake()
@@ -83,14 +86,6 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
         speed = maxSpeed;
         path = new NavMeshPath();
         currentState.EnterState(this);
-    }
-    // void Start()
-    // {
-
-    // }
-    public void ShowBossUI(bool value)
-    {
-        BossUI.SetActive(value);
     }
     public void SetDestination(Vector3 position)
     {
@@ -225,12 +220,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
         ScoreManager.Instance.AddScore(deathPoints);
         ChangeState(deathState);
         Debug.Log("Killing the boss1");
-        Invoke(nameof(removeGameObject), deathTime);
-        LevelLoader.instance.LoadLevel(2);
+        door.SetActive(true);
+        doorCollider.isTrigger = true;
     }
-    void removeGameObject()
-    {
-        Destroy(gameObject);
-    }
-
 }
