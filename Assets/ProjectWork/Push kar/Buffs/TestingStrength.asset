@@ -17,7 +17,7 @@ MonoBehaviour:
   BuffType: 0
   Cost: 0
   Duration: 10
-  Icon: {fileID: 21300000, guid: 0ed84edfc02c3074b919d7313bcbf547, type: 3}
+  Icon: {fileID: 21300000, guid: 9a0deae21aa886b40950167c4f24ee2c, type: 3}
   Modifiers:
   - Stat: 1
     ModifierType: 0

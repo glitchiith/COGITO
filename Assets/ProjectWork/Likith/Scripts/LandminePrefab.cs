@@ -8,6 +8,7 @@ public class LandminePrefab : MonoBehaviour
 
     private bool isArmed = false;
     private Rigidbody rb;
+    public GameObject explosionEffectPrefab;
 
     void Start()
     {
@@ -54,6 +55,14 @@ public class LandminePrefab : MonoBehaviour
     private void Explode()
     {
         Debug.Log("[Landmine] Triggered! Exploding...");
+        if (explosionEffectPrefab != null)
+        {
+            GameObject explosion = Instantiate(
+                explosionEffectPrefab,
+                transform.position,
+                Quaternion.identity
+            );
+        }
 
         Collider[] hits = Physics.OverlapSphere(
             transform.position, 

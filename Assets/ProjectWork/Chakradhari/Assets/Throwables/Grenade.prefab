@@ -158,4 +158,4 @@ MonoBehaviour:
   Damage: 50
   ExplosionRadius: 5
   FuseTime: 1.5
-  explosionEffectPrefab: {fileID: 0}
+  explosionEffectPrefab: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
