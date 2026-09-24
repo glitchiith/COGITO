@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Room Map Debugger</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #10141a;
+            --panel: #181f28;
+            --panel-raised: #202a36;
+            --border: #303d4c;
+            --text: #edf2f7;
+            --muted: #96a5b5;
+            --accent: #61d5b0;
+            --boss: #ffb45e;
+            --danger: #f07878;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 10% 0%, #1d2b35 0, transparent 46%), var(--background);
+            color: var(--text);
+            font: 15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        button, input { font: inherit; }
+
+        .shell { max-width: 1500px; min-height: 100svh; margin: 0 auto; padding: 14px clamp(16px, 3vw, 42px) 18px; display: flex; flex-direction: column; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+        .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+        h1 { margin: 0; font-size: clamp(25px, 3vw, 36px); letter-spacing: -.04em; }
+        .subtitle { margin: 7px 0 0; color: var(--muted); }
+
+        .load-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border: 1px solid #62dfb9;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #0b1917;
+            cursor: pointer;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .load-button:hover { background: #84e7c9; }
+        .file-input { display: none; }
+
+        .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+        .stat, .panel { border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--panel) 94%, transparent); }
+        .stat { min-width: 0; padding: 8px 12px; }
+        .stat-label { color: var(--muted); font-size: 10px; }
+        .stat-value { margin-top: 2px; overflow: hidden; font-size: 20px; font-weight: 750; letter-spacing: -.03em; text-overflow: ellipsis; white-space: nowrap; }
+
+        .workspace { display: grid; flex: 1; min-height: 500px; grid-template-columns: minmax(0, 1.25fr) minmax(340px, .9fr); gap: 12px; align-items: stretch; }
+        .panel { display: flex; min-width: 0; min-height: 0; flex-direction: column; overflow: hidden; }
+        .panel-heading { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+        h2 { margin: 0; font-size: 15px; letter-spacing: .01em; }
+        .panel-note, .file-name { overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+        .map-wrap { position: relative; min-height: 0; flex: 1; overflow: auto; background-image: radial-gradient(#364453 1px, transparent 1px); background-size: 22px 22px; }
+        #map { display: block; width: 100%; height: 100%; min-width: 360px; }
+        .edge { stroke: #607386; stroke-width: 5; stroke-linecap: round; opacity: .72; }
+        .room-node { cursor: pointer; }
+        .room-node rect { fill: #253340; stroke: #698092; stroke-width: 2; transition: fill .15s, stroke .15s; }
+        .room-node:hover rect { fill: #304656; stroke: #b7d3df; }
+        .room-node.selected rect { fill: #16483f; stroke: var(--accent); stroke-width: 3; }
+        .room-node.boss rect { fill: #50391f; stroke: var(--boss); }
+        .room-node text { fill: var(--text); text-anchor: middle; pointer-events: none; }
+        .room-node .node-title { font-size: 12px; font-weight: 800; }
+        .room-node .node-count { fill: #b4c1cc; font-size: 10px; }
+        .empty-state { display: grid; height: 100%; min-height: 0; place-items: center; padding: 24px; color: var(--muted); text-align: center; }
+        .empty-state strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 7px; }
+
+        .detail-body { min-height: 0; flex: 1; overflow-y: auto; padding: 10px 13px 12px; }
+        .room-title-line { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+        .room-title-line h3 { margin: 0; font-size: 18px; letter-spacing: -.025em; }
+        .badge { display: inline-flex; padding: 3px 7px; border-radius: 999px; background: #293846; color: #c3d2df; font-size: 10px; font-weight: 750; }
+        .badge.boss { background: #4b351e; color: #ffd096; }
+        .badge.cleared { background: #183f37; color: #86e7c8; }
+        .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+        .fact { min-width: 0; padding: 6px 8px; border-radius: 8px; background: var(--panel-raised); }
+        .fact-label { overflow: hidden; color: var(--muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+        .fact-value { margin-top: 2px; overflow: hidden; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+        .section-label { margin: 9px 0 5px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip { padding: 5px 8px; border: 1px solid var(--border); border-radius: 7px; color: #cbd6df; font-size: 12px; }
+        .room-plan { margin: 7px 0; border: 1px solid var(--border); border-radius: 10px; background: #141b23; overflow: hidden; }
+        .room-plan-head { display: flex; justify-content: space-between; padding: 6px 9px 0; color: #cbd6df; font-size: 10px; }
+        .room-plan-head span { color: var(--muted); }
+        #room-plan { display: block; width: 100%; height: 178px; }
+        .plan-boundary { fill: #17212a; stroke: #65788b; stroke-width: 1.5; }
+        .plan-grid { stroke: #2c3946; stroke-width: 1; }
+        .plan-axis { stroke: #607386; stroke-width: 1.4; }
+        .plan-label { fill: #91a1b1; font-size: 8px; }
+        .enemy-marker { stroke: #0d171b; stroke-width: 1.5; }
+        .enemy-marker-label { fill: #0b1518; font-size: 8px; font-weight: 900; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+        .budget-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 7px 0; }
+        .budget-stat { min-width: 0; padding: 6px 8px; border-radius: 8px; background: var(--panel-raised); }
+        .budget-label { color: var(--muted); font-size: 9px; }
+        .budget-value { margin-top: 2px; font-size: 13px; font-weight: 750; }
+        .event-stats { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+        .event-chip { padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px; color: #b8c6d2; font-size: 9px; }
+        .enemy-list { display: grid; gap: 4px; }
+        .enemy { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 7px; align-items: center; padding: 5px 7px; border: 1px solid var(--border); border-radius: 8px; background: #1c2530; }
+        .enemy-number { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: #61d5b0; color: #0b1917; font-size: 9px; font-weight: 900; }
+        .enemy-content { min-width: 0; }
+        .enemy-top { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 750; }
+        .enemy-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .enemy-score { flex: 0 0 auto; color: #b7e8d9; font-size: 9px; font-weight: 700; }
+        .enemy-meta { overflow: hidden; margin-top: 2px; color: var(--muted); font: 9px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+        .empty-enemies { padding: 8px; border: 1px dashed var(--border); border-radius: 8px; color: var(--muted); font-size: 11px; }
+        .extra-details { margin-top: 8px; color: var(--muted); font-size: 11px; }
+        .extra-details summary { cursor: pointer; color: #cbd6df; }
+        .extra-content { padding-top: 4px; }
+        .extra-content .section-label { margin-top: 7px; }
+        .status { min-height: 14px; margin-top: 4px; color: var(--danger); font-size: 10px; }
+        .legend { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 12px; padding: 8px 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 10px; }
+        .legend-dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: -1px; }
+        .legend-dot.boss { background: var(--boss); }
+
+        @media (max-width: 850px) {
+            header { align-items: flex-start; flex-direction: column; }
+            .workspace { grid-template-columns: 1fr; }
+            .workspace { flex: none; min-height: 0; }
+            .panel { min-height: 440px; }
+            .map-wrap { min-height: 380px; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stat:last-child { grid-column: span 2; }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <header>
+            <div>
+                <p class="eyebrow">Nikil · room generation debug</p>
+                <h1>Room Map Dashboard</h1>
+                <p class="subtitle">Inspect generated connections, room metadata, enemy plans, and local spawn positions.</p>
+            </div>
+            <button class="load-button" id="open-file" type="button">Load room-map.json</button>
+            <input class="file-input" id="file-input" type="file" accept=".json,application/json">
+        </header>
+
+        <section class="stats" aria-label="Map summary">
+            <div class="stat"><div class="stat-label">Rooms</div><div class="stat-value" id="room-count">—</div></div>
+            <div class="stat"><div class="stat-label">Planned enemies</div><div class="stat-value" id="enemy-count">—</div></div>
+            <div class="stat"><div class="stat-label">Boss rooms</div><div class="stat-value" id="boss-count">—</div></div>
+            <div class="stat"><div class="stat-label">Difficulty / budget</div><div class="stat-value" id="difficulty-total">—</div></div>
+            <div class="stat"><div class="stat-label">Branch chance</div><div class="stat-value" id="branch-chance">—</div></div>
+        </section>
+
+        <section class="workspace">
+            <article class="panel">
+                <div class="panel-heading">
+                    <h2>Generated layout</h2>
+                    <span class="file-name" id="file-name">No JSON loaded</span>
+                </div>
+                <div class="map-wrap" id="map-wrap">
+                    <div class="empty-state" id="map-empty"><div><strong>Choose a generated map</strong>Start RoomGen in Unity, then load <code>Scripts/Debug/room-map.json</code>.</div></div>
+                    <svg id="map" role="img" aria-label="Generated room map" hidden></svg>
+                </div>
+                <div class="legend"><span><i class="legend-dot"></i>Room</span><span><i class="legend-dot boss"></i>Boss room</span><span>Numbers under nodes show planned enemy count</span></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <h2>Room inspection</h2>
+                    <span class="panel-note" id="room-selection">Select a room</span>
+                </div>
+                <div class="detail-body" id="details">
+                    <div class="empty-state" style="min-height:280px">Load a map and select a node to inspect its data.</div>
+                </div>
+            </article>
+        </section>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+    </main>
+
+    <script>
+        const fileInput = document.getElementById("file-input");
+        document.getElementById("open-file").addEventListener("click", () => fileInput.click());
+        const svg = document.getElementById("map");
+        const mapEmpty = document.getElementById("map-empty");
+        const status = document.getElementById("status");
+        const detailBody = document.getElementById("details");
+        let rooms = [];
+        let selectedRoom = null;
+        let mapData = null;
+
+        const directions = {
+            North: { x: 0, y: 1 },
+            South: { x: 0, y: -1 },
+            East: { x: 1, y: 0 },
+            West: { x: -1, y: 0 }
+        };
+
+        fileInput.addEventListener("change", async () => {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+
+            try {
+                const mapFile = JSON.parse(await file.text());
+                if (!mapFile || !Array.isArray(mapFile.rooms)) throw new Error("The JSON must contain a rooms array.");
+                mapData = mapFile;
+                rooms = mapFile.rooms;
+                selectedRoom = rooms.find(room => room.x === 0 && room.y === 0) || rooms[0] || null;
+                const generatedAt = mapFile.generatedAtUtc ? new Date(mapFile.generatedAtUtc).toLocaleString() : "time unknown";
+                document.getElementById("file-name").textContent = `${file.name} · ${generatedAt}`;
+                document.getElementById("room-count").textContent = String(rooms.length);
+                document.getElementById("enemy-count").textContent = String(rooms.reduce((sum, room) => sum + (room.enemies || []).length, 0));
+                document.getElementById("boss-count").textContent = String(rooms.filter(room => room.isBossRoom).length);
+                document.getElementById("difficulty-total").textContent = `${formatNumber(mapFile.totalDifficulty)} / ${formatNumber(mapFile.totalDifficultyBudget)}`;
+                document.getElementById("branch-chance").textContent = formatPercent(mapFile.branchChance);
+                status.textContent = "";
+                renderMap();
+                renderDetails();
+            } catch (error) {
+                status.textContent = `Could not load map: ${error.message}`;
+            }
+        });
+
+        function renderMap() {
+            svg.replaceChildren();
+            if (rooms.length === 0) {
+                svg.hidden = true;
+                mapEmpty.hidden = false;
+                mapEmpty.querySelector("strong").textContent = "The map has no rooms";
+                return;
+            }
+
+            mapEmpty.hidden = true;
+            svg.hidden = false;
+            const xValues = rooms.map(room => room.x);
+            const yValues = rooms.map(room => room.y);
+            const minX = Math.min(...xValues), maxX = Math.max(...xValues);
+            const minY = Math.min(...yValues), maxY = Math.max(...yValues);
+            const spacing = 112;
+            const margin = 70;
+            const width = Math.max(260, (maxX - minX) * spacing + margin * 2);
+            const height = Math.max(260, (maxY - minY) * spacing + margin * 2);
+            const positions = new Map();
+            const roomByPosition = new Map(rooms.map(room => [`${room.x},${room.y}`, room]));
+            for (const room of rooms) positions.set(`${room.x},${room.y}`, {
+                x: margin + (room.x - minX) * spacing,
+                y: height - margin - (room.y - minY) * spacing
+            });
+            svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+            svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+            const edgeGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            const drawnEdges = new Set();
+            for (const room of rooms) {
+                const from = positions.get(`${room.x},${room.y}`);
+                for (const door of room.connectedDoors || []) {
+                    const offset = directions[door];
+                    if (!offset) continue;
+                    const targetKey = `${room.x + offset.x},${room.y + offset.y}`;
+                    const target = positions.get(targetKey);
+                    if (!target || !roomByPosition.has(targetKey)) continue;
+                    const edgeKey = [`${room.x},${room.y}`, targetKey].sort().join("|");
+                    if (drawnEdges.has(edgeKey)) continue;
+                    drawnEdges.add(edgeKey);
+                    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                    line.setAttribute("x1", String(from.x)); line.setAttribute("y1", String(from.y));
+                    line.setAttribute("x2", String(target.x)); line.setAttribute("y2", String(target.y));
+                    line.setAttribute("class", "edge");
+                    edgeGroup.append(line);
+                }
+            }
+            svg.append(edgeGroup);
+
+            for (const room of rooms) {
+                const point = positions.get(`${room.x},${room.y}`);
+                const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                group.setAttribute("transform", `translate(${point.x} ${point.y})`);
+                group.setAttribute("class", `room-node${room.isBossRoom ? " boss" : ""}${room === selectedRoom ? " selected" : ""}`);
+                group.setAttribute("tabindex", "0");
+                group.setAttribute("role", "button");
+                group.setAttribute("aria-label", `${room.roomType || "Room"} at ${room.x}, ${room.y}`);
+
+                const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                rect.setAttribute("x", "-36"); rect.setAttribute("y", "-27");
+                rect.setAttribute("width", "72"); rect.setAttribute("height", "54");
+                rect.setAttribute("rx", "12");
+                const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                title.setAttribute("class", "node-title"); title.setAttribute("y", "-3");
+                title.textContent = room.isBossRoom ? "BOSS" : (room.roomType || "ROOM");
+                const count = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                count.setAttribute("class", "node-count"); count.setAttribute("y", "15");
+                const enemies = room.enemies || [];
+                count.textContent = `${enemies.length} ${enemies.length === 1 ? "enemy" : "enemies"}`;
+                group.append(rect, title, count);
+
+                const select = () => {
+                    selectedRoom = room;
+                    renderMap();
+                    renderDetails();
+                };
+                group.addEventListener("click", select);
+                group.addEventListener("keydown", event => {
+                    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); }
+                });
+                svg.append(group);
+            }
+        }
+
+        function renderDetails() {
+            detailBody.replaceChildren();
+            if (!selectedRoom) {
+                detailBody.textContent = "No room selected.";
+                document.getElementById("room-selection").textContent = "Select a room";
+                return;
+            }
+
+            const room = selectedRoom;
+            const enemies = room.enemies || [];
+            document.getElementById("room-selection").textContent = `Grid ${room.x}, ${room.y}`;
+            const titleLine = document.createElement("div"); titleLine.className = "room-title-line";
+            const title = document.createElement("h3"); title.textContent = room.isBossRoom ? "Boss room" : (room.roomType || "Room");
+            const badge = document.createElement("span");
+            badge.className = `badge${room.isBossRoom ? " boss" : room.isCleared ? " cleared" : ""}`;
+            badge.textContent = room.isBossRoom ? "BOSS" : room.isCleared ? "CLEARED" : room.isLocked ? "LOCKED" : "OPEN";
+            titleLine.append(title, badge); detailBody.append(titleLine);
+
+            const facts = document.createElement("div"); facts.className = "facts";
+            for (const [label, value] of [["Grid", `(${room.x}, ${room.y})`], ["Depth", room.depth], ["Branch", room.branchDepth], ["Enemies", enemies.length]]) {
+                const fact = document.createElement("div"); fact.className = "fact";
+                const factLabel = document.createElement("div"); factLabel.className = "fact-label"; factLabel.textContent = label;
+                const factValue = document.createElement("div"); factValue.className = "fact-value"; factValue.textContent = String(value);
+                fact.append(factLabel, factValue); facts.append(fact);
+            }
+            detailBody.append(facts);
+
+            detailBody.append(renderRoomPlan(room));
+
+            const budgetGrid = document.createElement("div"); budgetGrid.className = "budget-grid";
+            appendBudgetStat(budgetGrid, "Budget", room.hasDifficultyBudget ? formatNumber(room.difficultyBudget) : "Fixed");
+            appendBudgetStat(budgetGrid, "Used", formatNumber(room.plannedDifficulty));
+            appendBudgetStat(budgetGrid, "Remaining", room.hasDifficultyBudget ? formatNumber(room.remainingDifficultyBudget) : "—");
+            detailBody.append(budgetGrid);
+
+            const eventStats = document.createElement("div"); eventStats.className = "event-stats";
+            appendEventStat(eventStats, "Branch", formatPercent(mapData ? mapData.branchChance : 0));
+            appendEventStat(eventStats, `Terminate @ depth ${room.depth}`, formatPercent(room.terminationChance));
+            appendEventStat(eventStats, "Layout weight", formatNumber(room.layoutWeight));
+            detailBody.append(eventStats);
+
+            const enemyLabel = document.createElement("div"); enemyLabel.className = "section-label"; enemyLabel.textContent = "Enemy picks · chance, difficulty, position";
+            detailBody.append(enemyLabel);
+            const enemyList = document.createElement("div"); enemyList.className = "enemy-list";
+            if (enemies.length === 0) {
+                const empty = document.createElement("div"); empty.className = "empty-enemies"; empty.textContent = "No enemies planned for this room.";
+                enemyList.append(empty);
+            } else {
+                for (const [index, enemy] of enemies.entries()) {
+                    const card = document.createElement("div"); card.className = "enemy";
+                    const number = document.createElement("span"); number.className = "enemy-number"; number.textContent = `E${index + 1}`;
+                    const content = document.createElement("div"); content.className = "enemy-content";
+                    const top = document.createElement("div"); top.className = "enemy-top";
+                    const name = document.createElement("span"); name.className = "enemy-name"; name.textContent = enemy.name || `Enemy ${index + 1}`;
+                    const score = document.createElement("span"); score.className = "enemy-score";
+                    score.textContent = `${enemy.isFixedProfileSelection ? "100% fixed" : formatPercent(enemy.selectionProbability)} · D ${formatNumber(enemy.difficultyScore)}`;
+                    score.title = enemy.isFixedProfileSelection ? "Boss profile is fixed" : "Weighted selection chance for this pick";
+                    top.append(name, score);
+                    const position = enemy.localPosition || {};
+                    const meta = document.createElement("div"); meta.className = "enemy-meta";
+                    meta.textContent = `W ${formatNumber(enemy.profileWeight)} · budget before ${enemy.isFixedProfileSelection ? "—" : formatNumber(enemy.budgetBeforeSelection)} · X ${formatNumber(position.x)} Y ${formatNumber(position.y)} Z ${formatNumber(position.z)}`;
+                    content.append(top, meta);
+                    card.append(number, content); enemyList.append(card);
+                }
+            }
+            detailBody.append(enemyList);
+
+            const extraDetails = document.createElement("details"); extraDetails.className = "extra-details";
+            const summary = document.createElement("summary"); summary.textContent = "More room data";
+            const extraContent = document.createElement("div"); extraContent.className = "extra-content";
+            appendDoorSection(extraContent, "Doors", room.doors);
+            appendDoorSection(extraContent, "Connected", room.connectedDoors);
+            appendDoorSection(extraContent, "Terminated", room.terminatedDoors);
+            const state = document.createElement("div"); state.textContent = `Cleared: ${Boolean(room.isCleared)} · Locked: ${Boolean(room.isLocked)}`;
+            extraContent.append(state);
+            extraDetails.append(summary, extraContent);
+            detailBody.append(extraDetails);
+        }
+
+        function renderRoomPlan(room) {
+            const plan = document.createElement("section"); plan.className = "room-plan";
+            const heading = document.createElement("div"); heading.className = "room-plan-head";
+            const label = document.createElement("strong"); label.textContent = "Room-local positions";
+            const axes = document.createElement("span"); axes.textContent = "X/Z · center at 0";
+            heading.append(label, axes); plan.append(heading);
+
+            const svgPlan = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svgPlan.setAttribute("id", "room-plan");
+            svgPlan.setAttribute("viewBox", "0 0 300 212");
+            svgPlan.setAttribute("role", "img");
+            svgPlan.setAttribute("aria-label", `Enemy positions in room ${room.x}, ${room.y}`);
+
+            const enemies = room.enemies || [];
+            const maxPosition = enemies.reduce((maximum, enemy) => {
+                const position = enemy.localPosition || {};
+                return Math.max(maximum, Math.abs(toFiniteNumber(position.x)), Math.abs(toFiniteNumber(position.z)));
+            }, 0);
+            const range = Math.max(10, Math.ceil(maxPosition * 1.2 / 10) * 10);
+            const plot = { x: 60, y: 16, size: 180 };
+            const centerX = plot.x + plot.size / 2;
+            const centerY = plot.y + plot.size / 2;
+
+            const boundary = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            boundary.setAttribute("x", String(plot.x)); boundary.setAttribute("y", String(plot.y));
+            boundary.setAttribute("width", String(plot.size)); boundary.setAttribute("height", String(plot.size));
+            boundary.setAttribute("class", "plan-boundary"); svgPlan.append(boundary);
+            for (let index = 1; index < 4; index++) {
+                const offset = plot.size * index / 4;
+                const vertical = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                vertical.setAttribute("x1", String(plot.x + offset)); vertical.setAttribute("x2", String(plot.x + offset));
+                vertical.setAttribute("y1", String(plot.y)); vertical.setAttribute("y2", String(plot.y + plot.size));
+                vertical.setAttribute("class", index === 2 ? "plan-axis" : "plan-grid"); svgPlan.append(vertical);
+                const horizontal = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                horizontal.setAttribute("x1", String(plot.x)); horizontal.setAttribute("x2", String(plot.x + plot.size));
+                horizontal.setAttribute("y1", String(plot.y + offset)); horizontal.setAttribute("y2", String(plot.y + offset));
+                horizontal.setAttribute("class", index === 2 ? "plan-axis" : "plan-grid"); svgPlan.append(horizontal);
+            }
+            appendPlanLabel(svgPlan, "Z+", centerX, 11, "middle");
+            appendPlanLabel(svgPlan, "X+", plot.x + plot.size + 7, centerY + 3, "start");
+            appendPlanLabel(svgPlan, `±${range} units`, centerX, plot.y + plot.size + 12, "middle");
+
+            if (enemies.length === 0) {
+                appendPlanLabel(svgPlan, "No planned enemies", centerX, centerY + 3, "middle");
+            } else {
+                const colors = ["#61d5b0", "#8bc7ff", "#ffc477", "#d4a7ff", "#ff8d9a"];
+                enemies.forEach((enemy, index) => {
+                    const position = enemy.localPosition || {};
+                    const localX = toFiniteNumber(position.x);
+                    const localZ = toFiniteNumber(position.z);
+                    const half = plot.size / 2;
+                    const markerX = centerX + Math.max(-1, Math.min(1, localX / range)) * half;
+                    const markerY = centerY - Math.max(-1, Math.min(1, localZ / range)) * half;
+                    const marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    marker.setAttribute("cx", String(markerX)); marker.setAttribute("cy", String(markerY));
+                    marker.setAttribute("r", "10"); marker.setAttribute("fill", colors[index % colors.length]);
+                    marker.setAttribute("class", "enemy-marker");
+                    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+                    title.textContent = `${enemy.name || `Enemy ${index + 1}`} · X ${formatNumber(localX)} · Z ${formatNumber(localZ)}`;
+                    marker.append(title); svgPlan.append(marker);
+                    const markerLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    markerLabel.setAttribute("x", String(markerX)); markerLabel.setAttribute("y", String(markerY));
+                    markerLabel.setAttribute("class", "enemy-marker-label"); markerLabel.textContent = `E${index + 1}`;
+                    svgPlan.append(markerLabel);
+                });
+            }
+            plan.append(svgPlan);
+            return plan;
+        }
+
+        function appendPlanLabel(parent, value, x, y, anchor) {
+            const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            label.setAttribute("x", String(x)); label.setAttribute("y", String(y));
+            label.setAttribute("text-anchor", anchor); label.setAttribute("class", "plan-label");
+            label.textContent = value; parent.append(label);
+        }
+
+        function appendBudgetStat(parent, label, value) {
+            const stat = document.createElement("div"); stat.className = "budget-stat";
+            const statLabel = document.createElement("div"); statLabel.className = "budget-label"; statLabel.textContent = label;
+            const statValue = document.createElement("div"); statValue.className = "budget-value"; statValue.textContent = value;
+            stat.append(statLabel, statValue); parent.append(stat);
+        }
+
+        function appendEventStat(parent, label, value) {
+            const stat = document.createElement("span"); stat.className = "event-chip";
+            stat.textContent = `${label} ${value}`; parent.append(stat);
+        }
+
+        function appendDoorSection(parent, label, doors) {
+            const sectionLabel = document.createElement("div"); sectionLabel.className = "section-label"; sectionLabel.textContent = label;
+            const chips = document.createElement("div"); chips.className = "chips";
+            for (const door of doors || []) {
+                const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = door; chips.append(chip);
+            }
+            if (!chips.childElementCount) {
+                const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = "None"; chips.append(chip);
+            }
+            parent.append(sectionLabel, chips);
+        }
+
+        function formatNumber(value) {
+            const number = Number(value);
+            return Number.isFinite(number) ? number.toFixed(2) : "—";
+        }
+
+        function formatPercent(value) {
+            const number = Number(value);
+            return Number.isFinite(number) ? `${(number * 100).toFixed(1)}%` : "—";
+        }
+
+        function toFiniteNumber(value) {
+            const number = Number(value);
+            return Number.isFinite(number) ? number : 0;
+        }
+    </script>
+</body>
+</html>

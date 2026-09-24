@@ -10,12 +10,21 @@ public sealed class EnemySpawner : MonoBehaviour
     [SerializeField, Min(0f)] private float groundRaycastHeight = 20f;
     [SerializeField, Min(0f)] private float groundRaycastDistance = 100f;
     [SerializeField] private LayerMask groundRaycastLayers = ~0;
-    [SerializeField] private AnimationCurve roomBudgetByBranchDepth;
+    [SerializeField] private AnimationCurve roomBudgetByDepth;
 
     private EnemyProfile profile;
     private readonly List<GameObject> trackedEnemies = new List<GameObject>();
     private Action encounterCleared;
     private Vector2Int trackedRoom;
+
+    #region Debug Room Plans
+#if UNITY_EDITOR
+    private readonly Dictionary<Vector2Int, List<RoomMapDebugEnemyPlan>> debugRoomPlans =
+        new Dictionary<Vector2Int, List<RoomMapDebugEnemyPlan>>();
+
+    public IReadOnlyDictionary<Vector2Int, List<RoomMapDebugEnemyPlan>> DebugRoomPlans => debugRoomPlans;
+#endif
+    #endregion
 
     private void Awake()
     {
@@ -55,27 +64,27 @@ public sealed class EnemySpawner : MonoBehaviour
         return true;
     }
 
-    public bool SpawnBudgetedForRoom(Vector2Int roomPosition, int branchDepth, Action onEncounterCleared)
+    public bool SpawnBudgetedForRoom(Vector2Int roomPosition, int roomDepth, Action onEncounterCleared)
     {
         if (trackedEnemies.Count > 0)
             return trackedRoom == roomPosition;
 
         if (enemyProfiles == null
             || enemyProfiles.profiles == null
-            || roomBudgetByBranchDepth == null
-            || roomBudgetByBranchDepth.length == 0)
+            || roomBudgetByDepth == null
+            || roomBudgetByDepth.length == 0)
         {
             return false;
         }
 
-        float remainingBudget = roomBudgetByBranchDepth.Evaluate(branchDepth);
+        float remainingBudget = roomBudgetByDepth.Evaluate(roomDepth);
         if (float.IsNaN(remainingBudget) || float.IsInfinity(remainingBudget) || remainingBudget <= 0f)
             return false;
 
         int[] roomSpawnCounts = new int[enemyProfiles.profiles.Count];
         List<GameObject> spawnedEnemies = new List<GameObject>();
 
-        while (TryChooseProfile(remainingBudget, roomSpawnCounts, out int profileIndex))
+        while (TryChooseProfile(remainingBudget, roomSpawnCounts, out int profileIndex, out _))
         {
             if (!TryGetGroundSpawnPoint(out Vector3 spawnPosition, out Quaternion spawnRotation))
                 break;
@@ -98,9 +107,14 @@ public sealed class EnemySpawner : MonoBehaviour
         return true;
     }
 
-    private bool TryChooseProfile(float remainingBudget, int[] roomSpawnCounts, out int profileIndex)
+    private bool TryChooseProfile(
+        float remainingBudget,
+        int[] roomSpawnCounts,
+        out int profileIndex,
+        out float selectionProbability)
     {
         profileIndex = -1;
+        selectionProbability = 0f;
         if (enemyProfiles == null
             || enemyProfiles.profiles == null
             || roomSpawnCounts == null
@@ -136,11 +150,14 @@ public sealed class EnemySpawner : MonoBehaviour
             if (selection <= 0d)
             {
                 profileIndex = index;
+                selectionProbability = (float)(enemyProfiles.profiles[index].weight / totalWeight);
                 return true;
             }
         }
 
         profileIndex = lastCandidateIndex;
+        selectionProbability = (float)(
+            enemyProfiles.profiles[lastCandidateIndex].weight / totalWeight);
         return true;
     }
 
@@ -182,6 +199,127 @@ public sealed class EnemySpawner : MonoBehaviour
         trackedRoom = roomPosition;
         encounterCleared = onCleared;
     }
+
+    #region Debug Room Plan Generation
+#if UNITY_EDITOR
+    public void PrepareDebugRoomPlans(IReadOnlyDictionary<Vector2Int, GeneratedRoomData> rooms)
+    {
+        debugRoomPlans.Clear();
+        if (rooms == null)
+            return;
+
+        foreach (GeneratedRoomData room in rooms.Values)
+        {
+            List<RoomMapDebugEnemyPlan> roomPlans = new List<RoomMapDebugEnemyPlan>();
+
+            if (room.IsBossRoom)
+            {
+                if (profile != null
+                    && TryGetGroundSpawnPoint(out Vector3 bossPosition, out Quaternion bossRotation))
+                {
+                    roomPlans.Add(CreateDebugPlan(
+                        profile,
+                        bossPosition,
+                        bossRotation,
+                        1f,
+                        0f,
+                        true));
+                }
+            }
+            else if (enemyProfiles != null
+                && enemyProfiles.profiles != null
+                && roomBudgetByDepth != null
+                && roomBudgetByDepth.length > 0)
+            {
+                float remainingBudget = GetDebugRoomBudget(room.Depth);
+                int[] roomSpawnCounts = new int[enemyProfiles.profiles.Count];
+
+                while (IsFinitePositive(remainingBudget)
+                    && TryChooseProfile(
+                        remainingBudget,
+                        roomSpawnCounts,
+                        out int profileIndex,
+                        out float selectionProbability))
+                {
+                    if (!TryGetGroundSpawnPoint(out Vector3 spawnPosition, out Quaternion spawnRotation))
+                        break;
+
+                    EnemyProfile selectedProfile = enemyProfiles.profiles[profileIndex];
+                    roomPlans.Add(CreateDebugPlan(
+                        selectedProfile,
+                        spawnPosition,
+                        spawnRotation,
+                        selectionProbability,
+                        remainingBudget,
+                        false));
+                    roomSpawnCounts[profileIndex]++;
+                    remainingBudget -= selectedProfile.difficultyScore;
+                }
+            }
+
+            debugRoomPlans[room.GridPosition] = roomPlans;
+        }
+    }
+
+    public bool SpawnDebugPlannedRoom(Vector2Int roomPosition, Action onEncounterCleared)
+    {
+        if (trackedEnemies.Count > 0)
+            return trackedRoom == roomPosition;
+
+        if (!debugRoomPlans.TryGetValue(roomPosition, out List<RoomMapDebugEnemyPlan> roomPlans))
+            return false;
+
+        List<GameObject> spawnedEnemies = new List<GameObject>();
+        foreach (RoomMapDebugEnemyPlan plan in roomPlans)
+        {
+            if (plan.Prefab == null)
+                continue;
+
+            GameObject spawnedEnemy = Instantiate(
+                plan.Prefab,
+                transform.TransformPoint(plan.LocalPosition),
+                transform.rotation * plan.LocalRotation);
+            if (spawnedEnemy != null)
+                spawnedEnemies.Add(spawnedEnemy);
+        }
+
+        if (spawnedEnemies.Count == 0)
+            return false;
+
+        trackedEnemies.AddRange(spawnedEnemies);
+        BeginTracking(roomPosition, onEncounterCleared);
+        return true;
+    }
+
+    public float GetDebugRoomBudget(int roomDepth)
+    {
+        if (roomBudgetByDepth == null || roomBudgetByDepth.length == 0)
+            return 0f;
+
+        float budget = roomBudgetByDepth.Evaluate(roomDepth);
+        return IsFinitePositive(budget) ? budget : 0f;
+    }
+
+    private RoomMapDebugEnemyPlan CreateDebugPlan(
+        EnemyProfile selectedProfile,
+        Vector3 spawnPosition,
+        Quaternion spawnRotation,
+        float selectionProbability,
+        float budgetBeforeSelection,
+        bool isFixedProfileSelection)
+    {
+        return new RoomMapDebugEnemyPlan(
+            selectedProfile.prefab,
+            selectedProfile.difficultyScore,
+            selectedProfile.weight,
+            selectionProbability,
+            budgetBeforeSelection,
+            isFixedProfileSelection,
+            transform.InverseTransformPoint(spawnPosition),
+            Quaternion.Inverse(transform.rotation) * spawnRotation);
+    }
+#endif
+    #endregion
 
     private bool TryGetGroundSpawnPoint(out Vector3 spawnPosition, out Quaternion spawnRotation)
     {

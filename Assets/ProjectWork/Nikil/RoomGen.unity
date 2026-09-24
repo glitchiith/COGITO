@@ -1894,7 +1894,7 @@ MonoBehaviour:
   groundRaycastLayers:
     serializedVersion: 2
     m_Bits: 8
-  roomBudgetByBranchDepth:
+  roomBudgetByDepth:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3

@@ -3,10 +3,11 @@
 ## Goal
 
 Spawn a procedural group of regular enemies in each uncleared non-boss room.
-The room's budget grows with depth within its branch. Enemy profile weights
-choose which enemies spend that budget, while per-profile cost and room caps
-constrain the group. Connected doors stay locked until the group is defeated,
-and cleared rooms stay clear when revisited.
+The room's budget grows with generated route depth. Side branches inherit the
+difficulty progression of the route they leave. Enemy profile weights choose
+which enemies spend that budget, while per-profile cost and room caps constrain
+the group. Connected doors stay locked until the group is defeated, and cleared
+rooms stay clear when revisited.
 
 The prototype uses the six current enemy types: CatBot, Shooterbot, Drone,
 Drone2, Turret, and Spider. Spider is part of the same weighted profile pool.
@@ -16,7 +17,7 @@ Drone2, Turret, and Spider. Spider is part of the same weighted profile pool.
 - Use one `EnemyProfiles` asset containing one profile per enemy type.
 - Use the existing `difficultyScore` as that profile's budget cost; do not add
   a second cost field.
-- Expose an `AnimationCurve` on `EnemySpawner` to convert branch depth to room
+- Expose an `AnimationCurve` on `EnemySpawner` to convert room depth to room
   budget points.
 - Repeatedly select eligible profiles by relative weight until no more fit the
   remaining budget or their per-room caps are reached.
@@ -41,23 +42,23 @@ Drone2, Turret, and Spider. Spider is part of the same weighted profile pool.
 ## Architecture
 
 `RoomGenerator` owns global and branch-local room depths. `RoomNavigator` owns
-the active logical room and its door state. `EnemySpawner` receives the branch
+the active logical room and its door state. `EnemySpawner` receives global room
 depth, creates one group, and reports when that group has been removed.
 
 ```text
 RoomGenerator
     -> GeneratedRoomData { GridPosition, Depth, BranchDepth, IsCleared }
     -> RoomNavigator locks connected doors
-    -> EnemySpawner.EnterRoom(BranchDepth)
+    -> EnemySpawner.EnterRoom(Depth)
     -> EnemySpawner reports encounter cleared
     -> RoomNavigator marks the room cleared and unlocks its doors
 ```
 
 The spawner does not need to query `RoomGenerator`; the navigator passes the
-branch depth and uses the existing `GeneratedRoomData.IsCleared` state to
-prevent respawns.
+room's generated depth and uses the existing `GeneratedRoomData.IsCleared`
+state to prevent respawns.
 
-## Data and branch depth
+## Data and route depth
 
 Each profile supplies a prefab, selection weight, budget cost (`difficultyScore`),
 and `maxSpawnedPerRoom`. A zero weight disables a profile. A profile with no
@@ -65,33 +66,24 @@ remaining cap or a cost greater than the remaining room budget is not eligible.
 Each configured enemy type appears once in the profile list; duplicate prefab
 entries would unintentionally increase its effective weight.
 
-The current profile entries, including Spider, have zero weights, costs, and
-caps. Those values and the room-budget curve need to be configured before the
-prototype can spawn enemies; this design does not invent balance values.
+`RoomGenerator` stores global `Depth` for each room and increments it from the
+source room whenever it creates a room, including the first room on a side
+branch. `BranchDepth` still resets at side-branch starts for map diagnostics,
+but does not control enemy budgets. Using `Depth` prevents a branch encounter
+from dropping back to the depth-0 budget when it leaves the main route.
 
-`RoomGenerator` currently stores global `Depth`, which remains responsible for
-map-generation limits and termination. Add a separate `BranchDepth` for the
-budget curve:
-
-- The start room begins at branch depth 0.
-- The first room on a side branch begins at 0.
-- A continuation room increments its source room's branch depth.
-- A new side branch resets its first room to 0.
-
-The room-budget curve takes the integer `BranchDepth` as its input and returns
+The room-budget curve takes integer room `Depth` as its input and returns
 budget points as its output. The curve is evaluated when that logical room is
-first entered; the resulting group is not rerolled on re-entry.
-
-The curve should be authored to increase along each branch. Its values and the
-six profiles' weights, costs, and caps are Inspector tuning data; no balance
-numbers are prescribed here.
+first entered; the resulting group is not rerolled on re-entry. Author the
+curve to increase across the generated depth range so route transitions do not
+cause a sudden budget drop.
 
 ## Weighted budget selection
 
 For an uncleared room, calculate:
 
 ```text
-remainingBudget = max(0, roomBudgetCurve.Evaluate(branchDepth))
+remainingBudget = max(0, roomBudgetCurve.Evaluate(roomDepth))
 ```
 
 While an eligible profile remains, choose one at random in proportion to its
@@ -135,8 +127,9 @@ finish; this avoids requiring edits to the enemy scripts for the prototype.
 
 ## Acceptance criteria
 
-1. The budget curve uses branch depth, not global map depth or visit count.
-2. Main and side branches each start their own budget progression at depth 0.
+1. The budget curve uses generated room depth, not visit count.
+2. Side branches inherit their source route's difficulty progression without
+   resetting to the depth-0 budget.
 3. Profile selection probability is proportional to weight among profiles that
    fit the remaining budget and cap.
 4. No profile exceeds `maxSpawnedPerRoom`, and no failed placement spends
@@ -152,9 +145,8 @@ finish; this avoids requiring edits to the enemy scripts for the prototype.
 
 No automated tests are requested. When implemented, validate in Unity that:
 
-1. A room at branch depth 0 receives the curve's depth-0 budget.
-2. Budget increases according to the curve along the main branch and resets at
-   each side-branch start.
+1. A room receives the budget at its generated room depth.
+2. Budget continues from the source room's depth when entering a side branch.
 3. Profile weights, costs, and caps change the spawned group as configured.
 4. Enemies appear on raycasted ground, and doors stay locked until all are
    removed.

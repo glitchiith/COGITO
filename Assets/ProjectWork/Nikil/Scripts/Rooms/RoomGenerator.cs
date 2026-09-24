@@ -109,6 +109,26 @@ public class RoomGenerator : MonoBehaviour
     public IReadOnlyDictionary<Vector2Int, GeneratedRoomData> GeneratedMap => generatedRooms;
     public int GeneratedRoomCount => generatedRooms.Count;
 
+    #region Debug Generation Stats
+#if UNITY_EDITOR
+    public float DebugBranchChance => Mathf.Clamp01(branchChance);
+
+    public float DebugTerminationChanceAtDepth(int depth)
+    {
+        if (terminationChanceByDepth == null)
+            return 0f;
+
+        float chance = terminationChanceByDepth.Evaluate(depth);
+        return float.IsNaN(chance) || float.IsInfinity(chance) ? 0f : Mathf.Clamp01(chance);
+    }
+
+    public float DebugRoomTypeSpawnWeight(RoomType roomType)
+    {
+        return Mathf.Max(0f, GetConfiguredSpawnWeight(roomType));
+    }
+#endif
+    #endregion
+
     public bool TryGetRoom(Vector2Int gridPosition, out GeneratedRoomData room)
     {
         return generatedRooms.TryGetValue(gridPosition, out room);
@@ -186,6 +206,12 @@ public class RoomGenerator : MonoBehaviour
             else
                 Debug.LogWarning("RoomGenerator could not build a two-turn fallback with the current room layouts and depth setting.");
         }
+
+        #region Debug Map Export
+#if UNITY_EDITOR
+        RoomMapDebugExporter.Export(this);
+#endif
+        #endregion
     }
 
     public void Regenerate()

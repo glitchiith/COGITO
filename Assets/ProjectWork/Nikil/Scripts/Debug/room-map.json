@@ -1,0 +1,1441 @@
+{
+    "version": 1,
+    "generatedAtUtc": "2026-09-24T12:34:11.6360820Z",
+    "roomCount": 15,
+    "rooms": [
+        {
+            "x": -5,
+            "y": 1,
+            "depth": 6,
+            "branchDepth": 2,
+            "roomType": "CORNER",
+            "doors": [
+                "North",
+                "East"
+            ],
+            "connectedDoors": [
+                "East"
+            ],
+            "terminatedDoors": [
+                "North"
+            ],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999923706054688,
+                        "z": 36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.5,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 1.0000038146972657,
+                        "z": -24.0000057220459
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 1.0000028610229493,
+                        "z": -11.999999046325684
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 12.000003814697266,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.5,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999923706054688,
+                        "z": 36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -4,
+            "y": 0,
+            "depth": 6,
+            "branchDepth": 1,
+            "roomType": "DEADEND",
+            "doors": [
+                "East"
+            ],
+            "connectedDoors": [
+                "East"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": true,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": []
+        },
+        {
+            "x": -4,
+            "y": 1,
+            "depth": 5,
+            "branchDepth": 1,
+            "roomType": "CORRIDOR",
+            "doors": [
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "East",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 12.000001907348633,
+                        "y": 0.9999961853027344,
+                        "z": 24.00000762939453
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 0.9999980926513672,
+                        "z": 11.99999713897705
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 1.0000038146972657,
+                        "z": -24.0000057220459
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Spider",
+                    "difficultyScore": 2.25,
+                    "localPosition": {
+                        "x": -36.00000762939453,
+                        "y": 1.0000028610229493,
+                        "z": -12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 48.0000114440918,
+                        "y": 1.0000019073486329,
+                        "z": -12.00000286102295
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -4,
+            "y": 2,
+            "depth": 6,
+            "branchDepth": 1,
+            "roomType": "CORRIDOR",
+            "doors": [
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "East"
+            ],
+            "terminatedDoors": [
+                "West"
+            ],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Spider",
+                    "difficultyScore": 2.25,
+                    "localPosition": {
+                        "x": -24.000003814697267,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 36.0000114440918,
+                        "y": 1.0000028610229493,
+                        "z": -12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": 12.000003814697266,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 1.0000038146972657,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": 24.000003814697267,
+                        "y": 0.9999885559082031,
+                        "z": 47.999996185302737
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 1.0000038146972657,
+                        "z": -24.0000057220459
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -3,
+            "y": 0,
+            "depth": 5,
+            "branchDepth": 0,
+            "roomType": "CORRIDOR",
+            "doors": [
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "East",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": 12.000003814697266,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999971389770508,
+                        "z": 11.99999713897705
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": 36.00000762939453,
+                        "y": 0.9999961853027344,
+                        "z": 24.0000057220459
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -12.000003814697266,
+                        "y": 0.9999885559082031,
+                        "z": 48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 0.9999971389770508,
+                        "z": 12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 36.0000114440918,
+                        "y": 1.0000028610229493,
+                        "z": -12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 12.000001907348633,
+                        "y": 1.0000028610229493,
+                        "z": -11.999999046325684
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -3,
+            "y": 1,
+            "depth": 4,
+            "branchDepth": 0,
+            "roomType": "T_SHAPE",
+            "doors": [
+                "North",
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "North",
+                "East",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 0.9999923706054688,
+                        "z": 36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 1.0000028610229493,
+                        "z": -12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 0.9999980926513672,
+                        "z": 11.99999713897705
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": 36.0000114440918,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Spider",
+                    "difficultyScore": 2.25,
+                    "localPosition": {
+                        "x": -24.000003814697267,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -3,
+            "y": 2,
+            "depth": 5,
+            "branchDepth": 0,
+            "roomType": "CORNER",
+            "doors": [
+                "South",
+                "West"
+            ],
+            "connectedDoors": [
+                "South",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -36.000003814697269,
+                        "y": 0.9999961853027344,
+                        "z": 24.0000057220459
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 36.0000114440918,
+                        "y": 0.9999971389770508,
+                        "z": 12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 1.0000038146972657,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -24.000003814697267,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Spider",
+                    "difficultyScore": 2.25,
+                    "localPosition": {
+                        "x": 48.0000114440918,
+                        "y": 1.0000019073486329,
+                        "z": -12.00000286102295
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 0.9999923706054688,
+                        "z": 36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -2,
+            "y": -1,
+            "depth": 5,
+            "branchDepth": 1,
+            "roomType": "CORNER",
+            "doors": [
+                "North",
+                "East"
+            ],
+            "connectedDoors": [
+                "North",
+                "East"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 12.000001907348633,
+                        "y": 0.9999923706054688,
+                        "z": 48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Spider",
+                    "difficultyScore": 2.25,
+                    "localPosition": {
+                        "x": -36.000003814697269,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.5,
+                    "localPosition": {
+                        "x": 12.000003814697266,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999885559082031,
+                        "z": 47.999996185302737
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -12.000003814697266,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -2,
+            "y": 0,
+            "depth": 4,
+            "branchDepth": 1,
+            "roomType": "JUNCTION",
+            "doors": [
+                "North",
+                "South",
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "North",
+                "South",
+                "East",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999961853027344,
+                        "z": 24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Spider",
+                    "difficultyScore": 2.25,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999971389770508,
+                        "z": 11.99999713897705
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 36.00000762939453,
+                        "y": 0.9999923706054688,
+                        "z": 36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -12.000001907348633,
+                        "y": 1.0000028610229493,
+                        "z": -12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 1.0000038146972657,
+                        "z": -24.0000057220459
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -2,
+            "y": 1,
+            "depth": 3,
+            "branchDepth": 3,
+            "roomType": "T_SHAPE",
+            "doors": [
+                "South",
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "South",
+                "East",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 24.000003814697267,
+                        "y": 0.9999885559082031,
+                        "z": 47.999996185302737
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 12.000001907348633,
+                        "y": 1.0000028610229493,
+                        "z": -11.999999046325684
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Spider",
+                    "difficultyScore": 2.25,
+                    "localPosition": {
+                        "x": -12.000003814697266,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 0.9999971389770508,
+                        "z": 12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -1,
+            "y": -1,
+            "depth": 4,
+            "branchDepth": 0,
+            "roomType": "CORNER",
+            "doors": [
+                "North",
+                "West"
+            ],
+            "connectedDoors": [
+                "North",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -36.0000114440918,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.5,
+                    "localPosition": {
+                        "x": -12.000001907348633,
+                        "y": 0.9999942779541016,
+                        "z": 24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.5,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 1.0000019073486329,
+                        "z": -11.999994277954102
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Spider",
+                    "difficultyScore": 2.25,
+                    "localPosition": {
+                        "x": 48.0000114440918,
+                        "y": 1.0000019073486329,
+                        "z": -12.00000286102295
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": 12.00000286102295,
+                        "y": 0.9999923706054688,
+                        "z": 36.00000762939453
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -1,
+            "y": 0,
+            "depth": 3,
+            "branchDepth": 0,
+            "roomType": "T_SHAPE",
+            "doors": [
+                "North",
+                "South",
+                "West"
+            ],
+            "connectedDoors": [
+                "North",
+                "South",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999885559082031,
+                        "z": 47.999996185302737
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -36.00000762939453,
+                        "y": 0.9999971389770508,
+                        "z": 12.000005722045899
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": -12.000001907348633,
+                        "y": 0.9999942779541016,
+                        "z": 24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 12.00000286102295,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.5,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 0.9999971389770508,
+                        "z": 12.00001335144043
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": -1,
+            "y": 1,
+            "depth": 2,
+            "branchDepth": 2,
+            "roomType": "T_SHAPE",
+            "doors": [
+                "South",
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "South",
+                "East",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -12.000005722045899,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.5,
+                    "localPosition": {
+                        "x": 36.0000114440918,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 36.0000114440918,
+                        "y": 0.9999971389770508,
+                        "z": 12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 1.0000028610229493,
+                        "z": -11.999999046325684
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": 0,
+            "y": 0,
+            "depth": 0,
+            "branchDepth": 0,
+            "roomType": "DEADEND",
+            "doors": [
+                "North"
+            ],
+            "connectedDoors": [
+                "North"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": -48.0000114440918,
+                        "y": 0.9999942779541016,
+                        "z": 24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 1.0000019073486329,
+                        "z": -11.999994277954102
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -12.000003814697266,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": 0,
+            "y": 1,
+            "depth": 1,
+            "branchDepth": 1,
+            "roomType": "CORNER",
+            "doors": [
+                "South",
+                "West"
+            ],
+            "connectedDoors": [
+                "South",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Drone",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": 36.0000114440918,
+                        "y": 1.0000028610229493,
+                        "z": -12.000000953674317
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.2000000476837159,
+                    "localPosition": {
+                        "x": -36.00000762939453,
+                        "y": 0.9999971389770508,
+                        "z": 12.000005722045899
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Drone2",
+                    "difficultyScore": 1.25,
+                    "localPosition": {
+                        "x": -12.000005722045899,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 1.0000038146972657,
+                        "z": -24.0000057220459
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        }
+    ]
+}

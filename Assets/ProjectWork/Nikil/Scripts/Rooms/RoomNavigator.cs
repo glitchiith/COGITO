@@ -117,13 +117,22 @@ public sealed class RoomNavigator : MonoBehaviour
         if (!room.IsLocked)
             return;
 
+        #region Debug Planned Encounter
+#if UNITY_EDITOR
+        bool spawnedEncounter = enemySpawner != null
+            && enemySpawner.SpawnDebugPlannedRoom(
+                room.GridPosition,
+                () => ClearRoom(room));
+#else
         bool spawnedEncounter = enemySpawner != null
             && (room.IsBossRoom
                 ? enemySpawner.SpawnForRoom(room.GridPosition, () => ClearRoom(room))
                 : enemySpawner.SpawnBudgetedForRoom(
                     room.GridPosition,
-                    room.BranchDepth,
+                    room.Depth,
                     () => ClearRoom(room)));
+#endif
+        #endregion
 
         if (spawnedEncounter)
         {
