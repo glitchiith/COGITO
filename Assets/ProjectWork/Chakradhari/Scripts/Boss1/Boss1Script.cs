@@ -1,3 +1,4 @@
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.AI;
 [RequireComponent(typeof(LineRenderer))]
@@ -26,6 +27,8 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public BaseBoss1State laserState = new Boss1Laser();
     public BaseBoss1State rollingState = new Boss1Rolling();
     public BaseBoss1State slamState = new Boss1Slam();
+    public BaseBoss1State deathState = new Boss1Death();
+    public GameObject BossUI;
     //Chasing State
     [Header("Chasing State")]
     private NavMeshPath path;
@@ -66,6 +69,8 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public float slamEndAnimationTImer = 0.14f;
     public float slamDamageModifier = 1f;
     public int slamPenalty = 5;
+    [Header("Death State")]
+    public float deathTime = 3f;
 
     //public float delayToAppearSlam = 2f;
     void Awake()
@@ -83,6 +88,10 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     // {
 
     // }
+    public void ShowBossUI(bool value)
+    {
+        BossUI.SetActive(value);
+    }
     public void SetDestination(Vector3 position)
     {
         float y = velocity.y;
@@ -170,7 +179,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
                     return;
                 }
                 float rand = Random.value;
-                if(rand < 0f)
+                if (rand < 0f)
                 {
                     Debug.Log("[Boss1Script]Choosing slam");
                     slamState.EnterState(this);
@@ -214,9 +223,14 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public void Die()
     {
         ScoreManager.Instance.AddScore(deathPoints);
-        Destroy(gameObject);
+        ChangeState(deathState);
         Debug.Log("Killing the boss1");
+        Invoke(nameof(removeGameObject), deathTime);
         LevelLoader.instance.LoadLevel(2);
+    }
+    void removeGameObject()
+    {
+        Destroy(gameObject);
     }
 
 }
