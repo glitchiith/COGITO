@@ -1,157 +1,163 @@
-# Enemy Layer Redesign Design
+# Weighted Branch-Budget Enemy Spawning Design
 
 ## Goal
 
-Replace the current fixed one-pass enemy reset with a per-logical-room enemy
-encounter. Version one uses a single enemy batch per room. It does not add
-waves, boss behavior, shop behavior, or new enemy prefab types.
+Spawn a procedural group of regular enemies in each uncleared non-boss room.
+The room's budget grows with depth within its branch. Enemy profile weights
+choose which enemies spend that budget, while per-profile cost and room caps
+constrain the group. Connected doors stay locked until the group is defeated,
+and cleared rooms stay clear when revisited.
+
+The prototype uses the six current enemy types: CatBot, Shooterbot, Drone,
+Drone2, Turret, and Spider. Spider is part of the same weighted profile pool.
 
 ## Scope
 
-- Spawn enemies the first time an uncleared generated room is entered.
-- Derive the enemy count from structural `GeneratedRoomData.Depth` using an
-  Inspector-configurable `AnimationCurve`.
-- Lock every connected door while the room encounter is active.
-- Unlock connected doors after every spawned enemy is defeated.
-- Persist cleared state by logical room grid position so cleared rooms never
-  respawn enemies on later visits.
-- Configure each enemy option with a prefab, selection weight, and relative
-  difficulty score.
-- Remove the temporary `TempEnemy` scene assignment in favor of the existing
-  killable regular enemy prefabs. The temporary asset itself is not deleted by
-  this work.
+- Use one `EnemyProfiles` asset containing one profile per enemy type.
+- Use the existing `difficultyScore` as that profile's budget cost; do not add
+  a second cost field.
+- Expose an `AnimationCurve` on `EnemySpawner` to convert branch depth to room
+  budget points.
+- Repeatedly select eligible profiles by relative weight until no more fit the
+  remaining budget or their per-room caps are reached.
+- Raycast from above each selected spawn point to place enemies on the ground.
+- Lock connected doors during an uncleared room encounter and unlock them when
+  all spawned enemy objects have completed their death/removal routine.
+- Persist clear state on `GeneratedRoomData` so revisiting a room never
+  respawns enemies.
+- Apply regular enemy encounters to non-boss rooms; leave boss behavior
+  unchanged.
 
 ## Non-goals
 
-- No waves in version one. The previously considered wave-count curve and
-  wave state are intentionally omitted.
-- No boss-room changes.
-- No shop or future content-layer changes.
-- No door-lock redesign beyond locking connected room doors during the active
-  encounter.
-- No new enemy prefab type.
+- No authored encounter recipes or guaranteed enemy pairings in this prototype.
+- No fixed enemy count or wave system; the budget, profile costs, and caps
+  determine group size, while weights determine composition.
+- No changes to enemy AI, damage, health, or stun behavior.
+- No use of room-type weights for enemy selection; those weights continue to
+  control room-layout generation only.
+- No role-based placement, spawn formations, or changes to the boss encounter.
 
 ## Architecture
 
-`RoomGenerator` remains the owner of the generated graph and its structural
-depth. `RoomNavigator` remains the adapter between the room layer and the
-enemy layer. `EnemySpawner` owns encounter state and does not query the
-generator directly.
+`RoomGenerator` owns global and branch-local room depths. `RoomNavigator` owns
+the active logical room and its door state. `EnemySpawner` receives the branch
+depth, creates one group, and reports when that group has been removed.
 
 ```text
 RoomGenerator
-    -> GeneratedRoomData { GridPosition, Depth, ConnectedDoors }
-    -> RoomNavigator.EnterRoom
-    -> EnemySpawner.EnterRoom(gridPosition, depth)
-    -> EnemySpawner.EncounterCleared
-    -> RoomNavigator unlocks ConnectedDoors
+    -> GeneratedRoomData { GridPosition, Depth, BranchDepth, IsCleared }
+    -> RoomNavigator locks connected doors
+    -> EnemySpawner.EnterRoom(BranchDepth)
+    -> EnemySpawner reports encounter cleared
+    -> RoomNavigator marks the room cleared and unlocks its doors
 ```
 
-The spawner interface receives `Vector2Int` and `int` values rather than a
-`GeneratedRoomData` reference, keeping the enemy layer independent of room
-generation types.
+The spawner does not need to query `RoomGenerator`; the navigator passes the
+branch depth and uses the existing `GeneratedRoomData.IsCleared` state to
+prevent respawns.
 
-## Encounter lifecycle
+## Data and branch depth
 
-`EnemySpawner` stores cleared logical rooms in a `HashSet<Vector2Int>`.
+Each profile supplies a prefab, selection weight, budget cost (`difficultyScore`),
+and `maxSpawnedPerRoom`. A zero weight disables a profile. A profile with no
+remaining cap or a cost greater than the remaining room budget is not eligible.
+Each configured enemy type appears once in the profile list; duplicate prefab
+entries would unintentionally increase its effective weight.
 
-When a room is entered:
+The current profile entries, including Spider, have zero weights, costs, and
+caps. Those values and the room-budget curve need to be configured before the
+prototype can spawn enemies; this design does not invent balance values.
 
-1. If its position is already cleared, no enemies are spawned and the
-   navigator applies the room's connected doors as unlocked.
-2. Otherwise, the navigator applies the room with connected doors locked and
-   the spawner evaluates the enemy-count curve using `Depth`.
-3. The spawner creates one batch of that many enemies and tracks each
-   instance.
-4. When all tracked enemies report defeat or are destroyed, the spawner marks
-   the grid position cleared and raises its encounter-cleared notification.
-5. The navigator unlocks the room's connected doors.
+`RoomGenerator` currently stores global `Depth`, which remains responsible for
+map-generation limits and termination. Add a separate `BranchDepth` for the
+budget curve:
 
-Because doors are locked during an active encounter, the player cannot leave
-an uncleared room through normal navigation. If a room is revisited after it
-has been cleared, its stored state prevents respawning.
+- The start room begins at branch depth 0.
+- The first room on a side branch begins at 0.
+- A continuation room increments its source room's branch depth.
+- A new side branch resets its first room to 0.
 
-The encounter must fail safely if no valid enemy option or spawn point is
-available: log an error and unlock the connected doors rather than leaving
-the player permanently locked in a misconfigured room.
+The room-budget curve takes the integer `BranchDepth` as its input and returns
+budget points as its output. The curve is evaluated when that logical room is
+first entered; the resulting group is not rerolled on re-entry.
 
-## Enemy count and difficulty balancing
+The curve should be authored to increase along each branch. Its values and the
+six profiles' weights, costs, and caps are Inspector tuning data; no balance
+numbers are prescribed here.
 
-The spawner exposes:
+## Weighted budget selection
 
-- `AnimationCurve enemyCountByDepth`
-- Per-option `prefab`
-- Per-option `weight`
-- Per-option `difficultyScore`
-- `difficultyBudgetPerEnemy`
-
-The requested count is the rounded curve value, clamped to at least one. The
-curve input is clamped to its first and last key times, so depths outside the
-configured range use endpoint values.
-
-The room's difficulty budget is:
+For an uncleared room, calculate:
 
 ```text
-enemy count * difficulty budget per enemy
+remainingBudget = max(0, roomBudgetCurve.Evaluate(branchDepth))
 ```
 
-Weighted random selection chooses among options whose difficulty score keeps
-the remaining batch within the remaining budget. If a configuration cannot
-fit the budget exactly, the lowest-score valid option is used so the requested
-enemy count is still produced. Difficulty scores do not scale with depth;
-depth increases difficulty only by increasing enemy count.
+While an eligible profile remains, choose one at random in proportion to its
+weight, spawn it, increment its per-room count, and subtract its budget cost.
+Repeat until no profile can be selected. This allows repeated picks of the same
+profile, bounded by `maxSpawnedPerRoom`; it does not guarantee that all budget
+points are spent exactly.
 
-The initial scene configuration will use the existing `cat_robot` and
-`Turret` prefabs, with provisional relative scores of `2` and `1` and equal
-weights. These values remain Inspector-editable tuning data.
+A profile is eligible only when its prefab is assigned, its weight and cost are
+positive, its cap is not reached, and its cost fits the remaining budget. Do
+not charge budget or count toward the cap for an enemy that failed to spawn.
 
-## Defeat detection
+Each placement uses a room spawn point and a downward ground raycast. If a
+raycast misses, warn and try another available point. Reuse of valid points is
+allowed when the budget calls for more enemies than there are markers. If no
+valid placement or eligible profile exists, stop spawning. If no enemies were
+created, clear the room and unlock its doors immediately to prevent a softlock.
 
-The existing `EnemyHealthScript` will expose a one-shot defeat notification
-through a small optional enemy-layer interface. It will notify before calling
-the existing `IEnemyHealth.Die()` implementation, so animation cleanup delays
-do not delay encounter completion.
+## Room lifecycle and door locking
 
-For prefabs without the optional notification, the spawner also treats a
-tracked instance becoming destroyed as defeated. Spawner-owned cleanup
-unsubscribes and clears tracking before destroying instances, preventing room
-transitions or shutdown from being counted as kills.
+`GeneratedRoomData` already stores `IsCleared` and provides `MarkCleared()`.
+Use that room-owned state rather than maintaining a second cleared-room set in
+the enemy layer.
 
-The selected regular prefabs must therefore retain their existing health and
-death behavior. Boss scripts are not changed; the shared health notification
-does not alter boss behavior and the boss room does not use this spawner
-encounter flow.
+On entry, `RoomNavigator` applies the room's door layout with no connected doors
+unlocked when `IsCleared` is false, then asks `EnemySpawner` to spawn the group.
+`RoomDoorTrigger` already requires an unlocked door before navigation, so the
+player cannot leave during the encounter. When all tracked enemy objects have
+been destroyed, mark the room cleared and unlock its connected doors if it is
+still the visible room. On later visits, skip spawning and unlock its connected
+doors immediately.
 
-## Room-layer integration
+The project reuses a single visible `Room` while `RoomNavigator` moves through
+logical grid positions. Encounter state therefore belongs to each
+`GeneratedRoomData`, not to the visible room object.
 
-`RoomNavigator.ApplyRoom()` will stop calling the unconditional
-`ResetForRoom()` API. It will instead pass the logical room position and
-structural depth to the spawner. The navigator will subscribe to the spawner's
-encounter-cleared notification and only unlock doors for the currently visible
-room.
+Current enemy death code has different cleanup timing and no common defeat
+event. Track the spawned root objects until Unity reports them destroyed. Door
+unlocking will wait for any existing death animation or delayed cleanup to
+finish; this avoids requiring edits to the enemy scripts for the prototype.
 
-`Room.SetDoorState` remains the single door-state application point. The room
-layer decides which doors are present and connected; the enemy layer only
-reports whether the encounter is complete.
+## Acceptance criteria
 
-## Scene and asset changes
-
-- Update `RoomGen.unity` to configure the new spawner fields.
-- Replace the `TempEnemy` option with the existing killable regular enemy
-  prefabs.
-- Preserve all Unity `.meta` files.
-- Do not delete `Prefabs/TempEnemy.prefab` unless separately requested.
+1. The budget curve uses branch depth, not global map depth or visit count.
+2. Main and side branches each start their own budget progression at depth 0.
+3. Profile selection probability is proportional to weight among profiles that
+   fit the remaining budget and cap.
+4. No profile exceeds `maxSpawnedPerRoom`, and no failed placement spends
+   budget.
+5. Every successful enemy placement comes from a downward raycast hit.
+6. Connected doors remain locked until every spawned enemy object is destroyed.
+7. Clearing a room opens its connected doors and prevents enemy respawns on
+   later visits.
+8. Invalid weights, costs, caps, or spawn points cannot permanently lock the
+   player in a room.
 
 ## Verification
 
-No tests will be added. Validation will be performed by code inspection and,
-when Unity is available:
+No automated tests are requested. When implemented, validate in Unity that:
 
-1. Enter the depth-zero room and confirm the configured count spawns.
-2. Confirm all connected doors remain locked while enemies are active.
-3. Defeat the batch and confirm doors unlock exactly once.
-4. Revisit the cleared room and confirm no enemies respawn.
-5. Generate rooms at different depths and confirm the count follows the
-   Inspector curve rather than visit order.
-6. Confirm the scene contains no `TempEnemy` spawner reference and that boss
-   and shop assets remain unchanged.
+1. A room at branch depth 0 receives the curve's depth-0 budget.
+2. Budget increases according to the curve along the main branch and resets at
+   each side-branch start.
+3. Profile weights, costs, and caps change the spawned group as configured.
+4. Enemies appear on raycasted ground, and doors stay locked until all are
+   removed.
+5. Cleared rooms remain empty and open on revisit.
+6. Empty or invalid spawn configuration opens the room rather than soft-locking
+   the player.

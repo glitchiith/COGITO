@@ -117,8 +117,15 @@ public sealed class RoomNavigator : MonoBehaviour
         if (!room.IsLocked)
             return;
 
-        if (enemySpawner != null
-            && enemySpawner.SpawnForRoom(room.GridPosition, () => ClearRoom(room)))
+        bool spawnedEncounter = enemySpawner != null
+            && (room.IsBossRoom
+                ? enemySpawner.SpawnForRoom(room.GridPosition, () => ClearRoom(room))
+                : enemySpawner.SpawnBudgetedForRoom(
+                    room.GridPosition,
+                    room.BranchDepth,
+                    () => ClearRoom(room)));
+
+        if (spawnedEncounter)
         {
             return;
         }

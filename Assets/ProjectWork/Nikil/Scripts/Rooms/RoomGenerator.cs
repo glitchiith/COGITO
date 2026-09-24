@@ -5,6 +5,7 @@ public sealed class GeneratedRoomData
 {
     public Vector2Int GridPosition { get; }
     public int Depth { get; }
+    public int BranchDepth { get; }
     public RoomDoors Doors { get; }
     public RoomDoors ConnectedDoors { get; private set; }
     public RoomDoors TerminatedDoors { get; private set; }
@@ -12,10 +13,11 @@ public sealed class GeneratedRoomData
     public bool IsCleared { get; private set; }
     public bool IsLocked => !IsCleared;
 
-    public GeneratedRoomData(RoomDoors doors, Vector2Int gridPosition, int depth)
+    public GeneratedRoomData(RoomDoors doors, Vector2Int gridPosition, int depth, int branchDepth)
     {
         GridPosition = gridPosition;
         Depth = depth;
+        BranchDepth = branchDepth;
         Doors = doors;
     }
 
@@ -149,6 +151,7 @@ public class RoomGenerator : MonoBehaviour
             GeneratedRoomData generatedStartRoom = new GeneratedRoomData(
                 startLayout.Doors,
                 Vector2Int.zero,
+                0,
                 0);
 
             generatedRooms.Add(generatedStartRoom.GridPosition, generatedStartRoom);
@@ -247,6 +250,7 @@ public class RoomGenerator : MonoBehaviour
         GeneratedRoomData previousRoom = new GeneratedRoomData(
             startLayout.Doors,
             Vector2Int.zero,
+            0,
             0);
         generatedRooms.Add(previousRoom.GridPosition, previousRoom);
 
@@ -256,6 +260,7 @@ public class RoomGenerator : MonoBehaviour
             GeneratedRoomData room = new GeneratedRoomData(
                 pathLayouts[roomIndex - 1].Doors,
                 previousRoom.GridPosition + GetGridOffset(outgoingDoor),
+                roomIndex,
                 roomIndex);
 
             previousRoom.MarkConnected(outgoingDoor);
@@ -393,7 +398,8 @@ public class RoomGenerator : MonoBehaviour
         GeneratedRoomData bossRoom = new GeneratedRoomData(
             endingDoor,
             endingRoom.GridPosition,
-            endingRoom.Depth);
+            endingRoom.Depth,
+            endingRoom.BranchDepth);
         bossRoom.MarkConnected(endingDoor);
         bossRoom.MarkBossRoom();
         generatedRooms[endingRoom.GridPosition] = bossRoom;
@@ -507,6 +513,7 @@ public class RoomGenerator : MonoBehaviour
                     connection.SourceDoor,
                     requiredDoor,
                     targetGridPosition,
+                    connection.IsBranch,
                     out GeneratedRoomData generatedCandidate))
             {
                 continue;
@@ -538,6 +545,7 @@ public class RoomGenerator : MonoBehaviour
         RoomDoors sourceDoor,
         RoomDoors candidateDoor,
         Vector2Int targetGridPosition,
+        bool isBranch,
         out GeneratedRoomData generatedCandidate)
     {
         generatedCandidate = null;
@@ -550,7 +558,8 @@ public class RoomGenerator : MonoBehaviour
         generatedCandidate = new GeneratedRoomData(
             candidate.Doors,
             targetGridPosition,
-            sourceRoom.Depth + 1);
+            sourceRoom.Depth + 1,
+            isBranch ? 0 : sourceRoom.BranchDepth + 1);
         return true;
     }
 

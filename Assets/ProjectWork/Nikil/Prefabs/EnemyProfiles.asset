@@ -14,22 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProfiles
   profiles:
   - prefab: {fileID: 8002841919755858226, guid: abcc46c92e83ec63387775d7c6b843e3, type: 3}
-    weight: 0
-    difficultyScore: 0
-    maxSpawnedPerRoom: 0
+    weight: 0.6
+    difficultyScore: 1
+    maxSpawnedPerRoom: 20
   - prefab: {fileID: 1753331651615088988, guid: 50759bda84cfc52dc81feee2103a2464, type: 3}
-    weight: 0
-    difficultyScore: 0
-    maxSpawnedPerRoom: 0
+    weight: 0.4
+    difficultyScore: 1.2
+    maxSpawnedPerRoom: 8
   - prefab: {fileID: 2315641353440118232, guid: 55e77ac96080e55448242c3c2f0482fe, type: 3}
-    weight: 0
-    difficultyScore: 0
-    maxSpawnedPerRoom: 0
+    weight: 0.5
+    difficultyScore: 1.5
+    maxSpawnedPerRoom: 12
   - prefab: {fileID: 722693259017066162, guid: 8e66ffb5a1c908f31b8d13fd9d5aa3dc, type: 3}
-    weight: 0
-    difficultyScore: 0
-    maxSpawnedPerRoom: 0
+    weight: 0.4
+    difficultyScore: 1.2
+    maxSpawnedPerRoom: 12
   - prefab: {fileID: 7045538073464994300, guid: a1ea2976cd06842f7a9434fd9f795511, type: 3}
-    weight: 0
-    difficultyScore: 0
-    maxSpawnedPerRoom: 0
+    weight: 0.2
+    difficultyScore: 1.25
+    maxSpawnedPerRoom: 12
+  - prefab: {fileID: 3492098303920889189, guid: a4518c7356f153d799550b06e4952635, type: 3}
+    weight: 0.4
+    difficultyScore: 2.25
+    maxSpawnedPerRoom: 6
