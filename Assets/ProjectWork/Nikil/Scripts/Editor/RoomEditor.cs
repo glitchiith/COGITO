@@ -24,7 +24,7 @@ public class RoomEditor : Editor
         else
         {
             DrawSummaryRow("Room Type", room.GetRoomType().ToString());
-            DrawSummaryRow("Spawn Weight", room.GetSpawnWeight().ToString("0.###"));
+            DrawSummaryRow("Default Spawn Weight", room.GetSpawnWeight().ToString("0.###"));
         }
         EditorGUILayout.EndVertical();
     }

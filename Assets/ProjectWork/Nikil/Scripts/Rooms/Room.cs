@@ -154,11 +154,11 @@ public class Room : MonoBehaviour
     {
         return roomType switch
         {
-            RoomType.DEADEND => 0.45f,
-            RoomType.CORNER => 0.45f,
-            RoomType.CORRIDOR => 0.5f,
-            RoomType.T_SHAPE => 0.15f,
-            RoomType.JUNCTION => 0.1f,
+            RoomType.DEADEND => 0.4f,
+            RoomType.CORNER => 0.4f,
+            RoomType.CORRIDOR => 0.45f,
+            RoomType.T_SHAPE => 0.3f,
+            RoomType.JUNCTION => 0.25f,
             _ => 0.0f
         };
     }

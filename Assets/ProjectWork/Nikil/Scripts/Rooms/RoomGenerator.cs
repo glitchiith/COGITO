@@ -8,6 +8,7 @@ public sealed class GeneratedRoomData
     public RoomDoors Doors { get; }
     public RoomDoors ConnectedDoors { get; private set; }
     public RoomDoors TerminatedDoors { get; private set; }
+    public bool IsBossRoom { get; private set; }
 
     public GeneratedRoomData(RoomDoors doors, Vector2Int gridPosition, int depth)
     {
@@ -30,6 +31,11 @@ public sealed class GeneratedRoomData
     {
         TerminatedDoors |= door;
     }
+
+    internal void MarkBossRoom()
+    {
+        IsBossRoom = true;
+    }
 }
 
 public class RoomGenerator : MonoBehaviour
@@ -41,11 +47,13 @@ public class RoomGenerator : MonoBehaviour
 
     [Header("Generation")]
     [SerializeField] private bool generateOnStart = true;
-    [SerializeField, Min(1)] private int minTotalRooms = 6;
-    [SerializeField, Min(1)] private int maxTotalRooms = 18;
-    [SerializeField, Min(0)] private int minBranches = 0;
+    [SerializeField, Min(1)] private int minTotalRooms = 15;
+    [SerializeField, Min(1)] private int maxTotalRooms = 15;
+    [SerializeField, Min(0)] private int minBranches = 6;
     [SerializeField, Min(0)] private int maxBranches = 6;
-    [SerializeField] private int maxDepth = 8;
+    [SerializeField, Min(1)] private int maxRoomsPerBranch = 6;
+    [SerializeField, Min(0)] private int maxMapRetries = 15;
+    [SerializeField] private int maxDepth = 14;
     [SerializeField, Range(0f, 1f)] private float branchChance = 0.2f;
     [SerializeField] private AnimationCurve terminationChanceByDepth = new AnimationCurve(
         new Keyframe(0f, 0f),
@@ -58,6 +66,13 @@ public class RoomGenerator : MonoBehaviour
         new Keyframe(7f, 0.6f),
         new Keyframe(8f, 1f)
     );
+
+    [Header("Room Type Weights")]
+    [SerializeField, Min(0f)] private float deadEndSpawnWeight = 0.4f;
+    [SerializeField, Min(0f)] private float cornerSpawnWeight = 0.4f;
+    [SerializeField, Min(0f)] private float corridorSpawnWeight = 0.45f;
+    [SerializeField, Min(0f)] private float tShapeSpawnWeight = 0.3f;
+    [SerializeField, Min(0f)] private float junctionSpawnWeight = 0.25f;
 
     #endregion
 
@@ -116,35 +131,50 @@ public class RoomGenerator : MonoBehaviour
         }
 
         RoomLayout startLayout = roomLayoutLibrary.Layouts[roomLayoutLibrary.StartLayoutIndex];
-        GeneratedRoomData generatedStartRoom = new GeneratedRoomData(
-            startLayout.Doors,
-            Vector2Int.zero,
-            0);
+        bool generatedRequiredMap = false;
 
-        generatedRooms.Add(generatedStartRoom.GridPosition, generatedStartRoom);
-
-        EnqueueOutgoingConnections(generatedStartRoom, RoomDoors.None);
-
-        while (unresolvedConnections.Count > 0)
+        for (int attempt = 0; attempt <= maxMapRetries && !generatedRequiredMap; attempt++)
         {
-            int connectionIndex = FindNextConnectionIndex();
-            RoomConnection connection = unresolvedConnections[connectionIndex];
-            unresolvedConnections.RemoveAt(connectionIndex);
+            generatedRooms.Clear();
+            unresolvedConnections.Clear();
+            generatedBranchCount = 0;
 
-            if (!IsConnectionAvailable(connection))
-                continue;
+            GeneratedRoomData generatedStartRoom = new GeneratedRoomData(
+                startLayout.Doors,
+                Vector2Int.zero,
+                0);
 
-            GenerateConnection(connection);
+            generatedRooms.Add(generatedStartRoom.GridPosition, generatedStartRoom);
+            EnqueueOutgoingConnections(generatedStartRoom, RoomDoors.None);
+
+            while (unresolvedConnections.Count > 0)
+            {
+                int connectionIndex = 0;
+                RoomConnection connection = unresolvedConnections[connectionIndex];
+                unresolvedConnections.RemoveAt(connectionIndex);
+
+                if (!IsConnectionAvailable(connection))
+                    continue;
+
+                GenerateConnection(connection);
+            }
+
+            generatedRequiredMap = generatedRooms.Count >= minTotalRooms
+                && generatedRooms.Count <= maxTotalRooms
+                && generatedBranchCount >= minBranches
+                && MarkEndingBossRoom();
         }
 
-        if (generatedRooms.Count < minTotalRooms)
+        if (!generatedRequiredMap)
         {
-            Debug.LogWarning($"RoomGenerator could only generate {generatedRooms.Count} of the requested minimum {minTotalRooms} rooms.");
-        }
+            generatedRooms.Clear();
+            unresolvedConnections.Clear();
+            generatedBranchCount = 0;
 
-        if (generatedBranchCount < minBranches)
-        {
-            Debug.LogWarning($"RoomGenerator could only generate {generatedBranchCount} of the requested minimum {minBranches} branches.");
+            if (TryGenerateTwoTurnFallback())
+                Debug.LogWarning($"RoomGenerator used a two-turn fallback map after {maxMapRetries} retries.");
+            else
+                Debug.LogWarning("RoomGenerator could not build a two-turn fallback with the current room layouts and depth setting.");
         }
     }
 
@@ -154,6 +184,230 @@ public class RoomGenerator : MonoBehaviour
         unresolvedConnections.Clear();
         generatedBranchCount = 0;
         Generate();
+    }
+
+    private bool TryGenerateTwoTurnFallback()
+    {
+        int targetRoomCount = maxTotalRooms;
+        int moveCount = targetRoomCount - 1;
+        int minLegLength = Mathf.Max(1, targetRoomCount / 5);
+        int maxLegLength = targetRoomCount / 3;
+
+        if (targetRoomCount < minTotalRooms
+            || moveCount > maxDepth
+            || maxLegLength < minLegLength
+            || minLegLength * 2 >= moveCount)
+            return false;
+
+        RoomLayout startLayout = roomLayoutLibrary.Layouts[roomLayoutLibrary.StartLayoutIndex];
+        List<RoomDoors> startingDirections = new List<RoomDoors>(GetIndividualDoors(startLayout.Doors));
+        RoomDoors firstDirection = startingDirections[Random.Range(0, startingDirections.Count)];
+        RoomDoors secondDirection = Random.value < 0.5f
+            ? TurnLeft(firstDirection)
+            : TurnRight(firstDirection);
+
+        int firstLegLength = Random.Range(minLegLength, maxLegLength + 1);
+        int maxSecondLegLength = Mathf.Min(maxLegLength, moveCount - firstLegLength - 1);
+        if (maxSecondLegLength < minLegLength)
+            return false;
+
+        int secondLegLength = Random.Range(minLegLength, maxSecondLegLength + 1);
+        int finalLegLength = moveCount - firstLegLength - secondLegLength;
+        List<RoomDoors> pathDirections = new List<RoomDoors>(moveCount);
+
+        for (int step = 0; step < firstLegLength; step++)
+            pathDirections.Add(firstDirection);
+        for (int step = 0; step < secondLegLength; step++)
+            pathDirections.Add(secondDirection);
+        for (int step = 0; step < finalLegLength; step++)
+            pathDirections.Add(Room.Opposite(firstDirection));
+
+        List<RoomLayout> pathLayouts = new List<RoomLayout>(moveCount);
+        for (int roomIndex = 1; roomIndex < targetRoomCount; roomIndex++)
+        {
+            RoomDoors incomingDoor = Room.Opposite(pathDirections[roomIndex - 1]);
+            RoomDoors doors = incomingDoor;
+
+            if (roomIndex < targetRoomCount - 1)
+                doors |= pathDirections[roomIndex];
+
+            if (!TryGetRoomLayout(doors, out RoomLayout layout))
+                return false;
+
+            pathLayouts.Add(layout);
+        }
+
+        GeneratedRoomData previousRoom = new GeneratedRoomData(
+            startLayout.Doors,
+            Vector2Int.zero,
+            0);
+        generatedRooms.Add(previousRoom.GridPosition, previousRoom);
+
+        for (int roomIndex = 1; roomIndex < targetRoomCount; roomIndex++)
+        {
+            RoomDoors outgoingDoor = pathDirections[roomIndex - 1];
+            GeneratedRoomData room = new GeneratedRoomData(
+                pathLayouts[roomIndex - 1].Doors,
+                previousRoom.GridPosition + GetGridOffset(outgoingDoor),
+                roomIndex);
+
+            previousRoom.MarkConnected(outgoingDoor);
+            room.MarkConnected(Room.Opposite(outgoingDoor));
+            generatedRooms.Add(room.GridPosition, room);
+            previousRoom = room;
+        }
+
+        foreach (GeneratedRoomData room in generatedRooms.Values)
+        {
+            foreach (RoomDoors door in GetIndividualDoors(room.Doors))
+            {
+                if ((room.ConnectedDoors & door) == 0)
+                    room.MarkTerminated(door);
+            }
+        }
+
+        previousRoom.MarkBossRoom();
+        return generatedRooms.Count == targetRoomCount;
+    }
+
+    private bool TryGetRoomLayout(RoomDoors doors, out RoomLayout matchingLayout)
+    {
+        foreach (RoomLayout layout in roomLayoutLibrary.Layouts)
+        {
+            if (layout.Doors == doors)
+            {
+                matchingLayout = layout;
+                return true;
+            }
+        }
+
+        matchingLayout = default;
+        return false;
+    }
+
+    private bool MarkEndingBossRoom()
+    {
+        Dictionary<Vector2Int, int> distances = new Dictionary<Vector2Int, int>
+        {
+            [Vector2Int.zero] = 0
+        };
+        Dictionary<Vector2Int, Vector2Int> previousRooms = new Dictionary<Vector2Int, Vector2Int>();
+        Queue<Vector2Int> roomsToVisit = new Queue<Vector2Int>();
+        roomsToVisit.Enqueue(Vector2Int.zero);
+
+        while (roomsToVisit.Count > 0)
+        {
+            Vector2Int currentPosition = roomsToVisit.Dequeue();
+            int nextDistance = distances[currentPosition] + 1;
+
+            foreach (Vector2Int connectedPosition in GetConnectedRoomPositions(currentPosition))
+            {
+                if (distances.ContainsKey(connectedPosition))
+                    continue;
+
+                distances.Add(connectedPosition, nextDistance);
+                previousRooms.Add(connectedPosition, currentPosition);
+                roomsToVisit.Enqueue(connectedPosition);
+            }
+        }
+
+        GeneratedRoomData endingRoom = null;
+        RoomDoors endingDoor = RoomDoors.None;
+        int endingDistance = -1;
+
+        foreach (GeneratedRoomData room in generatedRooms.Values)
+        {
+            if (room.GridPosition == Vector2Int.zero)
+                continue;
+
+            List<Vector2Int> connectedRooms = GetConnectedRoomPositions(room.GridPosition);
+            if (connectedRooms.Count != 1 || !distances.TryGetValue(room.GridPosition, out int distance))
+                continue;
+
+            RoomDoors connectedDoor = RoomDoors.None;
+            foreach (RoomDoors door in GetIndividualDoors(room.ConnectedDoors))
+                connectedDoor = door;
+
+            if (distance < endingDistance
+                || (distance == endingDistance && endingRoom != null && room.Depth <= endingRoom.Depth))
+                continue;
+
+            endingRoom = room;
+            endingDoor = connectedDoor;
+            endingDistance = distance;
+        }
+
+        if (endingRoom == null)
+            return false;
+
+        HashSet<Vector2Int> mainBranch = new HashSet<Vector2Int>();
+        Vector2Int branchPosition = endingRoom.GridPosition;
+        mainBranch.Add(branchPosition);
+
+        while (branchPosition != Vector2Int.zero)
+        {
+            if (!previousRooms.TryGetValue(branchPosition, out Vector2Int previousPosition))
+                return false;
+
+            branchPosition = previousPosition;
+            mainBranch.Add(branchPosition);
+        }
+
+        HashSet<Vector2Int> visitedRooms = new HashSet<Vector2Int>(mainBranch);
+
+        foreach (Vector2Int roomPosition in generatedRooms.Keys)
+        {
+            if (!visitedRooms.Add(roomPosition))
+                continue;
+
+            int sideBranchRoomCount = 0;
+            Queue<Vector2Int> sideBranch = new Queue<Vector2Int>();
+            sideBranch.Enqueue(roomPosition);
+
+            while (sideBranch.Count > 0)
+            {
+                Vector2Int sidePosition = sideBranch.Dequeue();
+                sideBranchRoomCount++;
+
+                foreach (Vector2Int connectedPosition in GetConnectedRoomPositions(sidePosition))
+                {
+                    if (mainBranch.Contains(connectedPosition) || !visitedRooms.Add(connectedPosition))
+                        continue;
+
+                    sideBranch.Enqueue(connectedPosition);
+                }
+            }
+
+            if (sideBranchRoomCount > mainBranch.Count
+                || sideBranchRoomCount > maxRoomsPerBranch)
+                return false;
+        }
+
+        GeneratedRoomData bossRoom = new GeneratedRoomData(
+            endingDoor,
+            endingRoom.GridPosition,
+            endingRoom.Depth);
+        bossRoom.MarkConnected(endingDoor);
+        bossRoom.MarkBossRoom();
+        generatedRooms[endingRoom.GridPosition] = bossRoom;
+        return true;
+    }
+
+    private List<Vector2Int> GetConnectedRoomPositions(Vector2Int roomPosition)
+    {
+        List<Vector2Int> connectedPositions = new List<Vector2Int>();
+
+        if (!generatedRooms.TryGetValue(roomPosition, out GeneratedRoomData room))
+            return connectedPositions;
+
+        foreach (RoomDoors door in GetIndividualDoors(room.ConnectedDoors))
+        {
+            Vector2Int connectedPosition = roomPosition + GetGridOffset(door);
+            if (generatedRooms.ContainsKey(connectedPosition))
+                connectedPositions.Add(connectedPosition);
+        }
+
+        return connectedPositions;
     }
 
 #if UNITY_EDITOR
@@ -322,7 +576,7 @@ public class RoomGenerator : MonoBehaviour
         float totalWeight = 0f;
 
         foreach (RoomLayout candidate in candidates)
-            totalWeight += Mathf.Max(0f, candidate.SpawnWeight);
+            totalWeight += Mathf.Max(0f, GetConfiguredSpawnWeight(candidate.Type));
 
         if (totalWeight <= 0f)
             return candidates[Random.Range(0, candidates.Count)];
@@ -331,7 +585,7 @@ public class RoomGenerator : MonoBehaviour
 
         foreach (RoomLayout candidate in candidates)
         {
-            selection -= Mathf.Max(0f, candidate.SpawnWeight);
+            selection -= Mathf.Max(0f, GetConfiguredSpawnWeight(candidate.Type));
 
             if (selection <= 0f)
                 return candidate;
@@ -340,20 +594,22 @@ public class RoomGenerator : MonoBehaviour
         return candidates[candidates.Count - 1];
     }
 
+    private float GetConfiguredSpawnWeight(RoomType roomType)
+    {
+        return roomType switch
+        {
+            RoomType.DEADEND => deadEndSpawnWeight,
+            RoomType.CORNER => cornerSpawnWeight,
+            RoomType.CORRIDOR => corridorSpawnWeight,
+            RoomType.T_SHAPE => tShapeSpawnWeight,
+            RoomType.JUNCTION => junctionSpawnWeight,
+            _ => 0f
+        };
+    }
+
     #endregion
 
     #region Runtime State Helpers
-
-    private int FindNextConnectionIndex()
-    {
-        for (int index = 0; index < unresolvedConnections.Count; index++)
-        {
-            if (!unresolvedConnections[index].IsBranch)
-                return index;
-        }
-
-        return 0;
-    }
 
     private void EnqueueOutgoingConnections(
         GeneratedRoomData room,
@@ -545,6 +801,8 @@ public class RoomGenerator : MonoBehaviour
         maxTotalRooms = Mathf.Max(1, maxTotalRooms);
         minBranches = Mathf.Max(0, minBranches);
         maxBranches = Mathf.Max(0, maxBranches);
+        maxRoomsPerBranch = Mathf.Max(1, maxRoomsPerBranch);
+        maxMapRetries = Mathf.Max(0, maxMapRetries);
 
         if (minTotalRooms > maxTotalRooms || minBranches > maxBranches || maxDepth < 0)
         {
@@ -611,6 +869,30 @@ public class RoomGenerator : MonoBehaviour
             RoomDoors.East => new Vector2Int(1, 0),
             RoomDoors.West => new Vector2Int(-1, 0),
             _ => Vector2Int.zero
+        };
+    }
+
+    private static RoomDoors TurnLeft(RoomDoors direction)
+    {
+        return direction switch
+        {
+            RoomDoors.North => RoomDoors.West,
+            RoomDoors.West => RoomDoors.South,
+            RoomDoors.South => RoomDoors.East,
+            RoomDoors.East => RoomDoors.North,
+            _ => RoomDoors.None
+        };
+    }
+
+    private static RoomDoors TurnRight(RoomDoors direction)
+    {
+        return direction switch
+        {
+            RoomDoors.North => RoomDoors.East,
+            RoomDoors.East => RoomDoors.South,
+            RoomDoors.South => RoomDoors.West,
+            RoomDoors.West => RoomDoors.North,
+            _ => RoomDoors.None
         };
     }
 

@@ -12,6 +12,7 @@
 - Treat context and future plans as information unless the user explicitly asks for action.
 - Do only what was requested; avoid unrelated changes or architectural planning.
 - Commit each major feature, fix, or other substantial work after completing it; do not wait for separate commit approval.
+- Write long, highly descriptive commit messages that explain the purpose and all significant details involved in the changes.
 - Only write code and provide help; defer file moves, file copies, Unity changes, and similar non-code work to the user unless the user explicitly asks me to perform it.
 
 ## Project Rules

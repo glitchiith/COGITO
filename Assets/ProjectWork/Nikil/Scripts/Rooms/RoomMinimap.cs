@@ -38,6 +38,7 @@ public sealed class RoomMinimap : MonoBehaviour
 
     [Header("Room Color")]
     [SerializeField] private Color roomColor = new Color(0.22f, 0.7f, 1f, 1f);
+    [SerializeField] private Color bossRoomColor = new Color(1f, 0.72f, 0.12f, 1f);
 
     [Header("Scene View Preview")]
     [SerializeField] private bool showScenePreview = true;
@@ -264,7 +265,7 @@ public sealed class RoomMinimap : MonoBehaviour
                 Vector2.one * size,
                 markerPositions[gridPosition],
                 0.16f,
-                roomColor);
+                pair.Value.IsBossRoom ? bossRoomColor : roomColor);
         }
 
         Gizmos.matrix = previousMatrix;
@@ -556,7 +557,7 @@ public sealed class RoomMinimap : MonoBehaviour
         foreach (KeyValuePair<Vector2Int, GeneratedRoomData> pair in roomGenerator.GeneratedMap)
         {
             Vector2Int gridPosition = pair.Value.GridPosition;
-            DrawMarker(gridPosition, markerPositions[gridPosition]);
+            DrawMarker(gridPosition, markerPositions[gridPosition], pair.Value.IsBossRoom);
         }
 
         UpdateCurrentMarker();
@@ -651,14 +652,14 @@ public sealed class RoomMinimap : MonoBehaviour
 
     }
 
-    private void DrawMarker(Vector2Int gridPosition, Vector2 position)
+    private void DrawMarker(Vector2Int gridPosition, Vector2 position, bool isBossRoom)
     {
         RectTransform marker = CreateUiElement($"RoomMarker_{gridPosition.x}_{gridPosition.y}");
         marker.sizeDelta = Vector2.one * markerSize;
         marker.anchoredPosition = position;
 
         Image image = marker.GetComponent<Image>();
-        image.color = roomColor;
+        image.color = isBossRoom ? bossRoomColor : roomColor;
 
         Outline markerOutline = marker.gameObject.AddComponent<Outline>();
         markerOutline.effectColor = roomOutlineColor;

@@ -7,7 +7,6 @@ public sealed class RoomNavigator : MonoBehaviour
     [SerializeField] private RoomGenerator roomGenerator;
     [SerializeField] private Room visibleRoom;
     [SerializeField] private Transform player;
-    [SerializeField] private EnemySpawner enemySpawner;
 
     private Vector2Int currentGridPosition;
     private PlayerInput playerInput;
@@ -25,11 +24,6 @@ public sealed class RoomNavigator : MonoBehaviour
 
         if (visibleRoom == null)
             visibleRoom = FindFirstObjectByType<Room>();
-
-        if (enemySpawner == null)
-            enemySpawner = FindFirstObjectByType<EnemySpawner>();
-
-        SubscribeToEncounterCleared();
 
         if (player == null)
         {
@@ -114,63 +108,18 @@ public sealed class RoomNavigator : MonoBehaviour
     private void ApplyRoom(GeneratedRoomData room)
     {
         currentGridPosition = room.GridPosition;
-        bool encounterStarted = enemySpawner == null
-            || enemySpawner.EnterRoom(room.GridPosition, room.Depth);
-        bool roomWasCleared = enemySpawner == null
-            || enemySpawner.IsRoomCleared(room.GridPosition);
-        RoomDoors unlockedDoors = !encounterStarted || roomWasCleared
-            ? room.ConnectedDoors
-            : RoomDoors.None;
-
-        visibleRoom.SetDoorState(room.Doors, unlockedDoors);
+        visibleRoom.SetDoorState(room.Doors, room.ConnectedDoors);
         IsInitialized = true;
-    }
-
-    private void OnEnable()
-    {
-        SubscribeToEncounterCleared();
     }
 
     private void OnDisable()
     {
-        UnsubscribeFromEncounterCleared();
         StopAllCoroutines();
         RestorePlayerState();
         isTransitioning = false;
 
         if (FadeTransition.Instance != null)
             FadeTransition.Instance.FadeOut();
-    }
-
-    private void OnDestroy()
-    {
-        UnsubscribeFromEncounterCleared();
-    }
-
-    private void SubscribeToEncounterCleared()
-    {
-        if (enemySpawner == null)
-            return;
-
-        enemySpawner.EncounterCleared -= HandleEncounterCleared;
-        enemySpawner.EncounterCleared += HandleEncounterCleared;
-    }
-
-    private void UnsubscribeFromEncounterCleared()
-    {
-        if (enemySpawner != null)
-            enemySpawner.EncounterCleared -= HandleEncounterCleared;
-    }
-
-    private void HandleEncounterCleared(Vector2Int roomPosition)
-    {
-        if (roomPosition != currentGridPosition)
-            return;
-
-        if (!roomGenerator.TryGetRoom(roomPosition, out GeneratedRoomData currentRoom))
-            return;
-
-        visibleRoom.SetDoorState(currentRoom.Doors, currentRoom.ConnectedDoors);
     }
 
     private void RestorePlayerState()
