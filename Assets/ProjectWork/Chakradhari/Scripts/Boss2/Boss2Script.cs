@@ -28,7 +28,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public BaseBoss2State stillState = new Boss2Still();
     public BaseBoss2State deathState = new Boss2Death();
     public Animator anim;
-
+    public GameObject BossUI;
     private NavMeshPath path;
     [Header("Chasing State")]
     public float dirUpdateDelay;
@@ -76,6 +76,10 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         path = new NavMeshPath();
         currentState.EnterState(this);
         SetUpTeleportBlink();
+    }
+    public void ShowBossUI(bool value)
+    {
+        BossUI.SetActive(value);
     }
     public void SetDestination(Vector3 position)
     {
