@@ -243,6 +243,8 @@ public sealed class RoomMinimap : MonoBehaviour
                 Vector3.one * scenePreviewScale);
 
         DrawGizmoRect(panelSize, Vector2.zero, 0f, panelColor);
+        Gizmos.matrix *= Matrix4x4.Scale(new Vector3(1.5f, 0.75f, 1f))
+            * Matrix4x4.Rotate(Quaternion.Euler(0f, 0f, 45f));
         DrawGizmoGrid(contentSize);
 
         DrawGizmoConnections(markerPositions);
@@ -441,15 +443,36 @@ public sealed class RoomMinimap : MonoBehaviour
         panelImage.color = panelColor;
         panelImage.raycastTarget = false;
 
-        GameObject contentObject = new GameObject("RoomMinimapContent", typeof(RectTransform));
-        contentRoot = contentObject.GetComponent<RectTransform>();
-        contentRoot.SetParent(panel, false);
-        contentRoot.anchorMin = new Vector2(0.5f, 0.5f);
-        contentRoot.anchorMax = new Vector2(0.5f, 0.5f);
-        contentRoot.pivot = new Vector2(0.5f, 0.5f);
         Vector2 contentSize = new Vector2(
             Mathf.Max(1f, panelSize.x - panelPadding * 2f),
             Mathf.Max(1f, panelSize.y - panelPadding * 2f));
+
+        RectTransform squashRoot = new GameObject("RoomMinimapSquash", typeof(RectTransform))
+            .GetComponent<RectTransform>();
+        squashRoot.SetParent(panel, false);
+        squashRoot.anchorMin = new Vector2(0.5f, 0.5f);
+        squashRoot.anchorMax = new Vector2(0.5f, 0.5f);
+        squashRoot.pivot = new Vector2(0.5f, 0.5f);
+        squashRoot.sizeDelta = contentSize;
+        squashRoot.anchoredPosition = Vector2.zero;
+        squashRoot.localScale = new Vector3(1.5f, 0.75f, 1f);
+
+        RectTransform rotationRoot = new GameObject("RoomMinimapRotation", typeof(RectTransform))
+            .GetComponent<RectTransform>();
+        rotationRoot.SetParent(squashRoot, false);
+        rotationRoot.anchorMin = new Vector2(0.5f, 0.5f);
+        rotationRoot.anchorMax = new Vector2(0.5f, 0.5f);
+        rotationRoot.pivot = new Vector2(0.5f, 0.5f);
+        rotationRoot.sizeDelta = contentSize;
+        rotationRoot.anchoredPosition = Vector2.zero;
+        rotationRoot.localRotation = Quaternion.Euler(0f, 0f, 45f);
+
+        GameObject contentObject = new GameObject("RoomMinimapContent", typeof(RectTransform));
+        contentRoot = contentObject.GetComponent<RectTransform>();
+        contentRoot.SetParent(rotationRoot, false);
+        contentRoot.anchorMin = new Vector2(0.5f, 0.5f);
+        contentRoot.anchorMax = new Vector2(0.5f, 0.5f);
+        contentRoot.pivot = new Vector2(0.5f, 0.5f);
         contentRoot.sizeDelta = contentSize;
         contentRoot.anchoredPosition = Vector2.zero;
 
