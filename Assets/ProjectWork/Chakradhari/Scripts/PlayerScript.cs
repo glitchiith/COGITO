@@ -1,10 +1,8 @@
 
 //using System.Numerics;
 
-using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.ProBuilder;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(HealthScript))]
 [RequireComponent(typeof(BuffManager))]
@@ -116,6 +114,8 @@ public class PlayerScript : MonoBehaviour
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
         hotbarManager = GetComponent<HotbarManager>();
+        if (uIController == null)
+            uIController = UIController.getInstance();
 
         buffManager.OnActiveTemporaryBuffsChanged += updateStats;
         healthScript = GetComponent<HealthScript>();
@@ -131,6 +131,12 @@ public class PlayerScript : MonoBehaviour
     {
         cameraScript = rs.cameraScript;
         cc.enabled = false;
+        if (rs.uIController != null)
+            uIController = rs.uIController;
+        if (rs.HealthBar != null)
+            healthScript.healthBar = rs.HealthBar;
+        if (rs.HealthBarBackground != null)
+            healthScript.healthBarBackground = rs.HealthBarBackground;
         transform.position = rs.transform.position;
         cc.enabled = true;
         Debug.Log("Set positoin to " + rs.transform.position);
@@ -246,8 +252,12 @@ public class PlayerScript : MonoBehaviour
     }
     void ShowGameOverUI()
     {
-        uIController.GameOver();
-        cameraScript.isGameOver = true;
+        if (uIController == null)
+            uIController = UIController.getInstance();
+        if (uIController != null)
+            uIController.GameOver();
+        if (cameraScript != null)
+            cameraScript.isGameOver = true;
     }
     // Static methods for enemies
     public static Vector3 GetPosition()

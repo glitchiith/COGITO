@@ -29,9 +29,22 @@ public class PG_StoreUI : MonoBehaviour
 
     void Awake()
     {
-        displayBuffs = new Buff[buffCards.Length];
-        displayThrowables = new ThrowableData[throwableCards.Length];
-        displayConsumables = new Consumable[consumableCards.Length];
+        ResolvePlayer();
+        displayBuffs = new Buff[buffCards != null ? buffCards.Length : 0];
+        displayThrowables = new ThrowableData[throwableCards != null ? throwableCards.Length : 0];
+        displayConsumables = new Consumable[consumableCards != null ? consumableCards.Length : 0];
+    }
+
+    private bool ResolvePlayer()
+    {
+        if (playerScript == null)
+            playerScript = FindFirstObjectByType<PlayerScript>();
+
+        if (playerScript != null)
+            return true;
+
+        Debug.LogWarning("[Shop] Could not find the active PlayerScript.", this);
+        return false;
     }
 
     // ================================
@@ -40,6 +53,9 @@ public class PG_StoreUI : MonoBehaviour
 
     public void AssignBuffs()
     {
+        if (!ResolvePlayer())
+            return;
+
         Debug.Log("[Shop] Assigning shop...");
 
         AssignConsumableSlots();
@@ -276,9 +292,4 @@ public class PG_StoreUI : MonoBehaviour
         AssignBuffs();
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.P))
-            StoreUI(true);
-    }
 }

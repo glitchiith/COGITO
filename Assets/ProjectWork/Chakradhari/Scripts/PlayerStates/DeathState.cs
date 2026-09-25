@@ -11,6 +11,7 @@ public class DeathState : BasePlayerState
         base.EnterState(ps);
         //ps.SetSpeed(0);
         ps.playerAnim.SetTrigger("Die");
+       LevelLoader.instance.Invoke(nameof(LevelLoader.LoadEndingLevel), 2f);
     }
     public override void ExitState(PlayerScript ps)
     {

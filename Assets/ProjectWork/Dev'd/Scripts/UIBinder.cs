@@ -9,11 +9,12 @@ public class UIBinder : MonoBehaviour
     [SerializeField] private Button submitButton;
     public GameObject WinCredits; // Reference to the ScoreManager GameObject
     public GameObject Both; // Reference to the ScoreManager GameObject
-    public TextMeshProUGUI deathText; // Reference to the TextMeshProUGUI component of the ScoreManager GameObject
+    public TextMeshProUGUI deathText, scoreText; // Reference to the TextMeshProUGUI component of the ScoreManager GameObject
     // RectTransform rectTransform; // Reference to the RectTransform component of the ScoreManager GameObject
 
     void Start()
     {
+        scoreText.text = ScoreManager.Instance.Score.ToString(); // Update the text with the current score
         WinCredits.SetActive(LevelLoader.instance.hasWon); // Set the active state based on the HasWon property
         if(!LevelLoader.instance.hasWon)
         {

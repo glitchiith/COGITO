@@ -7,6 +7,9 @@ public sealed class RoomNavigator : MonoBehaviour
     [SerializeField] private RoomGenerator roomGenerator;
     [SerializeField] private Room visibleRoom;
     [SerializeField] private Transform player;
+    [SerializeField] private GameObject shopPrefab;
+    [SerializeField] private Vector3 shopLocalOffset = new Vector3(3.89f, 0.5f, 0f);
+    [SerializeField, Min(1)] private int roomsPerShop = 3;
 
     private EnemySpawner enemySpawner;
     private Vector2Int currentGridPosition;
@@ -14,6 +17,8 @@ public sealed class RoomNavigator : MonoBehaviour
     private bool isTransitioning;
     private bool transitionStateCaptured;
     private bool playerInputWasEnabled;
+    private GameObject activeShop;
+    private int roomsClearedSinceShop;
 
     public bool IsInitialized { get; private set; }
     public Vector2Int CurrentGridPosition => currentGridPosition;
@@ -27,6 +32,9 @@ public sealed class RoomNavigator : MonoBehaviour
             visibleRoom = FindFirstObjectByType<Room>();
 
         enemySpawner = FindFirstObjectByType<EnemySpawner>();
+
+        if (PlayerScript.ps != null)
+            player = PlayerScript.ps.transform;
 
         if (player == null)
         {
@@ -43,6 +51,22 @@ public sealed class RoomNavigator : MonoBehaviour
 
     private void Start()
     {
+        if (PlayerScript.ps != null)
+        {
+            player = PlayerScript.ps.transform;
+            playerInput = player.GetComponent<PlayerInput>();
+            CameraScript sceneCamera = FindFirstObjectByType<CameraScript>();
+            if (sceneCamera != null)
+            {
+                PlayerScript.ps.cameraScript = sceneCamera;
+                sceneCamera.player = player;
+                sceneCamera.SetupOffsets(PlayerScript.ps.offset0);
+                sceneCamera.enabled = true;
+                if (PlayerScript.ps.healthScript != null)
+                    PlayerScript.ps.healthScript.enabled = true;
+            }
+        }
+
         if (roomGenerator == null
             || visibleRoom == null
             || player == null
@@ -73,6 +97,7 @@ public sealed class RoomNavigator : MonoBehaviour
         if (!roomGenerator.TryGetRoom(destinationPosition, out GeneratedRoomData destination))
             return false;
 
+        RemoveActiveShop();
         StartCoroutine(Transition(destination));
         return true;
     }
@@ -98,6 +123,22 @@ public sealed class RoomNavigator : MonoBehaviour
         fade.FadeIn();
         yield return new WaitUntil(() => !fade.IsFading);
 
+        if (destination.IsBossRoom)
+        {
+            RestorePlayerState();
+            isTransitioning = false;
+
+            if (LevelLoader.instance == null)
+            {
+                Debug.LogError("The boss transition requires the persistent LevelLoader from the main menu.", this);
+                fade.FadeOut();
+                yield break;
+            }
+
+            LevelLoader.instance.LoadNextLevel();
+            yield break;
+        }
+
         ApplyRoom(destination);
         ResetPlayerToRoomCenter();
 
@@ -122,15 +163,15 @@ public sealed class RoomNavigator : MonoBehaviour
         bool spawnedEncounter = enemySpawner != null
             && enemySpawner.SpawnDebugPlannedRoom(
                 room.GridPosition,
-                () => ClearRoom(room));
+                () => ClearRoom(room, true));
 #else
         bool spawnedEncounter = enemySpawner != null
             && (room.IsBossRoom
-                ? enemySpawner.SpawnForRoom(room.GridPosition, () => ClearRoom(room))
+                ? enemySpawner.SpawnForRoom(room.GridPosition, () => ClearRoom(room, true))
                 : enemySpawner.SpawnBudgetedForRoom(
                     room.GridPosition,
                     room.Depth,
-                    () => ClearRoom(room)));
+                    () => ClearRoom(room, true)));
 #endif
         #endregion
 
@@ -139,20 +180,54 @@ public sealed class RoomNavigator : MonoBehaviour
             return;
         }
 
-        ClearRoom(room);
+        ClearRoom(room, false);
     }
 
-    private void ClearRoom(GeneratedRoomData room)
+    private void ClearRoom(GeneratedRoomData room, bool defeatedEncounter)
     {
         room.MarkCleared();
 
         if (currentGridPosition == room.GridPosition)
             visibleRoom.SetDoorState(room.ConnectedDoors, room.ConnectedDoors, false);
+
+        if (defeatedEncounter && !room.IsBossRoom)
+        {
+            roomsClearedSinceShop++;
+            if (roomsClearedSinceShop >= roomsPerShop)
+            {
+                roomsClearedSinceShop = 0;
+                SpawnShop();
+            }
+        }
+    }
+
+    private void SpawnShop()
+    {
+        RemoveActiveShop();
+
+        if (shopPrefab == null)
+        {
+            Debug.LogWarning("RoomNavigator has no shop prefab assigned.", this);
+            return;
+        }
+
+        Vector3 shopPosition = visibleRoom.transform.TransformPoint(shopLocalOffset);
+        activeShop = Instantiate(shopPrefab, shopPosition, visibleRoom.transform.rotation);
+    }
+
+    private void RemoveActiveShop()
+    {
+        if (activeShop == null)
+            return;
+
+        Destroy(activeShop);
+        activeShop = null;
     }
 
     private void OnDisable()
     {
         StopAllCoroutines();
+        RemoveActiveShop();
         RestorePlayerState();
         isTransitioning = false;
 

@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -17,12 +16,21 @@ public class RespawnScript : MonoBehaviour
     VideoPlayer vp;
     void Start()
     {
-        PlayerScript player = FindAnyObjectByType<PlayerScript>();
+        PlayerScript player = PlayerScript.ps != null
+            ? PlayerScript.ps
+            : FindAnyObjectByType<PlayerScript>();
         if (player != null)
         {
+            uIController = UIController.getInstance();
+            if (uIController != null && player.uIController != null)
+            {
+                HealthBar = player.healthScript.healthBar;
+                HealthBarBackground = player.healthScript.healthBarBackground;
+            }
             player.AssignNewReferences(this);
             cameraScript.player = player.transform;
-            //scrapUI.resourceManager = player.resourceManager;
+            if (scrapUI != null)
+                scrapUI.resourceManager = player.resourceManager;
             player.healthScript.enabled = true;
             cameraScript.enabled = true;
             cameraScript.SetupOffsets(player.offset0);

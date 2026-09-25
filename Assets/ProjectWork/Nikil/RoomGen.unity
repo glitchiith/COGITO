@@ -241,13 +241,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomGenerator
   roomLayoutLibrary: {fileID: 11400000, guid: 7481b8043fbf411e8de9b93e01801065, type: 2}
   generateOnStart: 1
-  minTotalRooms: 15
-  maxTotalRooms: 15
-  minBranches: 6
-  maxBranches: 6
-  maxRoomsPerBranch: 6
+  minTotalRooms: 9
+  maxTotalRooms: 9
+  minBranches: 2
+  maxBranches: 3
+  maxRoomsPerBranch: 4
   maxMapRetries: 15
-  maxDepth: 14
+  maxDepth: 8
   branchChance: 0.2
   terminationChanceByDepth:
     serializedVersion: 2
@@ -1888,6 +1888,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyProfiles: {fileID: 11400000, guid: 43f8c955baa04fe3b11d11dfe2af48da, type: 2}
   profileIndexToSpawn: 5
+  allowedProfileCount: 3
   spawnPoints: {fileID: 1400000011}
   groundRaycastHeight: 50
   groundRaycastDistance: 100
@@ -2321,6 +2322,9 @@ MonoBehaviour:
   roomGenerator: {fileID: 77377917}
   visibleRoom: {fileID: 0}
   player: {fileID: 0}
+  shopPrefab: {fileID: 8695963647607066640, guid: 83bec2b3458f1924f82146c752fdcb17, type: 3}
+  shopLocalOffset: {x: 3.89, y: 0.5, z: 0}
+  roomsPerShop: 3
 --- !u!1 &1638068779
 GameObject:
   m_ObjectHideFlags: 0

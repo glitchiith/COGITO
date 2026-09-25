@@ -4076,6 +4076,7 @@ MonoBehaviour:
   WinCredits: {fileID: 1385592084}
   Both: {fileID: 1243518082}
   deathText: {fileID: 1515526035}
+  scoreText: {fileID: 612246114}
 --- !u!1 &1385592084
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ public sealed class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private EnemyProfiles enemyProfiles;
     [SerializeField, Min(0)] private int profileIndexToSpawn;
+    [SerializeField, Min(1)] private int allowedProfileCount = 3;
     [SerializeField] private Transform spawnPoints;
     [SerializeField, Min(0f)] private float groundRaycastHeight = 20f;
     [SerializeField, Min(0f)] private float groundRaycastDistance = 100f;
@@ -33,6 +34,8 @@ public sealed class EnemySpawner : MonoBehaviour
             Debug.LogError("EnemySpawner requires an EnemyProfiles asset with a profile list.", this);
             return;
         }
+
+        allowedProfileCount = Mathf.Clamp(allowedProfileCount, 1, enemyProfiles.profiles.Count);
 
         if (profileIndexToSpawn >= 0
             && profileIndexToSpawn < enemyProfiles.profiles.Count
@@ -163,6 +166,9 @@ public sealed class EnemySpawner : MonoBehaviour
 
     private bool IsEligibleProfile(int index, float remainingBudget, int[] roomSpawnCounts)
     {
+        if (index < 0 || index >= allowedProfileCount)
+            return false;
+
         EnemyProfile candidate = enemyProfiles.profiles[index];
         return candidate != null
             && candidate.prefab != null

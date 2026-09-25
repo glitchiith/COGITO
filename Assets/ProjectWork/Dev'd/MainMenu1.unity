@@ -3340,7 +3340,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   transition: {fileID: 5593155230026450554}
   transitionTime: 1
-  hasWon: 1
+  hasWon: 0
   deathString: 'player, YOU MUST NOT GIVE UP!
 
     STAY DETERMINED TILL THE END...!'

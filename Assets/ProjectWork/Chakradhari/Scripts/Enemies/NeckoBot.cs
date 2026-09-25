@@ -22,7 +22,6 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
     public float laserGrowDelay = 0.5f;
     public float laserStartDelay = 0.7f;
     public float maxRotateVelocity = 50f;
-    Vector3 lookOffset;
     public Transform laserStart;
     public LayerMask noLaser;
     public float cleanTime = 3f;
@@ -34,10 +33,6 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponent<Animator>();
         lr = GetComponent<LineRenderer>();
-    }
-    void Start()
-    {
-        lookOffset = Vector3.up * transform.position.y;
     }
     void Update()
     {
@@ -53,7 +48,8 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
             if (Vector3.Distance(PlayerScript.GetPosition(), transform.position) < agent.stoppingDistance)
             {
                 shouldChase = false;
-                agent.SetDestination(transform.position);
+                agent.isStopped = true;
+                agent.ResetPath();
                 laserCoroutine = StartCoroutine(Laser());
             }
         }
@@ -84,15 +80,18 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
         while (laserTimer < laserTime)
         {
             laserTimer += Time.deltaTime;
-            transform.rotation = Quaternion.RotateTowards(
-                transform.rotation,
-                Quaternion.LookRotation(PlayerScript.GetPosition() + lookOffset - transform.position, Vector3.up),
-                Time.deltaTime * maxRotateVelocity
-            );
+            Vector3 toPlayer = PlayerScript.GetPosition() - transform.position;
+            toPlayer.y = 0f;
+            if (toPlayer.sqrMagnitude > 0.0001f)
+                transform.rotation = Quaternion.RotateTowards(
+                    transform.rotation,
+                    Quaternion.LookRotation(toPlayer, Vector3.up),
+                    Time.deltaTime * maxRotateVelocity);
             ShootLaser();
             yield return null;
         }
         shouldChase = true;
+        agent.isStopped = false;
         agent.updateRotation = true;
         anim.SetBool(AttackHash, false);
         laserParticleScript.StopParticles();

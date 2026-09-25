@@ -19,7 +19,6 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     public Animator anim;
     bool shouldChase = true;
     Coroutine AttackCoroutine; 
-    Vector3 lookOffset;
     public LayerMask playerLayer;
     [Header("Attack Settings")]
     public float forwardOffset = 2f;
@@ -33,10 +32,6 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-    }
-    void Start()
-    {
-        lookOffset = Vector3.up * transform.position.y;
     }
     void Update()
     {
@@ -52,7 +47,9 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
             if (Vector3.Distance(PlayerScript.GetPosition(), transform.position) < agent.stoppingDistance)
             {
                 shouldChase = false;
-                agent.SetDestination(transform.position);
+                agent.isStopped = true;
+                agent.ResetPath();
+                anim.SetBool(WalkHash, false);
                 AttackCoroutine = StartCoroutine(Attack());
             }
         }
@@ -70,7 +67,10 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
                 timer = 0f;
             }
             agent.updateRotation = false;
-            transform.LookAt(PlayerScript.GetPosition() + lookOffset);
+            Vector3 toPlayer = PlayerScript.GetPosition() - transform.position;
+            toPlayer.y = 0f;
+            if (toPlayer.sqrMagnitude > 0.0001f)
+                transform.rotation = Quaternion.LookRotation(toPlayer, Vector3.up);
             if (Vector3.Distance(PlayerScript.GetPosition(), transform.position) > agent.stoppingDistance)
             {
                 break;
@@ -80,6 +80,7 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
         anim.SetBool(AttackHash, false);
         shouldChase = true;
         agent.updateRotation = true;
+        agent.isStopped = false;
         yield break;
     }
     void DamagePlayer()
@@ -103,6 +104,8 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     public void Die()
     {
         shouldChase = false;
+        agent.isStopped = true;
+        agent.ResetPath();
         if(AttackCoroutine != null)
         {
             StopCoroutine(AttackCoroutine);
