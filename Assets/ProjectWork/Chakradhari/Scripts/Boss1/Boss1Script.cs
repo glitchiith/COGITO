@@ -174,12 +174,12 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
                     return;
                 }
                 float rand = Random.value;
-                if (rand < 0f)
+                if (rand < 0.3f)
                 {
                     Debug.Log("[Boss1Script]Choosing slam");
                     slamState.EnterState(this);
                 }
-                else if (rand < 1.1f)
+                else if (rand < 0.6f)
                 {
                     Debug.Log("[Boss1Script]Choosing Laser");
                     laserState.EnterState(this);
@@ -222,5 +222,10 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
         Debug.Log("Killing the boss1");
         door.SetActive(true);
         doorCollider.isTrigger = true;
+        Invoke(nameof(removeGameObject), deathTime);
+    }
+    void removeGameObject()
+    {
+        Destroy(gameObject);
     }
 }

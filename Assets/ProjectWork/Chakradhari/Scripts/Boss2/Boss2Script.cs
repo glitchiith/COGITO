@@ -180,11 +180,11 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         if (nextState == null)
         {
             float rand = Random.value;
-            if (rand < 0f)
+            if (rand < 0.3f)
             {
                 spinState.EnterState(this);
             }
-            else if (rand < 0.9f)
+            else if (rand < 0.7f)
             {
                 dashState.EnterState(this);
             }

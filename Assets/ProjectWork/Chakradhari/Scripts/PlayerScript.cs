@@ -130,7 +130,10 @@ public class PlayerScript : MonoBehaviour
     public void AssignNewReferences(RespawnScript rs)
     {
         cameraScript = rs.cameraScript;
+        cc.enabled = false;
         transform.position = rs.transform.position;
+        cc.enabled = true;
+        Debug.Log("Set positoin to " + rs.transform.position);
     }
     private void OnDestroy()
     {
