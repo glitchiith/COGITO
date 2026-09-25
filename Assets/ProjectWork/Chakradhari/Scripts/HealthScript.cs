@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -51,7 +52,7 @@ public class HealthScript : MonoBehaviour
             AudioManager.instance.PlaySFX("Player Hit");
             hitSoundTimer = hitSoundCooldown;
         }
-        Debug.Log("Current health" + targetHealth + " defemce "+ defenceModifier);
+        Debug.Log("Current health" + targetHealth + " defemce " + defenceModifier);
         if (targetHealth < 0)
         {
             print("Game Over");

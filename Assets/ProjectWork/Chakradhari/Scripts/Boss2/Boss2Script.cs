@@ -64,6 +64,9 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public float deathTime = 3f;
     public int deathPoints = 70;
     public float maxTileSpawnRadius = 104f;
+    public int nextScene = 2;
+     public GameObject door;
+    public BoxCollider doorCollider;
     // bool isTeleporting = false;
     void Awake()
     {
@@ -209,9 +212,10 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     }
     public void Die()
     {
-        LevelLoader.instance.LoadLevel(2);
         StopCoroutine(laserCoroutine);
         ChangeState(deathState);
+        door.SetActive(true);
+        doorCollider.isTrigger = true;
     }
     void SetUpTeleportBlink()
     {

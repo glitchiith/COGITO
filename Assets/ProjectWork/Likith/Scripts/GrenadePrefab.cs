@@ -19,7 +19,14 @@ public class GrenadePrefab : MonoBehaviour
 
     private void Explode()
     {
-
+        if (explosionEffectPrefab != null)
+        {
+            GameObject explosion = Instantiate(
+                explosionEffectPrefab,
+                transform.position,
+                Quaternion.identity
+            );
+        }
 
         Collider[] hits = Physics.OverlapSphere(
             transform.position, 

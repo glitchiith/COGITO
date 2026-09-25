@@ -133,10 +133,14 @@ void Update()
 
         Vector3 spawnPos = transform.position + transform.up * 1.5f + transform.forward * 2f;
 
+        Quaternion rotation =
+            transform.rotation *
+            Quaternion.Euler(currentThrowable.RotationOffset);
+
         GameObject thrown = Instantiate(
             currentThrowable.Prefab,
             spawnPos,
-            currentThrowable.Prefab.transform.rotation
+            rotation
         );
 
         if (thrown != null)

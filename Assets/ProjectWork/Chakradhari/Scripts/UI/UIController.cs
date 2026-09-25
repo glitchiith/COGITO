@@ -9,7 +9,8 @@ public enum UIState
     gameOver,
     setting,
     tutorial,
-    confirmDialog
+    confirmDialog,
+    none
 }
 public class UIController : MonoBehaviour
 {
@@ -34,6 +35,7 @@ public class UIController : MonoBehaviour
         else
         {
             Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
     }
     void Start()
@@ -46,6 +48,10 @@ public class UIController : MonoBehaviour
     }
     public void SetUI(int idx)
     {
+        if (idx == (int)UIState.none)
+        {
+            UIStates[currentUIIdx].SetActive(false);
+        }
         if (UIStates[idx] != null)
         {
             //Debug.Log("Setting ui to " + idx + " Current " + currentUIIdx);
@@ -73,7 +79,7 @@ public class UIController : MonoBehaviour
         currentUIIdx = (int)UIState.pause;
         Time.timeScale = final ? 0 : 1;
     }
-    public void UpdateTempBuff(IReadOnlyList<Buff> storedBuffList,IReadOnlyList<ActiveBuff> activeBuffs, float speed)
+    public void UpdateTempBuff(IReadOnlyList<Buff> storedBuffList, IReadOnlyList<ActiveBuff> activeBuffs, float speed)
     {
         this.storedBuffList = storedBuffList;
         this.activeBuffsList = activeBuffs;
@@ -86,7 +92,7 @@ public class UIController : MonoBehaviour
     public void UpdatePlayerUI()
     {
         Debug.Log("[UIController] UpdatePlayerUI()");
-        playerUIScript.updateUI(storedBuffList,activeBuffsList, speed);
+        playerUIScript.updateUI(storedBuffList, activeBuffsList, speed);
     }
     void UpdateStoreUI()
     {
@@ -110,6 +116,6 @@ public class UIController : MonoBehaviour
     public void GameOver()
     {
         //SetUI((int)UIState.gameOver);
-        LevelLoader.instance.LoadLevel(2);
+        //LevelLoader.instance.LoadLevel(2);
     }
 }

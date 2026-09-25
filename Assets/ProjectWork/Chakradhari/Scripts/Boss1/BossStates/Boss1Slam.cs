@@ -53,10 +53,6 @@ public class Boss1Slam : BaseBoss1State
                             true,
                             bs.slamPenalty);
                     }
-                    if (c.TryGetComponent(out PlayerScript ps))
-                    {
-                        ps.applyRecoil(bs.player.position - bs.transform.position, bs.slamForce);
-                    }
                 }
                 if (c.TryGetComponent(out Rigidbody rb))
                 {
