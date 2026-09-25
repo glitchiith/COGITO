@@ -6,10 +6,7 @@ using UnityEngine.Video;
 public class RespawnScript : MonoBehaviour
 {
     public CameraScript cameraScript;
-    public UIController uIController;
-    public Slider HealthBar;
-    public Slider HealthBarBackground;
-    public ScrapUI scrapUI;
+    //public ScrapUI scrapUI;
     public Boss1Script boss1Script;
     public Boss2Script boss2Script;
     // public PlayerStatsHUD playerStatsHUD;
@@ -25,7 +22,7 @@ public class RespawnScript : MonoBehaviour
         {
             player.AssignNewReferences(this);
             cameraScript.player = player.transform;
-            scrapUI.resourceManager = player.resourceManager;
+            //scrapUI.resourceManager = player.resourceManager;
             player.healthScript.enabled = true;
             cameraScript.enabled = true;
             cameraScript.SetupOffsets(player.offset0);

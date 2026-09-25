@@ -130,9 +130,6 @@ public class PlayerScript : MonoBehaviour
     public void AssignNewReferences(RespawnScript rs)
     {
         cameraScript = rs.cameraScript;
-        uIController = rs.uIController;
-        healthScript.healthBar = rs.HealthBar;
-        healthScript.healthBarBackground = rs.HealthBarBackground;
         transform.position = rs.transform.position;
     }
     private void OnDestroy()
@@ -314,7 +311,7 @@ public class PlayerScript : MonoBehaviour
     void OnMouseMove(InputValue inputValue)
     {
         Vector2 dir = inputValue.Get<Vector2>();
-        Debug.Log(dir+ "("+ Screen.width +","+ Screen.height +")");
+        //Debug.Log(dir+ "("+ Screen.width +","+ Screen.height +")");
         Ray ray = Camera.main.ScreenPointToRay(dir);
         //Debug.Log("CameHere");
         if (Physics.Raycast(
