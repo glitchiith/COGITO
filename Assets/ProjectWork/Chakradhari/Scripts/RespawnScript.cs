@@ -5,7 +5,10 @@ using UnityEngine.Video;
 public class RespawnScript : MonoBehaviour
 {
     public CameraScript cameraScript;
-    //public ScrapUI scrapUI;
+    public UIController uIController;
+    public Slider HealthBar;
+    public Slider HealthBarBackground;
+    public ScrapUI scrapUI;
     public Boss1Script boss1Script;
     public Boss2Script boss2Script;
     // public PlayerStatsHUD playerStatsHUD;
