@@ -136,6 +136,10 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
                 hs.TakeDamage(laserDamageSpeed * Time.deltaTime, false,
                     attackPenalty, this, true);
             }
+            if (ray.collider.TryGetComponent(out EnemyHealthScript ehs))
+            {
+                ehs.TakeDamage(laserDamageSpeed * Time.deltaTime, false);
+            }
             //Invoke(nameof(StopLaser), laserLifetime);
         }
     }

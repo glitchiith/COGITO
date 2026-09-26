@@ -26,6 +26,11 @@ public class BulletScript : MonoBehaviour
             hasHit = true;
             hs.TakeDamage(hitDamage, false, attackPenalty, this);
             Destroy(gameObject);
+        }else if (!hasHit && other.TryGetComponent(out EnemyHealthScript ehs))
+        {
+            hasHit = true;
+            ehs.TakeDamage(hitDamage, false);
+            Destroy(gameObject);
         }
     }
 }
