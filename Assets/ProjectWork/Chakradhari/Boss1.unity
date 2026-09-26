@@ -299,6 +299,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &142332294
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382881592869245564, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508225565592388867, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5ac1cc13ced160e4780a540000880566, type: 3}
 --- !u!1 &200688558
 GameObject:
   m_ObjectHideFlags: 0
@@ -1204,7 +1261,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &774317474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12148,8 +12205,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnScript
   cameraScript: {fileID: 1857484390}
+  uIController: {fileID: 0}
+  HealthBar: {fileID: 0}
+  HealthBarBackground: {fileID: 0}
+  scrapUI: {fileID: 0}
   boss1Script: {fileID: 790446615317417887}
   boss2Script: {fileID: 0}
+  bossHud: {fileID: 774317473}
+  webVideoFileName: Boss1Extended.mp4
 --- !u!328 &1920040192
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -12158,7 +12221,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1920040189}
   m_Enabled: 1
-  m_VideoClip: {fileID: 0}
+  m_VideoClip: {fileID: 32900000, guid: e1e8258ba339de24db20197dcacfc47e, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 1857484387}
@@ -12170,7 +12233,7 @@ VideoPlayer:
   m_AspectRatio: 2
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 0.5
+  m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
   m_TargetAudioSources:
   - {fileID: 0}
@@ -12180,7 +12243,7 @@ VideoPlayer:
   m_EnabledAudioTracks: 01
   m_DirectAudioMutes: 00
   m_ControlledAudioTrackCount: 1
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_SkipOnDrop: 1
   m_Looping: 0
   m_WaitForFirstFrame: 1
@@ -12728,3 +12791,4 @@ SceneRoots:
   - {fileID: 774317477}
   - {fileID: 2064393671}
   - {fileID: 1083096987}
+  - {fileID: 142332294}

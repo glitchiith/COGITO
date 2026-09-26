@@ -263,12 +263,34 @@ public class PlayerScript : MonoBehaviour
             transform.position
         );
     }
+    public void SetControlsEnabled(bool enabled)
+    {
+        if (!enabled)
+        {
+            moveInput = Vector2.zero;
+            velocity = Vector3.zero;
+            jump = false;
+            SetSpeed(0f);
+        }
+
+        PlayerInput input = GetComponent<PlayerInput>();
+        if (input != null)
+            input.enabled = enabled;
+    }
     public void GameOver()
     {
         if (isDead)
             return;
 
         isDead = true;
+        SetControlsEnabled(false);
+        if (uIController != null)
+        {
+            uIController.enabled = false;
+            var raycaster = uIController.GetComponent<UnityEngine.UI.GraphicRaycaster>();
+            if (raycaster != null)
+                raycaster.enabled = false;
+        }
         ScoreManager.Instance?.FinishRun(false, this);
         ChangeState(PlayerState.death);
         healthScript.enabled = false;

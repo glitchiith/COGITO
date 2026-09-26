@@ -59,7 +59,7 @@ public class HealthScript : MonoBehaviour
             //Debug.Log("[HealthScript] Entering stall");
             ps.StallNow(damageStallTime);
         }
-        targetHealth -= appliedDamage;
+        targetHealth = Mathf.Max(0f, targetHealth - appliedDamage);
 
         if (hitSoundTimer <= 0f)
         {
@@ -67,8 +67,10 @@ public class HealthScript : MonoBehaviour
             hitSoundTimer = hitSoundCooldown;
         }
         Debug.Log("Current health" + targetHealth + " defemce " + defenceModifier);
-        if (targetHealth < 0)
+        if (targetHealth <= 0f)
         {
+            if (healthBar != null)
+                healthBar.value = 0f;
             print("Game Over");
             ps.GameOver();
         }

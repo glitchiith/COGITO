@@ -27,6 +27,7 @@ public class Boss1Chasing : BaseBoss1State
         if (timer > bs.maxChaseTime)
         {
             bs.ChangeState();
+            return;
         }
         if (timer < bs.minChaseTime)
         {

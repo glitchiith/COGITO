@@ -63,6 +63,7 @@ public class Boss1Rolling : BaseBoss1State, IBoss1Trigger
         if (timer > bs.rollTime)
         {
             bs.ChangeState(bs.chasingState);
+            return;
         }
         bs.rotateRig.transform.RotateAround(bs.rotatePivote.transform.position,bs.transform.right, Time.deltaTime*bs.rollSpeed*bs.rollSpinFactor);
     }

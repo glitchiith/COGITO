@@ -18,7 +18,6 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     Vector3 lookDirection;
     public CharacterController cc;
     public float maxSpeed = 20f;
-    public float maxIdleTime = 3f;
     public float rotateSpeed = 10f;
 
     //States of player
@@ -172,9 +171,12 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
             currentState.ExitState(this);
             if (currentState.state == Boss1State.Chase)
             {
-                if (distance < distanceToStop)
+                if (distance < Mathf.Max(distanceToStop, minLaserDistance))
                 {
-                    laserState.EnterState(this);
+                    if (Random.value < 0.5f)
+                        slamState.EnterState(this);
+                    else
+                        rollingState.EnterState(this);
                     return;
                 }
                 float rand = Random.value;
