@@ -341,9 +341,6 @@ public class PlayerScript : MonoBehaviour
     }
     void OnCameraViewChange(InputValue inputValue)
     {
-        // if (!CameraRotationSetting.Enabled)
-        //     return;
-
         float val = inputValue.Get<float>();
         if (val > 0)
         {
