@@ -18,13 +18,17 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     public float dirUpdateTime = 2f;
     public Animator anim;
     bool shouldChase = true;
-    Coroutine AttackCoroutine; 
+    Coroutine AttackCoroutine;
     public LayerMask playerLayer;
     [Header("Attack Settings")]
     public float forwardOffset = 2f;
     public float upwardOffset = 1f;
     public float size = 2f;
     public LayerMask noTouch;
+    public float cooldownTime = 2f;
+    float currentCooldown = 0f;
+    public int continuousAttacks = 4;
+    int attackCount = 0;
     void OnDrawGizmos()
     {
         Gizmos.DrawSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size);
@@ -57,14 +61,28 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     IEnumerator Attack()
     {
         float timer = 0f;
-        anim.SetBool(AttackHash, true);
+        while (currentCooldown > 0)
+        {
+            currentCooldown -= Time.deltaTime;
+            yield return null;
+        }
         while (true)
         {
             timer += Time.deltaTime;
             if (timer > attackTimer)
             {
+                if (attackCount >= continuousAttacks)
+                {
+                    attackCount = 0;
+                    currentCooldown = cooldownTime;
+                    break;
+                }
+                else
+                {
+                    timer = 0f;
+                }
+                anim.SetBool(AttackHash, true);
                 DamagePlayer();
-                timer = 0f;
             }
             agent.updateRotation = false;
             Vector3 toPlayer = PlayerScript.GetPosition() - transform.position;
@@ -85,13 +103,19 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     }
     void DamagePlayer()
     {
+        if (attackCount == continuousAttacks)
+        {
+            currentCooldown = cooldownTime;
+            attackCount = 0;
+            return;
+        }
         Collider[] colliders = Physics.OverlapSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size, noTouch);
         if (colliders.Length != 0)
         {
             if (colliders[0].TryGetComponent(out HealthScript hs))
             {
                 hs.TakeDamage(attackDamage, false, attackPenalty, this);
-
+                attackCount++;
                 AudioManager.instance.PlaySFXAtPosition(
                     "NekoBot scratch",
                     transform.position
@@ -105,7 +129,7 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
         shouldChase = false;
         agent.isStopped = true;
         agent.ResetPath();
-        if(AttackCoroutine != null)
+        if (AttackCoroutine != null)
         {
             StopCoroutine(AttackCoroutine);
         }

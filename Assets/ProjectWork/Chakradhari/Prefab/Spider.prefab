@@ -247,7 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
   maxHealth: 55
   healthDisplay: {fileID: 0}
-  scrapeVal: 0
+  scrapeVal: 2
 --- !u!1001 &2624008008250733804
 PrefabInstance:
   m_ObjectHideFlags: 0

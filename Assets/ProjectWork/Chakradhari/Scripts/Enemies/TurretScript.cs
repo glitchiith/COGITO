@@ -15,6 +15,9 @@ public class TurretScript : MonoBehaviour, IEnemyHealth
     float nextTime = 0f;
     bool canShoot = true;
     public float deathTime = 2f;
+    public int continuousNum = 5;
+    int bulletCounter = 0;
+    public float reloadTime = 3f;
     Animator anim;
     Quaternion deathRotation;
     void Start()
@@ -49,6 +52,13 @@ public class TurretScript : MonoBehaviour, IEnemyHealth
             "Turret Blast",
             bulletSpawn.position
         );
+        if (bulletCounter >= continuousNum)
+        {
+            bulletCounter = 0;
+            nextTime = reloadTime;
+            return;
+        }
+        bulletCounter += 1;
         GameObject shot = Instantiate(bulletPair, bulletSpawn.position, lookController.transform.rotation);
         foreach (BulletScript bullet in shot.GetComponentsInChildren<BulletScript>())
             bullet.SetDamage(12f);

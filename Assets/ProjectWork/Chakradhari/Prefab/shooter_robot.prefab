@@ -228,6 +228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NeckoBot
   deathPoints: 10
   attackPenalty: 1
+  minPlayerDistance: 20
   dirUpdateTime: 0.5
   laserDamageSpeed: 6
   laserTime: 5
@@ -364,7 +365,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
   maxHealth: 25
   healthDisplay: {fileID: 0}
-  scrapeVal: 0
+  scrapeVal: 2
 --- !u!65 &3383027389128159320
 BoxCollider:
   m_ObjectHideFlags: 0

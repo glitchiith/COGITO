@@ -1402,7 +1402,7 @@ MonoBehaviour:
   deathPoints: 10
   attackPenalty: 1
   attackDamage: 10
-  attackTimer: 0.5
+  attackTimer: 1
   dirUpdateTime: 1
   anim: {fileID: 4891098767778589573}
   playerLayer:
@@ -1414,6 +1414,8 @@ MonoBehaviour:
   noTouch:
     serializedVersion: 2
     m_Bits: 128
+  cooldownTime: 4
+  continuousAttacks: 4
 --- !u!114 &7598897252030741936
 MonoBehaviour:
   m_ObjectHideFlags: 0

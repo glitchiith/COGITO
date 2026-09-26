@@ -117,7 +117,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -153,7 +153,6 @@ MonoBehaviour:
   player: {fileID: 0}
   rotateVelocity: 200
   playerPos: {x: 0, y: 0, z: 0}
-  rotateThreshold: 1
   shouldSwitch: 0
   edgeSize: 0
   offsets:
@@ -165,3 +164,4 @@ MonoBehaviour:
   minCameraSize: 10
   cameraEdgeBuffer: 3
   camDampTime: 0.1
+  isGameOver: 0

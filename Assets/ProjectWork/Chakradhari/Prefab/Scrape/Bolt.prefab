@@ -83,6 +83,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  scrapVal: 1
   launchSpeed: 2
 --- !u!114 &7004249605266097681
 MonoBehaviour:
@@ -96,7 +97,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d167af75b94fcb429aacab17c8d0fb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RemoveLaterScrapInteractionScript
-  scrapVal: 1
 --- !u!135 &7730992004590989234
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -116,7 +116,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.52
+  m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1693310877349386844
 PrefabInstance:
