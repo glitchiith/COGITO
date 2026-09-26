@@ -79,7 +79,6 @@ public class ScoreManager : MonoBehaviour
         PublishScore();
     }
 
-    // Penalties stay flat, so a good multiplier does not double a death penalty.
     public void RemoveScore(int amount)
     {
         if (amount < 0)
@@ -255,8 +254,6 @@ public class ScoreManager : MonoBehaviour
             return;
 
         EndFloor(false);
-        if (!won)
-            RemoveScore(400);
 
         if (player != null)
         {

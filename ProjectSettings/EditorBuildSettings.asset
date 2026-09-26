@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/ProjectWork/Nikil/RoomGen.unity
     guid: ba30e3712f472255e8787c5973ed3942
-  - enabled: 1
+  - enabled: 0
     path: Assets/ProjectWork/Chakradhari/Boss1.unity
     guid: 40f3309e46fe89028861405e4a1e1989
   - enabled: 0
