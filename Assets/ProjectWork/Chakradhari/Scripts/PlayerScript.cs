@@ -110,7 +110,7 @@ public class PlayerScript : MonoBehaviour
     }
     void Start()
     {
-        offset0 = cameraScript.transform.position - transform.position;
+        offset0 = new Vector3(-15.47f, 21.75f, -15.47f);
         cameraScript.SetupOffsets(offset0);
         resourceManager = GetComponent<ResourceManager>();
         shockSystem = GetComponent<ParticleSystem>();
@@ -134,7 +134,7 @@ public class PlayerScript : MonoBehaviour
         UpdateUI();
         currentState = normalState;
         healthScript.enabled = true;
-        cameraScript.enabled  = true;
+        cameraScript.enabled = true;
     }
     public void AssignNewReferences(RespawnScript rs)
     {
@@ -272,7 +272,7 @@ public class PlayerScript : MonoBehaviour
         ScoreManager.Instance?.FinishRun(false, this);
         ChangeState(PlayerState.death);
         healthScript.enabled = false;
-        cameraScript.enabled  = false;
+        cameraScript.enabled = false;
         Invoke(nameof(ShowGameOverUI), deathDelay);
     }
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -303,7 +303,7 @@ public class PlayerScript : MonoBehaviour
     }
     public static void haltPlayer()
     {
-        if(ps != null)
+        if (ps != null)
         {
             ps.healthScript.enabled = false;
             ps.cameraScript.enabled = false;
@@ -317,7 +317,7 @@ public class PlayerScript : MonoBehaviour
     }
     void OnPunch()
     {
-        if (currentState.state != PlayerState.punch)
+        if (currentState.state == PlayerState.NormalMoving)
         {
             ChangeState(PlayerState.punch);
         }
@@ -341,8 +341,8 @@ public class PlayerScript : MonoBehaviour
     }
     void OnCameraViewChange(InputValue inputValue)
     {
-        if (!CameraRotationSetting.Enabled)
-            return;
+        // if (!CameraRotationSetting.Enabled)
+        //     return;
 
         float val = inputValue.Get<float>();
         if (val > 0)

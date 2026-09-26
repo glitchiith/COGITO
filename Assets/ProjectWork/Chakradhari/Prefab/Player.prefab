@@ -83,13 +83,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   cameraScript: {fileID: 0}
+  offset0: {x: 0, y: 0, z: 0}
   stallTime: 3
   velocity: {x: 0, y: 0, z: 0}
   forwardDir: {x: 0, y: 0, z: 0}
   rightDir: {x: 0, y: 0, z: 0}
   maxTurnSpeed: 300
   cc: {fileID: 3591655888764116068}
-  normalSpeed: 10
+  normalSpeed: 30
   currentSpeed: 0
   _speed: 0
   groundLayer:
@@ -115,9 +116,9 @@ MonoBehaviour:
   normalPunch: {fileID: 11400000, guid: d0114ac3381abfee5a52fc295df45185, type: 2}
   otherAttacks:
   - {fileID: 11400000, guid: a273fdf15a7156c28a595778339173e3, type: 2}
-  forwardOffset: 3
+  forwardOffset: 2.5
   upwardOffset: 2
-  size: 2
+  size: 3
   throwableController: {fileID: 1719131011026138110}
   dogeTime: 1
   dogeSpeed: 20

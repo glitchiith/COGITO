@@ -15,6 +15,7 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
     NavMeshAgent agent;
     Animator anim;
     bool shouldChase = true;
+    public float minPlayerDistance = 10f;
     float timer = 0f;
     public float dirUpdateTime = 2f;
     public float laserDamageSpeed = 1f;
@@ -30,6 +31,7 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
     LineRenderer lr;
     void Awake()
     {
+        minPlayerDistance *= minPlayerDistance;
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponent<Animator>();
         lr = GetComponent<LineRenderer>();
@@ -82,11 +84,17 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
             laserTimer += Time.deltaTime;
             Vector3 toPlayer = PlayerScript.GetPosition() - transform.position;
             toPlayer.y = 0f;
-            if (toPlayer.sqrMagnitude > 0.0001f)
+            if (toPlayer.sqrMagnitude < minPlayerDistance && toPlayer.sqrMagnitude > 0.001f)
+            {
                 transform.rotation = Quaternion.RotateTowards(
                     transform.rotation,
                     Quaternion.LookRotation(toPlayer, Vector3.up),
                     Time.deltaTime * maxRotateVelocity);
+            }
+            else
+            {
+                break;
+            }
             ShootLaser();
             yield return null;
         }
@@ -134,7 +142,7 @@ public class NeckoBot : MonoBehaviour, IEnemyHealth
 
     public void Die()
     {
-        if(laserCoroutine != null)
+        if (laserCoroutine != null)
         {
             StopCoroutine(laserCoroutine);
             Debug.Log("Stopped Laser Coroutine");
