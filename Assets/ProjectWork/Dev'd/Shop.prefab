@@ -7186,7 +7186,6 @@ GameObject:
   - component: {fileID: 1155843791689907676}
   - component: {fileID: 840642978196135544}
   - component: {fileID: 8145188689089883285}
-  - component: {fileID: 8018715302402437834}
   m_Layer: 0
   m_Name: Shop
   m_TagString: Untagged
@@ -7315,18 +7314,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopZone
   storeUI: {fileID: 4498979908766015491}
---- !u!114 &8018715302402437834
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8695963647607066640}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4762be6615920a0429634bb499bb2d17, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FinalShopController
 --- !u!1 &8859787434532554922
 GameObject:
   m_ObjectHideFlags: 0

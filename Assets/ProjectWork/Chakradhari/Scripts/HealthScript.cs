@@ -26,7 +26,10 @@ public class HealthScript : MonoBehaviour
     {
         targetHealth = normalHealth;
         _maxHealth = normalHealth;
-        SyncHealthBars(true);
+        if (healthBar != null)
+            healthBar.value = targetHealth;
+        if (healthBarBackground != null)
+            healthBarBackground.value = _maxHealth;
     }
     void Update()
     {
@@ -83,28 +86,18 @@ public class HealthScript : MonoBehaviour
         {
             targetHealth = _maxHealth;
         }
-        SyncHealthBars(false);
+        if (healthBarBackground != null)
+            healthBarBackground.value = _maxHealth;
     }
     public void BindHealthBars(Slider foreground, Slider background)
     {
         healthBar = foreground;
         healthBarBackground = background;
         healthVelocity = 0f;
-        SyncHealthBars(true);
-    }
-    private void SyncHealthBars(bool syncForegroundValue)
-    {
-        if (healthBarBackground != null)
-        {
-            healthBarBackground.maxValue = _maxHealth;
-            healthBarBackground.value = _maxHealth;
-        }
         if (healthBar != null)
-        {
-            healthBar.maxValue = _maxHealth;
-            if (syncForegroundValue)
-                healthBar.value = Mathf.Clamp(targetHealth, 0f, _maxHealth);
-        }
+            healthBar.value = Mathf.Clamp(targetHealth, 0f, _maxHealth);
+        if (healthBarBackground != null)
+            healthBarBackground.value = _maxHealth;
     }
     public float Heal(float health)
     {

@@ -170,4 +170,8 @@ public class UIController : MonoBehaviour
         //SetUI((int)UIState.gameOver);
         //LevelLoader.instance.LoadLevel(2);
     }
+    public void ReturnToMainMenu()
+    {
+        LevelLoader.instance.LoadLevel(0);
+    }
 }

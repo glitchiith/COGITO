@@ -8,16 +8,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/ProjectWork/Dev'd/MainMenu1.unity
     guid: 1805ce8eb556f4245a1c698497d9faa9
-  - enabled: 0
+  - enabled: 1
     path: Assets/ProjectWork/Nikil/RoomGen.unity
     guid: ba30e3712f472255e8787c5973ed3942
-  - enabled: 0
+  - enabled: 1
     path: Assets/ProjectWork/Chakradhari/Boss1.unity
     guid: 40f3309e46fe89028861405e4a1e1989
-  - enabled: 0
+  - enabled: 1
     path: Assets/ProjectWork/Nikil/RoomGen_Floor2.unity
     guid: cf13260e347c8c14b9aa7f741d720c51
-  - enabled: 0
+  - enabled: 1
     path: Assets/ProjectWork/Chakradhari/Boss2Final.unity
     guid: 5a295d44d659a03799ee578c4c634f14
   - enabled: 1
