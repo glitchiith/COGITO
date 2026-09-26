@@ -10,7 +10,9 @@ public class HealthPotion : Consumable
 
     public override void Use(PlayerScript player)
     {
-        player.healthScript.Heal(HealAmount);
+        float restored = player.healthScript.Heal(HealAmount);
+        if (restored >= 15f)
+            ScoreManager.Instance?.RegisterEffectiveConsumableUse();
         Debug.Log($"[HealthPotion] Healed {HealAmount} HP");
     }
 }

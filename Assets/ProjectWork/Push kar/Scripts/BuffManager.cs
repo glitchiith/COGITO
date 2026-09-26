@@ -7,6 +7,8 @@ public class BuffManager : MonoBehaviour
     private const int MAX_ACTIVE_TEMPORARY_BUFFS = 5;
     private readonly List<Buff> permanentBuffs = new();
     private readonly List<ActiveBuff> temporaryBuffs = new();
+    private Vector3 lastPosition;
+    private bool hasLastPosition;
     public event System.Action OnPermanentBuffsChanged;
     public event System.Action OnActiveTemporaryBuffsChanged;
     
@@ -21,12 +23,7 @@ public class BuffManager : MonoBehaviour
 
         if (buff.BuffType != BuffType.Permanent)
         {
-            hotbarManager.AddTemporaryBuff(buff);
-            Debug.Log(
-                "[BuffManager] Temporary  added to the hotbar"
-            );
-
-            return false;
+            return hotbarManager != null && hotbarManager.AddTemporaryBuff(buff);
         }
 
         if (permanentBuffs.Contains(buff))
@@ -69,6 +66,21 @@ public class BuffManager : MonoBehaviour
             return false;
         }
 
+        if (buff.InstantHeal > 0f)
+        {
+            HealthScript health = GetComponent<HealthScript>();
+            if (health == null)
+                return false;
+
+            float restored = health.Heal(buff.InstantHeal);
+            if (restored <= 0f)
+                return false;
+
+            if (restored >= 15f)
+                ScoreManager.Instance?.AddMultiplier(0.04f);
+            return true;
+        }
+
         if (temporaryBuffs.Count >= MAX_ACTIVE_TEMPORARY_BUFFS)
         {
             Debug.Log(
@@ -103,6 +115,19 @@ public class BuffManager : MonoBehaviour
 
     public bool UpdateTemporaryBuffs()
     {
+        if (hasLastPosition)
+        {
+            float distance = Vector3.Distance(lastPosition, transform.position);
+            // Room transitions teleport the player; they are not speed-buff use.
+            if (distance < 5f)
+            {
+                foreach (ActiveBuff activeBuff in temporaryBuffs)
+                    activeBuff.DistanceTravelled += distance;
+            }
+        }
+        lastPosition = transform.position;
+        hasLastPosition = true;
+
         int expired = 0;
         for (int i = temporaryBuffs.Count - 1; i >= 0; i--)
         {
@@ -127,6 +152,77 @@ public class BuffManager : MonoBehaviour
         {
             return false;
         }
+    }
+
+    public void RecordDamageDealt(float damage)
+    {
+        if (damage <= 0f)
+            return;
+
+        foreach (ActiveBuff activeBuff in temporaryBuffs)
+        {
+            if (!HasModifier(activeBuff.Buff, StatType.Strength))
+                continue;
+
+            activeBuff.DamageDealt += damage;
+            if (activeBuff.DamageDealt >= 20f)
+                ScoreManager.Instance?.RegisterEffectiveBuffUse(activeBuff);
+        }
+    }
+
+    public void RecordPreventedDamage(float damage)
+    {
+        if (damage <= 0f)
+            return;
+
+        foreach (ActiveBuff activeBuff in temporaryBuffs)
+        {
+            if (!HasModifier(activeBuff.Buff, StatType.Defense))
+                continue;
+
+            activeBuff.DamagePrevented += damage;
+            if (activeBuff.DamagePrevented >= 10f)
+                ScoreManager.Instance?.RegisterEffectiveBuffUse(activeBuff);
+        }
+    }
+
+    public void RecordHealing(float restored)
+    {
+        if (restored <= 0f)
+            return;
+
+        foreach (ActiveBuff activeBuff in temporaryBuffs)
+        {
+            if (!HasModifier(activeBuff.Buff, StatType.Health))
+                continue;
+
+            activeBuff.HealthRestored += restored;
+            if (activeBuff.HealthRestored >= 15f)
+                ScoreManager.Instance?.RegisterEffectiveBuffUse(activeBuff);
+        }
+    }
+
+    public void RecordRoomClear()
+    {
+        foreach (ActiveBuff activeBuff in temporaryBuffs)
+        {
+            if (HasModifier(activeBuff.Buff, StatType.Speed)
+                && activeBuff.DistanceTravelled >= 10f)
+                ScoreManager.Instance?.RegisterEffectiveBuffUse(activeBuff);
+        }
+    }
+
+    private static bool HasModifier(Buff buff, StatType stat)
+    {
+        if (buff == null || buff.Modifiers == null)
+            return false;
+
+        foreach (StatModifier modifier in buff.Modifiers)
+        {
+            if (modifier.Stat == stat && modifier.Value > 0f)
+                return true;
+        }
+        return false;
     }
 
     public float GetFlatBonus(StatType stat)

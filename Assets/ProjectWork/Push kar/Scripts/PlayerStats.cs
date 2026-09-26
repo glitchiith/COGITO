@@ -9,12 +9,14 @@ public class PlayerStats : MonoBehaviour
 
     private void Awake()
     {
+        PlayerScript player = GetComponent<PlayerScript>();
+        HealthScript health = GetComponent<HealthScript>();
         baseStats = new Dictionary<StatType, float>()
         {
-            { StatType.Speed, 100f },
-            { StatType.Strength, 100f },
-            { StatType.Health, 100f },
-            { StatType.Defense, 100f }
+            { StatType.Speed, player != null ? player.normalSpeed : 10f },
+            { StatType.Strength, player != null ? player.normalPunchDamage : 10f },
+            { StatType.Health, health != null ? health.normalHealth : 100f },
+            { StatType.Defense, 0f }
         };
     }
 

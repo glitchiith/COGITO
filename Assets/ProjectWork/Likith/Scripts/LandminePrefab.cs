@@ -44,7 +44,7 @@ public class LandminePrefab : MonoBehaviour
 
         foreach (Collider hit in hits)
         {
-            if (hit.CompareTag("Enemy"))
+            if (hit.GetComponentInParent<EnemyHealthScript>() != null)
             {
                 Explode();
                 return;
@@ -64,17 +64,7 @@ public class LandminePrefab : MonoBehaviour
             );
         }
 
-        Collider[] hits = Physics.OverlapSphere(
-            transform.position, 
-            ExplosionRadius
-        );
-
-        foreach (Collider hit in hits)
-        {
-            // EnemyHealth enemy = hit.GetComponent<EnemyHealth>();
-            // if (enemy != null)
-            //     enemy.TakeDamage(Damage);
-        }
+        ThrowableImpact.DamageEnemies(transform.position, ExplosionRadius, Damage);
 
         // spawn VFX if needed
         Destroy(gameObject);

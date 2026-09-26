@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PG_StoreUI : MonoBehaviour
 {
-    [Header("Buffs (permanent, random)")]
+    [Header("Buffs (permanent and temporary, random)")]
     public Buff[] permanentBuffs;
 
     [Header("Consumables (fixed)")]
@@ -223,10 +223,10 @@ public class PG_StoreUI : MonoBehaviour
             return;
         }
 
-        playerScript.resourceManager.SpendScrap(buff.Cost);
-
         bool added = playerScript.buffManager.AddBuff(buff);
         if (!added) return;
+
+        playerScript.resourceManager.SpendScrap(buff.Cost);
 
         AudioManager.instance.PlaySFX("Shop Buy");
 
@@ -264,8 +264,14 @@ public class PG_StoreUI : MonoBehaviour
 
     public void StoreUI(bool show)
     {
+        ScoreManager.Instance?.SetShopOpen(show);
         gameObject.SetActive(show);
         if (show) AssignBuffs();
+    }
+
+    private void OnDisable()
+    {
+        ScoreManager.Instance?.SetShopOpen(false);
     }
 
     public void CloseShop()

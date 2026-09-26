@@ -1426,7 +1426,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad89830feabfcf93b8b43a43c887887c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
-  maxHealth: 10
+  maxHealth: 30
   healthDisplay: {fileID: 0}
   scrapeVal: 2
 --- !u!136 &317619451770101127

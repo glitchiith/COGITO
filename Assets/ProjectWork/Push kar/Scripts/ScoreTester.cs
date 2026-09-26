@@ -4,11 +4,14 @@ public class ScoreTester : MonoBehaviour
 {
     private void Start()
     {
-        ScoreManager.Instance.OnScoreChanged += TestScoreChanged;
+        if (ScoreManager.Instance != null)
+            ScoreManager.Instance.OnScoreChanged += TestScoreChanged;
+    }
 
-        ScoreManager.Instance.AddScore(10);
-        ScoreManager.Instance.RemoveScore(10);
-        ScoreManager.Instance.ResetScore();
+    private void OnDestroy()
+    {
+        if (ScoreManager.Instance != null)
+            ScoreManager.Instance.OnScoreChanged -= TestScoreChanged;
     }
 
     private void TestScoreChanged(int newScore)

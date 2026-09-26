@@ -26,6 +26,5 @@ public class Boss2Death: BaseBoss2State
     public override void ExitState(Boss2Script bs)
     {
         timer = 0f;
-        ScoreManager.Instance.AddScore(bs.deathPoints);
     }
 }

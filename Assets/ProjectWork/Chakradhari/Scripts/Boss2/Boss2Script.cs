@@ -80,6 +80,10 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
         currentState.EnterState(this);
         SetUpTeleportBlink();
     }
+    void Start()
+    {
+        ScoreManager.Instance?.BeginEncounter();
+    }
     public void ShowBossUI(bool value)
     {
         BossUI.SetActive(value);

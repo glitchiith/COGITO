@@ -90,8 +90,7 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
         {
             if (colliders[0].TryGetComponent(out HealthScript hs))
             {
-                ScoreManager.Instance.RemoveScore(attackPenalty);
-                hs.TakeDamage(attackDamage, false, attackPenalty);
+                hs.TakeDamage(attackDamage, false, attackPenalty, this);
 
                 AudioManager.instance.PlaySFXAtPosition(
                     "NekoBot scratch",
@@ -117,7 +116,6 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
     }
     public void RemoveGameObject()
     {
-        ScoreManager.Instance.AddScore(deathPoints);
         Destroy(gameObject);
     }
 }

@@ -16,9 +16,9 @@ MonoBehaviour:
   BuffName: Test-Speed
   BuffType: 0
   Cost: 0
-  Duration: 10
+  Duration: 15
   Icon: {fileID: 21300000, guid: 1522559e18dd57c43a78c3371cb142f1, type: 3}
   Modifiers:
   - Stat: 0
-    ModifierType: 0
-    Value: 20
+    ModifierType: 1
+    Value: 15

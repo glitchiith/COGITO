@@ -49,9 +49,10 @@ public class Boss1Slam : BaseBoss1State
                     if (dist < bs.slamRadius)
                     {
                         hs.TakeDamage(
-                            dist * bs.slamDamageModifier,
+                            20f * bs.slamDamageModifier,
                             true,
-                            bs.slamPenalty);
+                            bs.slamPenalty,
+                            bs);
                     }
                 }
                 if (c.TryGetComponent(out Rigidbody rb))

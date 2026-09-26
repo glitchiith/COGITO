@@ -98,7 +98,7 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
                 laserParticleScript.SetPosition(hitdata.point);
                 if (hitdata.collider.TryGetComponent(out HealthScript hs))
                 {
-                    hs.TakeDamage(Time.deltaTime * damageSpeed, false, 0);
+                    hs.TakeDamage(Time.deltaTime * damageSpeed, false, 0, this, true);
                 }
             }
             yield return null;
@@ -134,7 +134,6 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
             ) + fallForwardVelocity * Time.deltaTime * drone.transform.forward;
             yield return null;
         }
-        ScoreManager.Instance.AddScore(deathPoints);
         Destroy(gameObject);
     }
 }

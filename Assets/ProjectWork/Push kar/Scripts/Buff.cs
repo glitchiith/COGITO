@@ -15,6 +15,7 @@ public class Buff : ScriptableObject
     public int Cost;
 
     public float Duration;
+    public float InstantHeal;
 
     public Sprite Icon;
 

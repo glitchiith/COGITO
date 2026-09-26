@@ -12,20 +12,7 @@ public class ThrowablePrefab : MonoBehaviour
 
     private void Explode()
     {
-        Collider[] hits = Physics.OverlapSphere(
-            transform.position, 
-            ExplosionRadius
-        );
-
-        foreach (Collider hit in hits)
-        {
-            // Damge enemy
-            
-            // EnemyHealth enemy = hit.GetComponent<EnemyHealth>();
-            // if (enemy != null)
-            //     enemy.TakeDamage(Damage);
-            Debug.Log($"[Throwable] Hit {hit.name} at {hit.transform.position}");
-        }
+        ThrowableImpact.DamageEnemies(transform.position, ExplosionRadius, Damage);
 
         Debug.Log($"[Throwable] Exploded at {transform.position}");
         Destroy(gameObject);

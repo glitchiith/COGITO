@@ -25,11 +25,6 @@ public class RespawnScript : MonoBehaviour
         if (player != null)
         {
             uIController = UIController.getInstance();
-            if (uIController != null && player.uIController != null)
-            {
-                HealthBar = player.healthScript.healthBar;
-                HealthBarBackground = player.healthScript.healthBarBackground;
-            }
             player.AssignNewReferences(this);
             cameraScript.player = player.transform;
             if (scrapUI != null)

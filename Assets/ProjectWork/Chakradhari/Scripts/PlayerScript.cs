@@ -3,6 +3,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(HealthScript))]
 [RequireComponent(typeof(BuffManager))]
@@ -53,6 +54,7 @@ public class PlayerScript : MonoBehaviour
     public Animator playerAnim;
     //Buff --------------
     public BuffManager buffManager;
+    private PlayerStats playerStats;
     public HotbarManager hotbarManager;
     public Buff testBuff;
     //Health
@@ -87,6 +89,8 @@ public class PlayerScript : MonoBehaviour
     [Header("death Settings")]
     public float deathDelay = 2f;
     public static bool halted = false;
+    private bool isDead;
+    public bool IsDead => isDead;
     void OnDrawGizmos()
     {
         Gizmos.DrawSphere(transform.position + transform.forward * forwardOffset + transform.up * upwardOffset, size);
@@ -97,6 +101,7 @@ public class PlayerScript : MonoBehaviour
         {
             ps = this;
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         else
         {
@@ -113,12 +118,16 @@ public class PlayerScript : MonoBehaviour
         rightDir = transform.right;
         cc = GetComponent<CharacterController>();
         buffManager = GetComponent<BuffManager>();
+        playerStats = GetComponent<PlayerStats>();
         hotbarManager = GetComponent<HotbarManager>();
         if (uIController == null)
             uIController = UIController.getInstance();
 
         buffManager.OnActiveTemporaryBuffsChanged += updateStats;
+        buffManager.OnPermanentBuffsChanged += updateStats;
         healthScript = GetComponent<HealthScript>();
+        if (uIController != null)
+            uIController.BindPlayer(this);
         _speed = 0;
         currentSpeed = normalSpeed;
         jumpSpeed = Mathf.Sqrt(-2 * Physics.gravity.y * jumpHeight);
@@ -137,12 +146,23 @@ public class PlayerScript : MonoBehaviour
             healthScript.healthBar = rs.HealthBar;
         if (rs.HealthBarBackground != null)
             healthScript.healthBarBackground = rs.HealthBarBackground;
+        if (uIController != null)
+            uIController.BindPlayer(this);
         transform.position = rs.transform.position;
         cc.enabled = true;
         Debug.Log("Set positoin to " + rs.transform.position);
     }
     private void OnDestroy()
     {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        if (buffManager != null)
+        {
+            buffManager.OnActiveTemporaryBuffsChanged -= updateStats;
+            buffManager.OnPermanentBuffsChanged -= updateStats;
+        }
+        if (ps == this)
+            ps = null;
+
         if (buffManager != null)
         {
             buffManager.OnActiveTemporaryBuffsChanged -= updateStats;
@@ -209,12 +229,12 @@ public class PlayerScript : MonoBehaviour
     }
     void updateStats()
     {
-        punchDamage = normalPunchDamage * buffManager.GetPercentMultiplier(StatType.Strength) + buffManager.GetFlatBonus(StatType.Strength);
-        currentSpeed = normalSpeed * buffManager.GetPercentMultiplier(StatType.Speed) + buffManager.GetFlatBonus(StatType.Speed);
-        float finalHealth = healthScript.normalHealth * buffManager.GetPercentMultiplier(StatType.Health) + buffManager.GetFlatBonus(StatType.Health);
+        punchDamage = playerStats.GetCurrentStat(StatType.Strength);
+        currentSpeed = Mathf.Clamp(playerStats.GetCurrentStat(StatType.Speed), 0f, normalSpeed * 1.3f);
+        float finalHealth = playerStats.GetCurrentStat(StatType.Health);
         //print("Health set to" + finalHealth);
         healthScript.SetMaxHealth(finalHealth);
-        healthScript.UpdateDefence(buffManager.GetPercentMultiplier(StatType.Defense) + buffManager.GetFlatBonus(StatType.Defense));
+        healthScript.UpdateDefence(playerStats.GetCurrentStat(StatType.Defense));
         UpdateUI();
     }
     public void addScrap(int value)
@@ -245,10 +265,20 @@ public class PlayerScript : MonoBehaviour
     }
     public void GameOver()
     {
+        if (isDead)
+            return;
+
+        isDead = true;
+        ScoreManager.Instance?.FinishRun(false, this);
         ChangeState(PlayerState.death);
         healthScript.enabled = false;
         cameraScript.enabled  = false;
         Invoke(nameof(ShowGameOverUI), deathDelay);
+    }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "ScoreSubmit" || scene.name == "MainMenu1")
+            Destroy(gameObject);
     }
     void ShowGameOverUI()
     {

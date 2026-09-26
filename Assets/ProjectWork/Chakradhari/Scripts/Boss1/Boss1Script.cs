@@ -87,6 +87,10 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
         path = new NavMeshPath();
         currentState.EnterState(this);
     }
+    void Start()
+    {
+        ScoreManager.Instance?.BeginEncounter();
+    }
     public void SetDestination(Vector3 position)
     {
         float y = velocity.y;
@@ -217,7 +221,6 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     // }
     public void Die()
     {
-        ScoreManager.Instance.AddScore(deathPoints);
         ChangeState(deathState);
         Debug.Log("Killing the boss1");
         door.SetActive(true);

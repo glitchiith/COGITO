@@ -10,7 +10,18 @@ public class PlayerStatsHUD : MonoBehaviour
     [SerializeField] private TMP_Text defenseText;
     [SerializeField] private TMP_Text speedText;
 
+    public void BindPlayerStats(PlayerStats stats)
+    {
+        playerStats = stats;
+        Refresh();
+    }
+
     private void Update()
+    {
+        Refresh();
+    }
+
+    private void Refresh()
     {
         if (playerStats == null)
             return;

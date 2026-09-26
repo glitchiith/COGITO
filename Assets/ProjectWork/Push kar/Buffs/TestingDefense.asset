@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Buff
   BuffId: Test-3
   BuffName: Test-Defense
-  BuffType: 1
+  BuffType: 0
   Cost: 0
-  Duration: 10
+  Duration: 15
   Icon: {fileID: 21300000, guid: 7c3075a9713d1a9488d71d3dbfa44907, type: 3}
   Modifiers:
   - Stat: 3
     ModifierType: 0
-    Value: 20
+    Value: 25

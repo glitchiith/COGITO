@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class AcidPoolZone : MonoBehaviour
 {
@@ -9,6 +10,8 @@ public class AcidPoolZone : MonoBehaviour
 
     private float tickTimer = 0f;
     private float durationTimer = 0f;
+    private readonly HashSet<int> creditedEnemies = new HashSet<int>();
+    private bool creditedUse;
 
     void Update()
     {
@@ -32,23 +35,25 @@ public class AcidPoolZone : MonoBehaviour
 
     private void DamageEnemiesInZone()
     {
-        Collider[] hits = Physics.OverlapSphere(
-            transform.position,
-            Radius
-        );
-
-        foreach (Collider hit in hits)
+        HashSet<int> damagedThisTick = new HashSet<int>();
+        foreach (Collider hit in Physics.OverlapSphere(transform.position, Radius))
         {
-            if (hit.CompareTag("Player"))
+            EnemyHealthScript health = hit.GetComponentInParent<EnemyHealthScript>();
+            if (health == null || health.IsDead)
+                continue;
+
+            IEnemyHealth enemy = health.GetComponentInParent<IEnemyHealth>();
+            MonoBehaviour owner = enemy as MonoBehaviour;
+            int id = owner != null ? owner.GetInstanceID() : health.GetInstanceID();
+            if (!damagedThisTick.Add(id))
+                continue;
+
+            health.TakeDamage(Damage, creditedEnemies.Add(id));
+            if (!creditedUse)
             {
-                Debug.Log("[AcidPoolZone] Damaged Player");
+                creditedUse = true;
+                ScoreManager.Instance?.RegisterEffectiveConsumableUse();
             }
-            // EnemyHealth enemy = hit.GetComponent<EnemyHealth>();
-            // if (enemy != null)
-            // {
-            //     enemy.TakeDamage(Damage);
-            //     Debug.Log($"[AcidPoolZone] Dealt {Damage} to {hit.name}");
-            // }
         }
     }
 

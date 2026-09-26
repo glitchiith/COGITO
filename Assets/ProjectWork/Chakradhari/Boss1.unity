@@ -12541,7 +12541,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7487250711819477217, guid: b06f45aa3df6563b3986a08807391b3f, type: 3}
       propertyPath: maxHealth
-      value: 1
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 7487250711819477217, guid: b06f45aa3df6563b3986a08807391b3f, type: 3}
       propertyPath: healthDisplay

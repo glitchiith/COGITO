@@ -1,4 +1,3 @@
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class Boss1Rolling : BaseBoss1State, IBoss1Trigger

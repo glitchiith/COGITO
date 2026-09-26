@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 public enum UIState
 {
     player,
@@ -36,15 +38,65 @@ public class UIController : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
     }
     void Start()
     {
         UpdatePlayerUI();
     }
+    void Update()
+    {
+        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
+            return;
+
+        if (currentUIIdx == (int)UIState.player || currentUIIdx == (int)UIState.pause)
+            SetPause(currentUIIdx == (int)UIState.player);
+        else if (currentUIIdx == (int)UIState.setting
+            || currentUIIdx == (int)UIState.tutorial
+            || currentUIIdx == (int)UIState.confirmDialog)
+            SetUI((int)UIState.pause);
+    }
     public static UIController getInstance()
     {
         return Instance;
+    }
+    public void BindPlayer(PlayerScript player)
+    {
+        if (player == null)
+            return;
+
+        Slider foreground = null;
+        Slider background = null;
+        foreach (Slider slider in GetComponentsInChildren<Slider>(true))
+        {
+            if (slider.name == "PlayerHealth") foreground = slider;
+            else if (slider.name == "PlayerHealthBackground") background = slider;
+        }
+
+        if (foreground == null || background == null)
+            Debug.LogWarning("[UIController] Player health sliders are missing from the gameplay UI.", this);
+        player.healthScript.BindHealthBars(foreground, background);
+
+        PlayerStatsHUD statsHUD = GetComponentInChildren<PlayerStatsHUD>(true);
+        if (statsHUD != null)
+            statsHUD.BindPlayerStats(player.GetComponent<PlayerStats>());
+        else
+            Debug.LogWarning("[UIController] Player stats HUD is missing from the gameplay UI.", this);
+    }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "ScoreSubmit" || scene.name == "MainMenu1")
+        {
+            Time.timeScale = 1f;
+            Destroy(gameObject);
+        }
+    }
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        if (Instance == this)
+            Instance = null;
     }
     public void SetUI(int idx)
     {
@@ -76,7 +128,7 @@ public class UIController : MonoBehaviour
     {
         UIStates[(int)UIState.player].SetActive(!final);
         UIStates[(int)UIState.pause].SetActive(final);
-        currentUIIdx = (int)UIState.pause;
+        currentUIIdx = final ? (int)UIState.pause : (int)UIState.player;
         Time.timeScale = final ? 0 : 1;
     }
     public void UpdateTempBuff(IReadOnlyList<Buff> storedBuffList, IReadOnlyList<ActiveBuff> activeBuffs, float speed)

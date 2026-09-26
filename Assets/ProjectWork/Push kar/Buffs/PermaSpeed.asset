@@ -20,5 +20,5 @@ MonoBehaviour:
   Icon: {fileID: 21300000, guid: dd0fd83452c3e4259a133b855c92eef7, type: 3}
   Modifiers:
   - Stat: 0
-    ModifierType: 0
-    Value: 10
+    ModifierType: 1
+    Value: 5

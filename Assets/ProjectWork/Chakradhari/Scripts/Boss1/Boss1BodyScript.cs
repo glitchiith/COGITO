@@ -10,7 +10,7 @@ public class Boss1BodyScript : MonoBehaviour
     {
         if (other.TryGetComponent(out HealthScript hs))
         {
-            hs.TakeDamage(triggerEnterDamage, false, triggerEnterPenalty);
+            hs.TakeDamage(triggerEnterDamage, false, triggerEnterPenalty, this);
         }
     }
     public void ApplyIdleEnd()

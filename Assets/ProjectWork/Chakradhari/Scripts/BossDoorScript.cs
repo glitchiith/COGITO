@@ -20,6 +20,7 @@ public class BossDoorScript : MonoBehaviour
 
         if (currentScene == "Boss2Final")
         {
+            ScoreManager.Instance?.FinishRun(true, PlayerScript.ps);
             LevelLoader.instance.hasWon = true;
             LevelLoader.instance.LoadNextLevel();
             return;

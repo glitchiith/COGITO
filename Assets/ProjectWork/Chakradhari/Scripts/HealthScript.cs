@@ -19,23 +19,34 @@ public class HealthScript : MonoBehaviour
     private float hitSoundTimer = 0f;
     public float Kdefence = 100;
     float defenceModifier = 1;
+    public float HealthFraction => _maxHealth > 0f
+        ? Mathf.Clamp01(targetHealth / _maxHealth) : 0f;
 
     void Start()
     {
         targetHealth = normalHealth;
         _maxHealth = normalHealth;
+        SyncHealthBars(true);
     }
     void Update()
     {
-        healthBar.value = Mathf.SmoothDamp(healthBar.value, targetHealth, ref healthVelocity, healthDampTime);
+        if (healthBar != null)
+            healthBar.value = Mathf.SmoothDamp(healthBar.value, Mathf.Clamp(targetHealth, 0f, _maxHealth), ref healthVelocity, healthDampTime);
         if (hitSoundTimer > 0f)
         {
             hitSoundTimer -= Time.deltaTime;
         }
     }
-    public void TakeDamage(float damage, bool shouldStall, int attackPenalty)
+    public void TakeDamage(float damage, bool shouldStall, int attackPenalty,
+        UnityEngine.Object source = null, bool continuous = false)
     {
-        ScoreManager.Instance.RemoveScore(attackPenalty);
+        if (damage <= 0f || (ps != null && ps.IsDead))
+            return;
+
+        float appliedDamage = defenceModifier * damage;
+        ScoreManager.Instance?.RegisterPlayerHit(source != null ? source : this, continuous);
+        if (ps != null && ps.buffManager != null)
+            ps.buffManager.RecordPreventedDamage(Mathf.Max(0f, damage - appliedDamage));
         if (!ps.playerAnim.GetBool(HitHash) && shouldStall)
         {
             ps.playerAnim.SetTrigger(HitHash);
@@ -45,7 +56,7 @@ public class HealthScript : MonoBehaviour
             //Debug.Log("[HealthScript] Entering stall");
             ps.StallNow(damageStallTime);
         }
-        targetHealth -= defenceModifier * damage;
+        targetHealth -= appliedDamage;
 
         if (hitSoundTimer <= 0f)
         {
@@ -61,20 +72,48 @@ public class HealthScript : MonoBehaviour
     }
     public void UpdateDefence(float defence)
     {
-        defenceModifier = Kdefence / (Kdefence + defence);
+        // 2/3 of Kdefence is 40% damage reduction; negative armor remains a debuff.
+        float cappedArmor = Mathf.Clamp(defence, -Kdefence * 0.5f, Kdefence * (2f / 3f));
+        defenceModifier = Kdefence / (Kdefence + cappedArmor);
     }
     public void SetMaxHealth(float maxHealth)
     {
-        healthBarBackground.value = maxHealth;
-        _maxHealth = maxHealth;
-        if (targetHealth > maxHealth)
+        _maxHealth = Mathf.Max(1f, maxHealth);
+        if (targetHealth > _maxHealth)
         {
-            targetHealth = maxHealth;
+            targetHealth = _maxHealth;
+        }
+        SyncHealthBars(false);
+    }
+    public void BindHealthBars(Slider foreground, Slider background)
+    {
+        healthBar = foreground;
+        healthBarBackground = background;
+        healthVelocity = 0f;
+        SyncHealthBars(true);
+    }
+    private void SyncHealthBars(bool syncForegroundValue)
+    {
+        if (healthBarBackground != null)
+        {
+            healthBarBackground.maxValue = _maxHealth;
+            healthBarBackground.value = _maxHealth;
+        }
+        if (healthBar != null)
+        {
+            healthBar.maxValue = _maxHealth;
+            if (syncForegroundValue)
+                healthBar.value = Mathf.Clamp(targetHealth, 0f, _maxHealth);
         }
     }
-    public void Heal(float health)
+    public float Heal(float health)
     {
+        float before = targetHealth;
         targetHealth += health;
         targetHealth = Mathf.Min(targetHealth, _maxHealth);
+        float restored = Mathf.Max(0f, targetHealth - before);
+        if (ps != null && ps.buffManager != null)
+            ps.buffManager.RecordHealing(restored);
+        return restored;
     }
 }

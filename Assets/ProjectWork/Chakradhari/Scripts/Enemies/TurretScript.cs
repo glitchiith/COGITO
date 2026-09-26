@@ -49,7 +49,9 @@ public class TurretScript : MonoBehaviour, IEnemyHealth
             "Turret Blast",
             bulletSpawn.position
         );
-        Instantiate(bulletPair, bulletSpawn.position, lookController.transform.rotation);
+        GameObject shot = Instantiate(bulletPair, bulletSpawn.position, lookController.transform.rotation);
+        foreach (BulletScript bullet in shot.GetComponentsInChildren<BulletScript>())
+            bullet.SetDamage(12f);
     }
     public void Die()
     {

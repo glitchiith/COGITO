@@ -14,7 +14,6 @@ public class Boss1Death: BaseBoss1State
         bs.bodyAnim.SetTrigger(DieHash);
         base.EnterState(bs);
         Debug.Log("[Boss1] queued Transition scene");
-        ScoreManager.Instance.AddScore(bs.deathPoints);
     }
     public override void UpdateState(Boss1Script bs)
     {

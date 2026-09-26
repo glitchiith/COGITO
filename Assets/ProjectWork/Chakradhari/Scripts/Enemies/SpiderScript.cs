@@ -95,6 +95,8 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
             transform.position
         );
         PlayerScript.ps.ElectricShock(playerFreezeTime);
+        if (PlayerScript.ps.healthScript != null)
+            PlayerScript.ps.healthScript.TakeDamage(5f, false, attackPenalty, this);
         while (timer < lightningTime)
         {
             timer += Time.deltaTime;
@@ -102,7 +104,6 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
         }
         lr.enabled = false;
         shouldChase = true;
-        ScoreManager.Instance.RemoveScore(attackPenalty);
     }
     public void Die()
     {
@@ -118,7 +119,6 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
     }
     public void RemoveGameObject()
     {
-        ScoreManager.Instance.AddScore(deathPoints);
         Destroy(gameObject);
     }
 }

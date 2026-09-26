@@ -1,10 +1,10 @@
 {
     "version": 1,
-    "generatedAtUtc": "2026-09-25T10:31:23.5102994Z",
-    "roomCount": 9,
+    "generatedAtUtc": "2026-09-25T18:30:28.5210480Z",
+    "roomCount": 10,
     "branchChance": 0.20000000298023225,
-    "totalDifficultyBudget": 50.654396057128909,
-    "totalDifficulty": 49.349998474121097,
+    "totalDifficultyBudget": 63.202667236328128,
+    "totalDifficulty": 62.10000228881836,
     "rooms": [
         {
             "x": 0,
@@ -23,8 +23,8 @@
             "layoutWeight": 0.4000000059604645,
             "hasDifficultyBudget": true,
             "difficultyBudget": 4.1519999504089359,
-            "plannedDifficulty": 3.700000047683716,
-            "remainingDifficultyBudget": 0.4519999027252197,
+            "plannedDifficulty": 3.4000000953674318,
+            "remainingDifficultyBudget": 0.7519998550415039,
             "isBossRoom": false,
             "isCleared": false,
             "isLocked": true,
@@ -37,9 +37,28 @@
                     "budgetBeforeSelection": 4.1519999504089359,
                     "isFixedProfileSelection": false,
                     "localPosition": {
-                        "x": 48.0000114440918,
-                        "y": 1.0000019073486329,
-                        "z": -12.00000286102295
+                        "x": 12.000001907348633,
+                        "y": 1.0000028610229493,
+                        "z": -11.999999046325684
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 3.1519999504089357,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.000003814697267,
+                        "y": 0.9999885559082031,
+                        "z": 47.999996185302737
                     },
                     "localRotation": {
                         "x": 0.0,
@@ -50,34 +69,15 @@
                 },
                 {
                     "name": "shooter_robot",
-                    "difficultyScore": 1.2000000476837159,
+                    "difficultyScore": 1.399999976158142,
                     "profileWeight": 0.4000000059604645,
                     "selectionProbability": 0.2666666507720947,
-                    "budgetBeforeSelection": 3.1519999504089357,
+                    "budgetBeforeSelection": 2.1519999504089357,
                     "isFixedProfileSelection": false,
                     "localPosition": {
-                        "x": -36.00000762939453,
-                        "y": 1.0000028610229493,
-                        "z": -12.000000953674317
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 1.9519999027252198,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.00000286102295,
-                        "y": 1.0000057220458985,
-                        "z": -24.000001907348634
+                        "x": 12.000001907348633,
+                        "y": 0.9999971389770508,
+                        "z": 12.000000953674317
                     },
                     "localRotation": {
                         "x": 0.0,
@@ -107,23 +107,23 @@
             "layoutWeight": 0.4000000059604645,
             "hasDifficultyBudget": true,
             "difficultyBudget": 4.982399940490723,
-            "plannedDifficulty": 4.699999809265137,
-            "remainingDifficultyBudget": 0.28240013122558596,
+            "plannedDifficulty": 4.800000190734863,
+            "remainingDifficultyBudget": 0.18239974975585938,
             "isBossRoom": false,
             "isCleared": false,
             "isLocked": true,
             "enemies": [
                 {
                     "name": "shooter_robot",
-                    "difficultyScore": 1.2000000476837159,
+                    "difficultyScore": 1.399999976158142,
                     "profileWeight": 0.4000000059604645,
                     "selectionProbability": 0.2666666507720947,
                     "budgetBeforeSelection": 4.982399940490723,
                     "isFixedProfileSelection": false,
                     "localPosition": {
-                        "x": -23.999998092651368,
-                        "y": 0.9999971389770508,
-                        "z": 11.99999713897705
+                        "x": 24.000003814697267,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
                     },
                     "localRotation": {
                         "x": 0.0,
@@ -133,11 +133,30 @@
                     }
                 },
                 {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 3.782399892807007,
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 3.582399845123291,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -36.0000114440918,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 2.582399845123291,
                     "isFixedProfileSelection": false,
                     "localPosition": {
                         "x": -36.0000114440918,
@@ -155,8 +174,519 @@
                     "name": "cat_robot",
                     "difficultyScore": 1.0,
                     "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 1.0,
+                    "budgetBeforeSelection": 1.182399868965149,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -12.000003814697266,
+                        "y": 0.9999923706054688,
+                        "z": 36.00000762939453
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": 1,
+            "y": 1,
+            "depth": 2,
+            "branchDepth": 2,
+            "roomType": "CORRIDOR",
+            "doors": [
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "East",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "terminationChance": 0.10000000149011612,
+            "layoutWeight": 0.44999998807907107,
+            "hasDifficultyBudget": true,
+            "difficultyBudget": 5.81279993057251,
+            "plannedDifficulty": 5.099999904632568,
+            "remainingDifficultyBudget": 0.7128000259399414,
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 5.81279993057251,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 4.112799644470215,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999971389770508,
+                        "z": 11.99999713897705
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
                     "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 2.282399892807007,
+                    "budgetBeforeSelection": 2.712799549102783,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 12.000003814697266,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 1.7127995491027833,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -48.0000114440918,
+                        "y": 0.9999942779541016,
+                        "z": 24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": 2,
+            "y": 0,
+            "depth": 6,
+            "branchDepth": 6,
+            "roomType": "CORRIDOR",
+            "doors": [
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "East"
+            ],
+            "terminatedDoors": [
+                "West"
+            ],
+            "terminationChance": 0.4000000059604645,
+            "layoutWeight": 0.44999998807907107,
+            "hasDifficultyBudget": true,
+            "difficultyBudget": 9.226666450500489,
+            "plannedDifficulty": 9.199999809265137,
+            "remainingDifficultyBudget": 0.026666641235351564,
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 9.226666450500489,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 1.0000019073486329,
+                        "z": -11.999994277954102
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 8.226666450500489,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 0.9999923706054688,
+                        "z": 36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 6.826666355133057,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 12.000003814697266,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 5.126666069030762,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -12.000003814697266,
+                        "y": 0.9999923706054688,
+                        "z": 36.00000762939453
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 3.426666021347046,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 12.00000286102295,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 1.72666597366333,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -24.000003814697267,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": 2,
+            "y": 1,
+            "depth": 3,
+            "branchDepth": 3,
+            "roomType": "CORRIDOR",
+            "doors": [
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "East",
+                "West"
+            ],
+            "terminatedDoors": [],
+            "terminationChance": 0.15000000596046449,
+            "layoutWeight": 0.44999998807907107,
+            "hasDifficultyBudget": true,
+            "difficultyBudget": 6.643199443817139,
+            "plannedDifficulty": 6.400000095367432,
+            "remainingDifficultyBudget": 0.24319934844970704,
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 6.643199443817139,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 5.243199348449707,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 1.0000038146972657,
+                        "z": -24.0000057220459
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 4.243199348449707,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 0.9999980926513672,
+                        "z": 11.99999713897705
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 3.243199348449707,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 0.9999971389770508,
+                        "z": 12.00001335144043
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 2.243199348449707,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 1.0000114440917969,
+                        "z": -48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 1.0,
+                    "budgetBeforeSelection": 1.243199348449707,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": 3,
+            "y": 0,
+            "depth": 5,
+            "branchDepth": 5,
+            "roomType": "T_SHAPE",
+            "doors": [
+                "North",
+                "East",
+                "West"
+            ],
+            "connectedDoors": [
+                "North",
+                "West"
+            ],
+            "terminatedDoors": [
+                "East"
+            ],
+            "terminationChance": 0.30000001192092898,
+            "layoutWeight": 0.30000001192092898,
+            "hasDifficultyBudget": true,
+            "difficultyBudget": 8.303999900817871,
+            "plannedDifficulty": 7.800000190734863,
+            "remainingDifficultyBudget": 0.5039997100830078,
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 8.303999900817871,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -23.999998092651368,
+                        "y": 0.9999971389770508,
+                        "z": 11.99999713897705
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 7.303999900817871,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 0.9999923706054688,
+                        "z": 36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 5.9039998054504398,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -12.000003814697266,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 4.9039998054504398,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -36.00000762939453,
+                        "y": 0.9999971389770508,
+                        "z": 12.000005722045899
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 3.2039997577667238,
                     "isFixedProfileSelection": false,
                     "localPosition": {
                         "x": -12.000001907348633,
@@ -175,695 +705,12 @@
                     "difficultyScore": 1.0,
                     "profileWeight": 0.6000000238418579,
                     "selectionProbability": 0.6000000238418579,
-                    "budgetBeforeSelection": 1.2823998928070069,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 24.0000057220459,
-                        "y": 1.0000057220458985,
-                        "z": -24.000001907348634
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                }
-            ]
-        },
-        {
-            "x": 0,
-            "y": 3,
-            "depth": 5,
-            "branchDepth": 2,
-            "roomType": "DEADEND",
-            "doors": [
-                "East"
-            ],
-            "connectedDoors": [
-                "East"
-            ],
-            "terminatedDoors": [],
-            "terminationChance": 0.30000001192092898,
-            "layoutWeight": 0.4000000059604645,
-            "hasDifficultyBudget": false,
-            "difficultyBudget": 0.0,
-            "plannedDifficulty": 2.25,
-            "remainingDifficultyBudget": 0.0,
-            "isBossRoom": true,
-            "isCleared": false,
-            "isLocked": true,
-            "enemies": [
-                {
-                    "name": "Spider",
-                    "difficultyScore": 2.25,
-                    "profileWeight": 0.4000000059604645,
-                    "selectionProbability": 1.0,
-                    "budgetBeforeSelection": 0.0,
-                    "isFixedProfileSelection": true,
-                    "localPosition": {
-                        "x": -36.00000762939453,
-                        "y": 0.9999971389770508,
-                        "z": 12.000005722045899
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                }
-            ]
-        },
-        {
-            "x": 1,
-            "y": 1,
-            "depth": 2,
-            "branchDepth": 2,
-            "roomType": "T_SHAPE",
-            "doors": [
-                "North",
-                "East",
-                "West"
-            ],
-            "connectedDoors": [
-                "North",
-                "East",
-                "West"
-            ],
-            "terminatedDoors": [],
-            "terminationChance": 0.10000000149011612,
-            "layoutWeight": 0.30000001192092898,
-            "hasDifficultyBudget": true,
-            "difficultyBudget": 5.81279993057251,
-            "plannedDifficulty": 5.199999809265137,
-            "remainingDifficultyBudget": 0.612800121307373,
-            "isBossRoom": false,
-            "isCleared": false,
-            "isLocked": true,
-            "enemies": [
-                {
-                    "name": "shooter_robot",
-                    "difficultyScore": 1.2000000476837159,
-                    "profileWeight": 0.4000000059604645,
-                    "selectionProbability": 0.2666666507720947,
-                    "budgetBeforeSelection": 5.81279993057251,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -23.999998092651368,
-                        "y": 0.9999885559082031,
-                        "z": 47.999996185302737
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 4.612799644470215,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 24.0000057220459,
-                        "y": 1.0000076293945313,
-                        "z": -36.0
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 3.112799644470215,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 24.000003814697267,
-                        "y": 0.9999885559082031,
-                        "z": 47.999996185302737
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 1.6127996444702149,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -23.999998092651368,
-                        "y": 0.9999961853027344,
-                        "z": 24.000001907348634
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                }
-            ]
-        },
-        {
-            "x": 1,
-            "y": 2,
-            "depth": 3,
-            "branchDepth": 0,
-            "roomType": "CORRIDOR",
-            "doors": [
-                "North",
-                "South"
-            ],
-            "connectedDoors": [
-                "North",
-                "South"
-            ],
-            "terminatedDoors": [],
-            "terminationChance": 0.15000000596046449,
-            "layoutWeight": 0.44999998807907107,
-            "hasDifficultyBudget": true,
-            "difficultyBudget": 6.643199443817139,
-            "plannedDifficulty": 6.5,
-            "remainingDifficultyBudget": 0.14319944381713868,
-            "isBossRoom": false,
-            "isCleared": false,
-            "isLocked": true,
-            "enemies": [
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 6.643199443817139,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 36.00000762939453,
-                        "y": 0.9999961853027344,
-                        "z": 24.0000057220459
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 5.143199443817139,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -12.000003814697266,
-                        "y": 0.9999923706054688,
-                        "z": 36.00000762939453
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 4.143199443817139,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.000003814697266,
-                        "y": 1.0000076293945313,
-                        "z": -36.0
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 2.6431994438171388,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.000003814697266,
-                        "y": 1.0000114440917969,
-                        "z": -48.000003814697269
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 1.0,
-                    "budgetBeforeSelection": 1.1431994438171387,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -36.000003814697269,
-                        "y": 0.9999923706054688,
-                        "z": 36.0
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                }
-            ]
-        },
-        {
-            "x": 1,
-            "y": 3,
-            "depth": 4,
-            "branchDepth": 1,
-            "roomType": "CORNER",
-            "doors": [
-                "South",
-                "West"
-            ],
-            "connectedDoors": [
-                "South",
-                "West"
-            ],
-            "terminatedDoors": [],
-            "terminationChance": 0.20000000298023225,
-            "layoutWeight": 0.4000000059604645,
-            "hasDifficultyBudget": true,
-            "difficultyBudget": 7.473599433898926,
-            "plannedDifficulty": 7.100000381469727,
-            "remainingDifficultyBudget": 0.3735990524291992,
-            "isBossRoom": false,
-            "isCleared": false,
-            "isLocked": true,
-            "enemies": [
-                {
-                    "name": "shooter_robot",
-                    "difficultyScore": 1.2000000476837159,
-                    "profileWeight": 0.4000000059604645,
-                    "selectionProbability": 0.2666666507720947,
-                    "budgetBeforeSelection": 7.473599433898926,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -36.0000114440918,
-                        "y": 1.0000076293945313,
-                        "z": -36.0
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 6.273599624633789,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 24.0000057220459,
-                        "y": 1.0000028610229493,
-                        "z": -11.999999046325684
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "shooter_robot",
-                    "difficultyScore": 1.2000000476837159,
-                    "profileWeight": 0.4000000059604645,
-                    "selectionProbability": 0.2666666507720947,
-                    "budgetBeforeSelection": 4.773599624633789,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 24.0000057220459,
-                        "y": 1.0000076293945313,
-                        "z": -36.0
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "shooter_robot",
-                    "difficultyScore": 1.2000000476837159,
-                    "profileWeight": 0.4000000059604645,
-                    "selectionProbability": 0.2666666507720947,
-                    "budgetBeforeSelection": 3.5735995769500734,
+                    "budgetBeforeSelection": 1.5039997100830079,
                     "isFixedProfileSelection": false,
                     "localPosition": {
                         "x": 48.0000114440918,
                         "y": 1.0000019073486329,
                         "z": -12.00000286102295
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 2.3735995292663576,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -36.000003814697269,
-                        "y": 1.0000057220458985,
-                        "z": -24.000001907348634
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.6000000238418579,
-                    "budgetBeforeSelection": 1.3735995292663575,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -36.00000762939453,
-                        "y": 1.0000028610229493,
-                        "z": -12.000000953674317
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                }
-            ]
-        },
-        {
-            "x": 2,
-            "y": 1,
-            "depth": 3,
-            "branchDepth": 3,
-            "roomType": "JUNCTION",
-            "doors": [
-                "North",
-                "South",
-                "East",
-                "West"
-            ],
-            "connectedDoors": [
-                "North",
-                "East",
-                "West"
-            ],
-            "terminatedDoors": [
-                "South"
-            ],
-            "terminationChance": 0.15000000596046449,
-            "layoutWeight": 0.25,
-            "hasDifficultyBudget": true,
-            "difficultyBudget": 6.643199443817139,
-            "plannedDifficulty": 6.199999809265137,
-            "remainingDifficultyBudget": 0.44319963455200198,
-            "isBossRoom": false,
-            "isCleared": false,
-            "isLocked": true,
-            "enemies": [
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 6.643199443817139,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.000001907348633,
-                        "y": 0.9999923706054688,
-                        "z": 48.000003814697269
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 5.143199443817139,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -23.999998092651368,
-                        "y": 0.9999961853027344,
-                        "z": 24.000001907348634
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 4.143199443817139,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -36.000003814697269,
-                        "y": 0.9999961853027344,
-                        "z": 24.0000057220459
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "shooter_robot",
-                    "difficultyScore": 1.2000000476837159,
-                    "profileWeight": 0.4000000059604645,
-                    "selectionProbability": 0.2666666507720947,
-                    "budgetBeforeSelection": 2.6431994438171388,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -12.000005722045899,
-                        "y": 1.0000114440917969,
-                        "z": -48.000003814697269
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.6000000238418579,
-                    "budgetBeforeSelection": 1.4431993961334229,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -12.000005722045899,
-                        "y": 1.0000114440917969,
-                        "z": -48.000003814697269
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                }
-            ]
-        },
-        {
-            "x": 2,
-            "y": 2,
-            "depth": 4,
-            "branchDepth": 0,
-            "roomType": "T_SHAPE",
-            "doors": [
-                "North",
-                "South",
-                "East"
-            ],
-            "connectedDoors": [
-                "South"
-            ],
-            "terminatedDoors": [
-                "North",
-                "East"
-            ],
-            "terminationChance": 0.20000000298023225,
-            "layoutWeight": 0.30000001192092898,
-            "hasDifficultyBudget": true,
-            "difficultyBudget": 7.473599433898926,
-            "plannedDifficulty": 7.199999809265137,
-            "remainingDifficultyBudget": 0.27359962463378909,
-            "isBossRoom": false,
-            "isCleared": false,
-            "isLocked": true,
-            "enemies": [
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 7.473599433898926,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 36.00000762939453,
-                        "y": 0.9999961853027344,
-                        "z": 24.0000057220459
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 6.473599433898926,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -23.999998092651368,
-                        "y": 0.9999923706054688,
-                        "z": 36.0
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 5.473599433898926,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -23.999998092651368,
-                        "y": 1.0000028610229493,
-                        "z": -12.000000953674317
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "shooter_robot",
-                    "difficultyScore": 1.2000000476837159,
-                    "profileWeight": 0.4000000059604645,
-                    "selectionProbability": 0.2666666507720947,
-                    "budgetBeforeSelection": 3.973599433898926,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.000001907348633,
-                        "y": 0.9999971389770508,
-                        "z": 12.000000953674317
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 2.77359938621521,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.000003814697266,
-                        "y": 1.0000114440917969,
-                        "z": -48.000003814697269
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.6000000238418579,
-                    "budgetBeforeSelection": 1.27359938621521,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.000001907348633,
-                        "y": 0.9999971389770508,
-                        "z": 12.000000953674317
                     },
                     "localRotation": {
                         "x": 0.0,
@@ -879,35 +726,395 @@
             "y": 1,
             "depth": 4,
             "branchDepth": 4,
-            "roomType": "T_SHAPE",
+            "roomType": "JUNCTION",
             "doors": [
                 "North",
+                "South",
                 "East",
                 "West"
             ],
             "connectedDoors": [
+                "North",
+                "South",
+                "East",
                 "West"
             ],
-            "terminatedDoors": [
-                "North",
-                "East"
-            ],
+            "terminatedDoors": [],
             "terminationChance": 0.20000000298023225,
-            "layoutWeight": 0.30000001192092898,
+            "layoutWeight": 0.25,
             "hasDifficultyBudget": true,
             "difficultyBudget": 7.473599433898926,
-            "plannedDifficulty": 6.5,
-            "remainingDifficultyBudget": 0.9735994338989258,
+            "plannedDifficulty": 7.199999809265137,
+            "remainingDifficultyBudget": 0.27359962463378909,
             "isBossRoom": false,
             "isCleared": false,
             "isLocked": true,
             "enemies": [
                 {
                     "name": "Turret",
-                    "difficultyScore": 1.5,
+                    "difficultyScore": 1.7000000476837159,
                     "profileWeight": 0.5,
                     "selectionProbability": 0.3333333134651184,
                     "budgetBeforeSelection": 7.473599433898926,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 0.9999971389770508,
+                        "z": 12.00001335144043
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 5.773599624633789,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 1.0000019073486329,
+                        "z": -11.999994277954102
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 4.373599529266357,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -12.000003814697266,
+                        "y": 0.9999885559082031,
+                        "z": 48.000003814697269
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 2.973599433898926,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.000003814697267,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 1.0,
+                    "budgetBeforeSelection": 1.27359938621521,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.000003814697267,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": 3,
+            "y": 2,
+            "depth": 5,
+            "branchDepth": 0,
+            "roomType": "CORNER",
+            "doors": [
+                "South",
+                "East"
+            ],
+            "connectedDoors": [
+                "South",
+                "East"
+            ],
+            "terminatedDoors": [],
+            "terminationChance": 0.30000001192092898,
+            "layoutWeight": 0.4000000059604645,
+            "hasDifficultyBudget": true,
+            "difficultyBudget": 8.303999900817871,
+            "plannedDifficulty": 7.600000381469727,
+            "remainingDifficultyBudget": 0.7039995193481445,
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 8.303999900817871,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -48.00001525878906,
+                        "y": 0.9999971389770508,
+                        "z": 12.00001335144043
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "Turret",
+                    "difficultyScore": 1.7000000476837159,
+                    "profileWeight": 0.5,
+                    "selectionProbability": 0.3333333134651184,
+                    "budgetBeforeSelection": 6.604000091552734,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -48.0000114440918,
+                        "y": 0.9999942779541016,
+                        "z": 24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 4.904000282287598,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.000003814697267,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 3.504000186920166,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 12.000003814697266,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 2.1040000915527345,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -24.000003814697267,
+                        "y": 1.0000076293945313,
+                        "z": -36.0
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "x": 4,
+            "y": 1,
+            "depth": 5,
+            "branchDepth": 0,
+            "roomType": "CORNER",
+            "doors": [
+                "North",
+                "West"
+            ],
+            "connectedDoors": [
+                "West"
+            ],
+            "terminatedDoors": [
+                "North"
+            ],
+            "terminationChance": 0.30000001192092898,
+            "layoutWeight": 0.4000000059604645,
+            "hasDifficultyBudget": true,
+            "difficultyBudget": 8.303999900817871,
+            "plannedDifficulty": 8.200000762939454,
+            "remainingDifficultyBudget": 0.10399913787841797,
+            "isBossRoom": false,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 8.303999900817871,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 6.9039998054504398,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -12.000001907348633,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 5.9039998054504398,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 48.00001525878906,
+                        "y": 0.9999942779541016,
+                        "z": 23.999998092651368
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 4.9039998054504398,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -12.000001907348633,
+                        "y": 0.9999971389770508,
+                        "z": 11.999999046325684
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "shooter_robot",
+                    "difficultyScore": 1.399999976158142,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 0.2666666507720947,
+                    "budgetBeforeSelection": 3.503999710083008,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": 24.0000057220459,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 0.4000000059604645,
+                    "budgetBeforeSelection": 2.103999614715576,
+                    "isFixedProfileSelection": false,
+                    "localPosition": {
+                        "x": -36.000003814697269,
+                        "y": 1.0000057220458985,
+                        "z": -24.000001907348634
+                    },
+                    "localRotation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    }
+                },
+                {
+                    "name": "cat_robot",
+                    "difficultyScore": 1.0,
+                    "profileWeight": 0.6000000238418579,
+                    "selectionProbability": 1.0,
+                    "budgetBeforeSelection": 1.1039996147155762,
                     "isFixedProfileSelection": false,
                     "localPosition": {
                         "x": 24.000003814697267,
@@ -920,75 +1127,43 @@
                         "z": 0.0,
                         "w": 1.0
                     }
-                },
+                }
+            ]
+        },
+        {
+            "x": 4,
+            "y": 2,
+            "depth": 6,
+            "branchDepth": 1,
+            "roomType": "DEADEND",
+            "doors": [
+                "West"
+            ],
+            "connectedDoors": [
+                "West"
+            ],
+            "terminatedDoors": [],
+            "terminationChance": 0.4000000059604645,
+            "layoutWeight": 0.4000000059604645,
+            "hasDifficultyBudget": false,
+            "difficultyBudget": 0.0,
+            "plannedDifficulty": 2.4000000953674318,
+            "remainingDifficultyBudget": 0.0,
+            "isBossRoom": true,
+            "isCleared": false,
+            "isLocked": true,
+            "enemies": [
                 {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 5.973599433898926,
-                    "isFixedProfileSelection": false,
+                    "name": "Spider",
+                    "difficultyScore": 2.4000000953674318,
+                    "profileWeight": 0.4000000059604645,
+                    "selectionProbability": 1.0,
+                    "budgetBeforeSelection": 0.0,
+                    "isFixedProfileSelection": true,
                     "localPosition": {
-                        "x": 24.0000057220459,
-                        "y": 1.0000114440917969,
-                        "z": -48.000003814697269
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "cat_robot",
-                    "difficultyScore": 1.0,
-                    "profileWeight": 0.6000000238418579,
-                    "selectionProbability": 0.4000000059604645,
-                    "budgetBeforeSelection": 4.973599433898926,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": -36.000003814697269,
-                        "y": 0.9999961853027344,
-                        "z": 24.0000057220459
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 3.973599433898926,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.00000286102295,
-                        "y": 0.9999923706054688,
-                        "z": 36.00000762939453
-                    },
-                    "localRotation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                    }
-                },
-                {
-                    "name": "Turret",
-                    "difficultyScore": 1.5,
-                    "profileWeight": 0.5,
-                    "selectionProbability": 0.3333333134651184,
-                    "budgetBeforeSelection": 2.473599433898926,
-                    "isFixedProfileSelection": false,
-                    "localPosition": {
-                        "x": 12.000003814697266,
-                        "y": 1.0000076293945313,
-                        "z": -36.0
+                        "x": -23.999998092651368,
+                        "y": 1.0000028610229493,
+                        "z": -12.000000953674317
                     },
                     "localRotation": {
                         "x": 0.0,

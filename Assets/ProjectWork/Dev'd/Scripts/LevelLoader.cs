@@ -8,6 +8,7 @@ public class LevelLoader : MonoBehaviour
     public float transitionTime = 1f;
     public static LevelLoader instance;
     public bool hasWon = false;
+    private bool isLoading;
     public string deathString = "player, YOU MUST NOT GIVE UP!\nSTAY DETERMINED TILL THE END...!";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -16,6 +17,7 @@ public class LevelLoader : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
+            transition.updateMode = AnimatorUpdateMode.UnscaledTime;
         }
         else
         {
@@ -29,14 +31,23 @@ public class LevelLoader : MonoBehaviour
     }
     public void LoadEndingLevel()
     {
-        LoadLevel(5);
+        hasWon = false;
+        LoadLevel("ScoreSubmit");
     }
     public void LoadLevel(int levelIndex)
     {
+        if (isLoading)
+            return;
+
+        isLoading = true;
         StartCoroutine(LoadLevelCo(levelIndex));
     }
     public void LoadLevel(string sceneName)
     {
+        if (isLoading)
+            return;
+
+        isLoading = true;
         StartCoroutine(LoadLevelCo(sceneName));
     }
     IEnumerator LoadLevelCo(int levelIndex)
@@ -53,6 +64,8 @@ public class LevelLoader : MonoBehaviour
         transition.ResetTrigger("Load");
         transition.Play("Crossfade_start", 0, 0f);
         transition.Update(0f);
+        yield return new WaitForSecondsRealtime(transitionTime);
+        isLoading = false;
     }
     IEnumerator LoadLevelCo(string sceneName)
     {
@@ -66,5 +79,7 @@ public class LevelLoader : MonoBehaviour
         transition.ResetTrigger("Load");
         transition.Play("Crossfade_start", 0, 0f);
         transition.Update(0f);
+        yield return new WaitForSecondsRealtime(transitionTime);
+        isLoading = false;
     }
 }

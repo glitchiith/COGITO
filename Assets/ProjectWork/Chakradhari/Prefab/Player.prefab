@@ -89,7 +89,7 @@ MonoBehaviour:
   rightDir: {x: 0, y: 0, z: 0}
   maxTurnSpeed: 300
   cc: {fileID: 3591655888764116068}
-  normalSpeed: 20
+  normalSpeed: 10
   currentSpeed: 0
   _speed: 0
   groundLayer:

@@ -5,6 +5,8 @@ public class BulletScript : MonoBehaviour
     public float aliveTime = 2f;
     public int attackPenalty = 1;
     public float hitDamage = 10f;
+    public void SetDamage(float damage) => hitDamage = damage;
+    private bool hasHit;
     void Start()
     {
         Invoke(nameof(Die), 2);
@@ -19,9 +21,11 @@ public class BulletScript : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent(out HealthScript hs))
+        if (!hasHit && other.TryGetComponent(out HealthScript hs))
         {
-            hs.TakeDamage(hitDamage, false, attackPenalty);
+            hasHit = true;
+            hs.TakeDamage(hitDamage, false, attackPenalty, this);
+            Destroy(gameObject);
         }
     }
 }

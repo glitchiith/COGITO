@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Video;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject settingsPanel;
@@ -10,7 +11,29 @@ public class UIManager : MonoBehaviour
         settingsPanel.SetActive(false);
         tutorialPanel.SetActive(false);
         playPanel.SetActive(true);
+        ConfigureTutorialVideos();
         AudioManager.instance.PlayBGM("MainMenu");
+    }
+    private void ConfigureTutorialVideos()
+    {
+        if (tutorialPanel == null) return;
+
+        foreach (VideoPlayer video in tutorialPanel.GetComponentsInChildren<VideoPlayer>(true))
+        {
+            string fileName = video.name switch
+            {
+                "ShopVideoPlayer" => "shop.mp4",
+                "HotbarVideoPlayer" => "hotbar.mp4",
+                "ThrowableVideoPlayer" => "throwable.mp4",
+                _ => null
+            };
+            if (fileName == null) continue;
+
+            video.playOnAwake = false;
+            video.source = VideoSource.Url;
+            video.url = Application.streamingAssetsPath.TrimEnd('/') + "/Tutorial/" + fileName;
+            video.isLooping = true;
+        }
     }
     public Slider Master, SFX, BGM;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -52,6 +75,8 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.instance.PlaySFX("Click");
         tutorialPanel.SetActive(true);
+        foreach (VideoPlayer video in tutorialPanel.GetComponentsInChildren<VideoPlayer>(true))
+            video.Play();
         playPanel.SetActive(false);
     }
 
@@ -59,6 +84,8 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.instance.PlaySFX("Click");
         tutorialPanel.SetActive(false);
+        foreach (VideoPlayer video in tutorialPanel.GetComponentsInChildren<VideoPlayer>(true))
+            video.Stop();
         playPanel.SetActive(true);
     }
 

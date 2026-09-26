@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public sealed class RoomNavigator : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public sealed class RoomNavigator : MonoBehaviour
     private int roomsClearedSinceShop;
 
     public bool IsInitialized { get; private set; }
+    public bool IsTransitioning => isTransitioning;
     public Vector2Int CurrentGridPosition => currentGridPosition;
 
     private void Awake()
@@ -79,6 +81,8 @@ public sealed class RoomNavigator : MonoBehaviour
             return;
         }
 
+        ScoreManager.Instance?.BeginFloor(
+            SceneManager.GetActiveScene().name == "RoomGen_Floor2" ? 2 : 1, this);
         StartCoroutine(InitializeWhenGenerated());
     }
 
@@ -125,6 +129,7 @@ public sealed class RoomNavigator : MonoBehaviour
 
         if (destination.IsBossRoom)
         {
+            ScoreManager.Instance?.EndFloor(true);
             RestorePlayerState();
             isTransitioning = false;
 
@@ -152,6 +157,10 @@ public sealed class RoomNavigator : MonoBehaviour
     private void ApplyRoom(GeneratedRoomData room)
     {
         currentGridPosition = room.GridPosition;
+        // The entrance is a safe room, not the first combat encounter.
+        if (room.GridPosition == Vector2Int.zero && !room.IsCleared)
+            room.MarkCleared();
+
         visibleRoom.SetDoorState(room.ConnectedDoors, room.ConnectedDoors, room.IsLocked);
         IsInitialized = true;
 
@@ -177,6 +186,7 @@ public sealed class RoomNavigator : MonoBehaviour
 
         if (spawnedEncounter)
         {
+            ScoreManager.Instance?.BeginEncounter();
             return;
         }
 
@@ -185,6 +195,9 @@ public sealed class RoomNavigator : MonoBehaviour
 
     private void ClearRoom(GeneratedRoomData room, bool defeatedEncounter)
     {
+        if (room.IsCleared)
+            return;
+
         room.MarkCleared();
 
         if (currentGridPosition == room.GridPosition)
@@ -192,6 +205,9 @@ public sealed class RoomNavigator : MonoBehaviour
 
         if (defeatedEncounter && !room.IsBossRoom)
         {
+            ScoreManager.Instance?.CompleteRoom();
+            if (PlayerScript.ps != null && PlayerScript.ps.buffManager != null)
+                PlayerScript.ps.buffManager.RecordRoomClear();
             roomsClearedSinceShop++;
             if (roomsClearedSinceShop >= roomsPerShop)
             {

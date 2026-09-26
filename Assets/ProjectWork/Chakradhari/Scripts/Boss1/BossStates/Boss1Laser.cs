@@ -1,6 +1,5 @@
 
 using System;
-using UnityEditor;
 using UnityEngine;
 
 public class Boss1Laser : BaseBoss1State
@@ -85,7 +84,7 @@ public class Boss1Laser : BaseBoss1State
             bs.laserParticleScript.SetPosition(ray.point);
             if (ray.collider.TryGetComponent(out HealthScript hs))
             {
-                hs.TakeDamage(bs.laserDamageSpeed * Time.deltaTime, false, 0);
+                hs.TakeDamage(bs.laserDamageSpeed * Time.deltaTime, false, 0, bs, true);
             }
             //Invoke(nameof(StopLaser), laserLifetime);
             return true;

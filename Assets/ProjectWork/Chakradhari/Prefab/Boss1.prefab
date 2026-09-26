@@ -1526,7 +1526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad89830feabfcf93b8b43a43c887887c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
-  maxHealth: 100
+  maxHealth: 250
   healthDisplay: {fileID: 0}
 --- !u!114 &3390327046902576804
 MonoBehaviour:
@@ -1556,7 +1556,7 @@ MonoBehaviour:
   laserLifetime: 2
   laserGunJoint: {fileID: 1371483470923272279}
   laserRotateSpeed: 10
-  laserDamageSpeed: 10
+  laserDamageSpeed: 15
   lr: {fileID: 5594556725693977722}
   noLaserEffect:
     serializedVersion: 2

@@ -39,17 +39,24 @@ public class PunchState : BasePlayerState
         // }
         Collider[] colliders = Physics.OverlapSphere(ps.transform.position + ps.transform.forward * ps.forwardOffset + ps.transform.up * ps.upwardOffset, ps.size);
         //int counter = 0;
-        List<EnemyHealthScript> enemyHealthScripts = new List<EnemyHealthScript>();
+        Dictionary<int, EnemyHealthScript> enemyHealthScripts = new Dictionary<int, EnemyHealthScript>();
         foreach (Collider collider in colliders)
         {
             Debug.Log("Collided with " + collider.name);
-            if (collider.TryGetComponent(out EnemyHealthScript ehs))
+            EnemyHealthScript ehs = collider.GetComponentInParent<EnemyHealthScript>();
+            if (ehs != null && !ehs.IsDead)
             {
                 //      counter ++;
                 Debug.Log("[PunchState] Damaged the boss1");
                 //ehs.TakeDamage(20);
-                AudioManager.instance.PlaySFXAtPosition("Robot Punch", ehs.transform.position);
-                enemyHealthScripts.Add(ehs);
+                IEnemyHealth enemy = ehs.GetComponentInParent<IEnemyHealth>();
+                MonoBehaviour owner = enemy as MonoBehaviour;
+                int id = owner != null ? owner.GetInstanceID() : ehs.GetInstanceID();
+                if (!enemyHealthScripts.ContainsKey(id))
+                {
+                    AudioManager.instance.PlaySFXAtPosition("Robot Punch", ehs.transform.position);
+                    enemyHealthScripts.Add(id, ehs);
+                }
                 //break;
             }
             else
@@ -66,7 +73,7 @@ public class PunchState : BasePlayerState
         }
 
         float damageEach = currentAttack.damageModifier * ps.punchDamage / enemyHealthScripts.Count;
-        foreach (EnemyHealthScript enemyHealthScript in enemyHealthScripts)
+        foreach (EnemyHealthScript enemyHealthScript in enemyHealthScripts.Values)
         {
             if (enemyHealthScript != null)
             {

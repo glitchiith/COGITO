@@ -241,13 +241,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomGenerator
   roomLayoutLibrary: {fileID: 11400000, guid: 7481b8043fbf411e8de9b93e01801065, type: 2}
   generateOnStart: 1
-  minTotalRooms: 9
-  maxTotalRooms: 9
+  minTotalRooms: 10
+  maxTotalRooms: 10
   minBranches: 2
   maxBranches: 3
   maxRoomsPerBranch: 4
   maxMapRetries: 15
-  maxDepth: 8
+  maxDepth: 9
   branchChance: 0.2
   terminationChanceByDepth:
     serializedVersion: 2

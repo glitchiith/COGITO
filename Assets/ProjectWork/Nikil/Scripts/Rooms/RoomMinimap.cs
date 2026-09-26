@@ -173,8 +173,9 @@ public sealed class RoomMinimap : MonoBehaviour
         }
 
         if (Application.isPlaying
+            && Time.timeScale > 0f
             && Keyboard.current != null
-            && Keyboard.current.mKey.wasPressedThisFrame)
+            && Keyboard.current.tabKey.wasPressedThisFrame)
             SetMapVisible(!mapVisible);
 
         if (Application.isPlaying

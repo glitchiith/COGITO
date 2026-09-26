@@ -76,7 +76,9 @@ public class DroneScript : MonoBehaviour, IEnemyHealth
             }
         }
         Debug.Log("Shoot");
-        Instantiate(bullets, drone.transform.position, Quaternion.LookRotation(PlayerScript.GetPosition() - drone.transform.position));
+        GameObject shot = Instantiate(bullets, drone.transform.position, Quaternion.LookRotation(PlayerScript.GetPosition() - drone.transform.position));
+        foreach (BulletScript bullet in shot.GetComponentsInChildren<BulletScript>())
+            bullet.SetDamage(8f);
         // if (dist > 2f)
         // {
         //     drone.transform.LookAt(player.position + 2 * Vector3.up);
