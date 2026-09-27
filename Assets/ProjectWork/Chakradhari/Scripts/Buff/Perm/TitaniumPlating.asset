@@ -10,17 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9838d3094ae799143add05af6e0ffc9c, type: 3}
-  m_Name: JustHadLunch
+  m_Name: TitaniumPlating
   m_EditorClassIdentifier: Assembly-CSharp::Buff
-  BuffId: 4
-  BuffName: Just had Lunch
-  BuffType: 0
-  Cost: 20
-  Duration: 20
+  BuffId: Perm-1
+  BuffName: Titanium Plating
+  BuffType: 1
+  Cost: 15
+  Duration: 0
+  InstantHeal: 0
+  Icon: {fileID: 21300000, guid: 7c3075a9713d1a9488d71d3dbfa44907, type: 3}
   Modifiers:
-  - Stat: 1
+  - Stat: 3
     ModifierType: 1
-    Value: 30
-  - Stat: 0
-    ModifierType: 1
-    Value: -40
+    Value: 10

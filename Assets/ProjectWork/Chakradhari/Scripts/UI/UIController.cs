@@ -22,6 +22,11 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject[] pauseMenuControls;
     public PlayerUIScript playerUIScript;
     public PG_StoreUI storeUiScript;
+    private PlayerScript pausedPlayer;
+    private PlayerInput pausedPlayerInput;
+    private bool playerScriptWasEnabled;
+    private bool playerInputWasEnabled;
+    private bool pauseCaptured;
     //public GameOverUI gameOverUI;
     IReadOnlyList<Buff> storedBuffList;
     IReadOnlyList<ActiveBuff> activeBuffsList;
@@ -162,6 +167,30 @@ public class UIController : MonoBehaviour
     }
     public void SetPause(bool final)
     {
+        if (final && !pauseCaptured)
+        {
+            pausedPlayer = PlayerScript.ps;
+            if (pausedPlayer != null)
+            {
+                playerScriptWasEnabled = pausedPlayer.enabled;
+                pausedPlayerInput = pausedPlayer.GetComponent<PlayerInput>();
+                playerInputWasEnabled = pausedPlayerInput != null && pausedPlayerInput.enabled;
+                pausedPlayer.SetControlsEnabled(false);
+                pausedPlayer.enabled = false;
+            }
+            pauseCaptured = true;
+        }
+        else if (!final && pauseCaptured)
+        {
+            if (pausedPlayer != null)
+                pausedPlayer.enabled = playerScriptWasEnabled;
+            if (pausedPlayerInput != null)
+                pausedPlayerInput.enabled = playerInputWasEnabled;
+            pausedPlayer = null;
+            pausedPlayerInput = null;
+            pauseCaptured = false;
+        }
+
         UIStates[(int)UIState.player].SetActive(!final);
         UIStates[(int)UIState.pause].SetActive(final);
         currentUIIdx = final ? (int)UIState.pause : (int)UIState.player;
@@ -184,7 +213,7 @@ public class UIController : MonoBehaviour
     }
     void UpdateStoreUI()
     {
-        storeUiScript.AssignBuffs();
+        storeUiScript.EnsureStockAssigned();
     }
     public void ShowInfoMessage(string text)
     {

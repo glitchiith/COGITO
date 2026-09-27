@@ -11,7 +11,7 @@ public class PG_StoreUI : MonoBehaviour
     [Header("Throwables (random)")]
     public ThrowableData[] throwables;
 
-    [Header("UI — 6 cards total")]
+    [Header("UI — 7 cards total")]
     public BuffCardUI[] consumableCards;   // 1-2 cards
     public BuffCardUI[] buffCards;         // 3 cards
     public BuffCardUI[] throwableCards;    // 1-2 cards
@@ -26,6 +26,8 @@ public class PG_StoreUI : MonoBehaviour
     private Buff[] displayBuffs;
     private ThrowableData[] displayThrowables;
     private Consumable[] displayConsumables;
+    private ShopZone currentShop;
+    private bool stockAssigned;
 
     void Awake()
     {
@@ -61,6 +63,13 @@ public class PG_StoreUI : MonoBehaviour
         AssignConsumableSlots();
         AssignBuffSlots();
         AssignThrowableSlots();
+        stockAssigned = true;
+    }
+
+    public void EnsureStockAssigned()
+    {
+        if (!stockAssigned)
+            AssignBuffs();
     }
 
     // ---- Consumables (fixed, no randomness) ----
@@ -262,11 +271,36 @@ public class PG_StoreUI : MonoBehaviour
     // SHOP CONTROL
     // ================================
 
+    public void OpenShop(ShopZone shop)
+    {
+        if (currentShop != shop)
+        {
+            currentShop = shop;
+            stockAssigned = false;
+        }
+
+        StoreUI(true);
+    }
+
     public void StoreUI(bool show)
     {
         ScoreManager.Instance?.SetShopOpen(show);
+
+        if (gameObject.activeSelf == show)
+        {
+            if (show) EnsureStockAssigned();
+            return;
+        }
+
+        UIController controller = UIController.getInstance();
+        if (controller != null && controller.storeUiScript == this)
+        {
+            controller.SetUI(show ? (int)UIState.store : (int)UIState.player);
+            return;
+        }
+
         gameObject.SetActive(show);
-        if (show) AssignBuffs();
+        if (show) EnsureStockAssigned();
     }
 
     private void OnDisable()
