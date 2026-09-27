@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: TestingSpeed
   m_EditorClassIdentifier: Assembly-CSharp::Buff
   BuffId: Test-1
-  BuffName: Test-Speed
+  BuffName: FLUXDRIVE
   BuffType: 0
   Cost: 0
   Duration: 15
+  InstantHeal: 0
   Icon: {fileID: 21300000, guid: 1522559e18dd57c43a78c3371cb142f1, type: 3}
   Modifiers:
   - Stat: 0

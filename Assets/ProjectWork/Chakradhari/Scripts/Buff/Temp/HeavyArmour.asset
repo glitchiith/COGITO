@@ -10,14 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9838d3094ae799143add05af6e0ffc9c, type: 3}
-  m_Name: FirsrBuff
+  m_Name: HeavyArmour
   m_EditorClassIdentifier: Assembly-CSharp::Buff
-  BuffId: 0
-  BuffName: FirstBuff
+  BuffId: Temp-5
+  BuffName: Heavy Armour
   BuffType: 0
-  Cost: 20
+  Cost: 10
   Duration: 10
+  InstantHeal: 0
+  Icon: {fileID: 21300000, guid: 7c3075a9713d1a9488d71d3dbfa44907, type: 3}
   Modifiers:
   - Stat: 0
+    ModifierType: 1
+    Value: -30
+  - Stat: 3
     ModifierType: 1
     Value: 50
