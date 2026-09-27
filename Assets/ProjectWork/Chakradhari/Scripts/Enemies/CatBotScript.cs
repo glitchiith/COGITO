@@ -117,7 +117,7 @@ public class CatBotScript : MonoBehaviour, IEnemyHealth
                 hs.TakeDamage(attackDamage, false, attackPenalty, this);
                 attackCount++;
                 AudioManager.instance.PlaySFXAtPosition(
-                    "NekoBot scratch",
+                    "Nekobot Scratch",
                     transform.position
                 );
             }

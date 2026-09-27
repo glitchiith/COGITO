@@ -73,6 +73,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
     public int nextScene = 1;
     public GameObject door;
     public BoxCollider doorCollider;
+    [SerializeField] private BossShopSpawner postFightShop;
 
     //public float delayToAppearSlam = 2f;
     void Awake()
@@ -227,6 +228,7 @@ public class Boss1Script : MonoBehaviour, IEnemyHealth
         Debug.Log("Killing the boss1");
         door.SetActive(true);
         doorCollider.isTrigger = true;
+        postFightShop?.SpawnShop();
         Invoke(nameof(removeGameObject), deathTime);
     }
     void removeGameObject()

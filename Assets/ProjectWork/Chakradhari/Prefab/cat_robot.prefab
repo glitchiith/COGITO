@@ -1430,7 +1430,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
   maxHealth: 30
   healthDisplay: {fileID: 0}
-  scrapeVal: 2
+  scrapeVal: 6
 --- !u!136 &317619451770101127
 CapsuleCollider:
   m_ObjectHideFlags: 0

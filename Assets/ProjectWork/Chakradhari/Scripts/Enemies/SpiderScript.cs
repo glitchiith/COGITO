@@ -111,10 +111,6 @@ public class SpiderScript : MonoBehaviour, IEnemyHealth
         anim.SetBool(AttackHash, false);
         anim.SetBool(WalkHash, false);
         anim.SetTrigger(DieHash);
-        AudioManager.instance.PlaySFXAtPosition(
-            "Robot Death",
-            transform.position
-        );
         Invoke(nameof(RemoveGameObject), 3f);
     }
     public void RemoveGameObject()

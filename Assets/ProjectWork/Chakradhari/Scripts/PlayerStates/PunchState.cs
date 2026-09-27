@@ -54,7 +54,7 @@ public class PunchState : BasePlayerState
                 int id = owner != null ? owner.GetInstanceID() : ehs.GetInstanceID();
                 if (!enemyHealthScripts.ContainsKey(id))
                 {
-                    AudioManager.instance.PlaySFXAtPosition("Robot Punch", ehs.transform.position);
+                    AudioManager.instance.PlaySFXAtPosition("Robot Punch Impact", ehs.transform.position);
                     enemyHealthScripts.Add(id, ehs);
                 }
                 //break;

@@ -76,6 +76,7 @@ public class DroneScript : MonoBehaviour, IEnemyHealth
             }
         }
         Debug.Log("Shoot");
+        AudioManager.instance?.PlaySFXAtPosition("Drone Shoot", drone.transform.position);
         GameObject shot = Instantiate(bullets, drone.transform.position, Quaternion.LookRotation(PlayerScript.GetPosition() - drone.transform.position));
         foreach (BulletScript bullet in shot.GetComponentsInChildren<BulletScript>())
             bullet.SetDamage(8f);

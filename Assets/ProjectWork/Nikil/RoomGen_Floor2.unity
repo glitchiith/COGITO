@@ -2473,7 +2473,7 @@ MonoBehaviour:
   player: {fileID: 0}
   shopPrefab: {fileID: 8695963647607066640, guid: 83bec2b3458f1924f82146c752fdcb17, type: 3}
   shopLocalOffset: {x: 0, y: 1.5, z: 0}
-  roomsPerShop: 3
+  roomsPerShop: 2
   shopSpawnSfx: Shop Spawn
 --- !u!1 &1614452369
 GameObject:

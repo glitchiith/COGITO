@@ -299,6 +299,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &136963256
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 136963257}
+  m_Layer: 0
+  m_Name: ShopSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &136963257
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136963256}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 740314386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &142332294
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1318,6 +1349,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 716190710}
   m_CullTransparentMesh: 1
+--- !u!1 &740314384
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 740314386}
+  - component: {fileID: 740314385}
+  m_Layer: 0
+  m_Name: Boss1ShopSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &740314385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 740314384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09a30e507a64aea43ba3b7ab25afc040, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossShopSpawner
+  shopPrefab: {fileID: 8695963647607066640, guid: 83bec2b3458f1924f82146c752fdcb17, type: 3}
+  spawnPoint: {fileID: 136963257}
+  shopSpawnSfx: Shop Spawn
+--- !u!4 &740314386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 740314384}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 136963257}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &774317473
 GameObject:
   m_ObjectHideFlags: 0
@@ -13017,6 +13096,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 293797005}
     - target: {fileID: 8394125000961851412, guid: b06f45aa3df6563b3986a08807391b3f, type: 3}
+      propertyPath: postFightShop
+      value: 
+      objectReference: {fileID: 740314385}
+    - target: {fileID: 8394125000961851412, guid: b06f45aa3df6563b3986a08807391b3f, type: 3}
       propertyPath: laserParticleScript
       value: 
       objectReference: {fileID: 1083096984}
@@ -13186,3 +13269,4 @@ SceneRoots:
   - {fileID: 2064393671}
   - {fileID: 1083096987}
   - {fileID: 142332294}
+  - {fileID: 740314386}

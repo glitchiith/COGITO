@@ -37,6 +37,7 @@ public class EnemyHealthScript : MonoBehaviour
         if (currentHealth <= 0f)
         {
             isDead = true;
+            AudioManager.instance?.PlaySFXAtPosition("Robot Death", transform.position);
             MonoBehaviour enemyRoot = eh as MonoBehaviour;
             if (enemyRoot != null)
             {

@@ -610,6 +610,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9eb204c0045e784aa867c18e0f7d4dca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss1BodyScript
+  bs: {fileID: 0}
+  triggerEnterDamage: 10
+  triggerEnterPenalty: 5
 --- !u!1 &1605906438802690838
 GameObject:
   m_ObjectHideFlags: 0
@@ -1348,6 +1351,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9eb204c0045e784aa867c18e0f7d4dca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss1BodyScript
+  bs: {fileID: 0}
+  triggerEnterDamage: 10
+  triggerEnterPenalty: 5
 --- !u!1 &3743826353401281390
 GameObject:
   m_ObjectHideFlags: 0
@@ -1528,6 +1534,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
   maxHealth: 250
   healthDisplay: {fileID: 0}
+  scrapeVal: 30
 --- !u!114 &3390327046902576804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1540,19 +1547,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e2182b528500b5819030735db224d0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossScript
+  deathPoints: 50
   speed: 0
   accelerationDueToGravity: -100
   player: {fileID: 0}
   maxDistanceBeforeStart: 50
+  distanceToStop: 5
   stoppingDistance: 20
   velocity: {x: 0, y: 0, z: 0}
   cc: {fileID: 3415360066627742588}
   maxSpeed: 5
-  maxIdleTime: 2
   rotateSpeed: 10
+  dirUpdateDelay: 0.5
   maxChaseTime: 20
   minChaseTime: 2
   maxLaserAttackDelay: 2
+  minLaserDistance: 4
+  laserStartLocation: {fileID: 0}
+  laserEndLocation: {x: 0, y: 0, z: 0}
   laserLifetime: 2
   laserGunJoint: {fileID: 1371483470923272279}
   laserRotateSpeed: 10
@@ -1561,6 +1573,7 @@ MonoBehaviour:
   noLaserEffect:
     serializedVersion: 2
     m_Bits: 256
+  laserParticleScript: {fileID: 0}
   rotateRig: {fileID: 1386347465998967655}
   rotatePivote: {fileID: 3114948807425219240}
   rollSpeed: 50
@@ -1568,12 +1581,20 @@ MonoBehaviour:
   bodyAnim: {fileID: 6293540068514685458}
   rollTime: 10
   rollReflectLayer: 6
+  boss1RollParticles: {fileID: 0}
   bodyCollider: {fileID: 4936595209074074418}
   minSlamUpwardVelocity: 100
   maxSlamUpwardVelocity: 110
   slamForce: 50
   slamRadius: 4
   upwardsModifier: 2
+  slamEndAnimationTImer: 0.14
+  slamDamageModifier: 1
+  slamPenalty: 5
+  deathTime: 3
+  nextScene: 1
+  door: {fileID: 0}
+  doorCollider: {fileID: 0}
 --- !u!120 &5594556725693977722
 LineRenderer:
   serializedVersion: 3

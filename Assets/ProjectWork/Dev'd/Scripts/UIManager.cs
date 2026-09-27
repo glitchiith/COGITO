@@ -11,7 +11,6 @@ public class UIManager : MonoBehaviour
         settingsPanel.SetActive(false);
         tutorialPanel.SetActive(false);
         playPanel.SetActive(true);
-        AudioManager.instance.PlayBGM("MainMenu");
     }
     public static void PlayTutorialVideos(GameObject panel)
     {
@@ -65,27 +64,26 @@ public class UIManager : MonoBehaviour
     public void OnPlayClicked()
     {
         ScoreManager.Instance.ResetScore();
-        AudioManager.instance.PlaySFX("Click");
-        AudioManager.instance.BGMSource.Stop();
+        AudioManager.instance.PlaySFX("Button Click");
         LevelLoader.instance.LoadLevel(1);
     }
     public void OnSettingsClicked()
     {
-        AudioManager.instance.PlaySFX("Click");
+        AudioManager.instance.PlaySFX("Button Click");
         settingsPanel.SetActive(true);
         playPanel.SetActive(false);
     }
 
     public void OnSettingsClose()
     {
-        AudioManager.instance.PlaySFX("Click");
+        AudioManager.instance.PlaySFX("Button Click");
         settingsPanel.SetActive(false);
         playPanel.SetActive(true);
     }
 
     public void OnTutorialClicked()
     {
-        AudioManager.instance.PlaySFX("Click");
+        AudioManager.instance.PlaySFX("Button Click");
         tutorialPanel.SetActive(true);
         PlayTutorialVideos(tutorialPanel);
         playPanel.SetActive(false);
@@ -93,7 +91,7 @@ public class UIManager : MonoBehaviour
 
     public void OnTutorialClose()
     {
-        AudioManager.instance.PlaySFX("Click");
+        AudioManager.instance.PlaySFX("Button Click");
         StopTutorialVideos(tutorialPanel);
         tutorialPanel.SetActive(false);
         playPanel.SetActive(true);
@@ -102,7 +100,7 @@ public class UIManager : MonoBehaviour
 
     public void OnQuitClicked()
     {
-        AudioManager.instance.PlaySFX("Click");
+        AudioManager.instance.PlaySFX("Button Click");
         Application.Quit();
         Debug.Log("Quit");
     }

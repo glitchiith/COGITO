@@ -1898,7 +1898,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8424575705516138705, guid: 05e0eef9b8044584a9b515886241f3ee, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2452384144489298573, guid: 05e0eef9b8044584a9b515886241f3ee, type: 3}
       insertIndex: -1
@@ -2963,8 +2964,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 47ca3825bf031384686e7d0732024074, type: 2}
   BGM:
   - {fileID: 11400000, guid: f37c71faeb62fbd42beb358b3ea8efcc, type: 2}
-  - {fileID: 11400000, guid: 3a6c906a8c9f1e749a0474e97912b339, type: 2}
-  - {fileID: 11400000, guid: 2058334daa8d64e4c98c8b3c75546c70, type: 2}
+  - {fileID: 11400000, guid: 1874558a96ff5e54086a61afd0b10272, type: 2}
+  - {fileID: 11400000, guid: ef24ce05e982cd748a284b4e99ba4e67, type: 2}
+  - {fileID: 11400000, guid: 05a2018c2b8d8f94cbe1392a0f7defb6, type: 2}
+  - {fileID: 11400000, guid: e4656a640b17c644699fae05f0a2a0d1, type: 2}
+  - {fileID: 11400000, guid: a45357b6fe73d404fb62e55a4fd99541, type: 2}
+  - {fileID: 11400000, guid: 737f7ddd444d8ff48be1bf1679a09970, type: 2}
+  - {fileID: 11400000, guid: 2deaba6b27ef8314c9ab52fbb1f16dd1, type: 2}
   SFXSource: {fileID: 834957402}
   BGMSource: {fileID: 1660367808}
   minDistance: 3
@@ -3041,7 +3047,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1294492686470607109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3085,7 +3091,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   transition: {fileID: 5593155230026450554}
   transitionTime: 1
-  hasWon: 1
+  hasWon: 0
   deathString: 'player, YOU MUST NOT GIVE UP!
 
     STAY DETERMINED TILL THE END...!'

@@ -1,11 +1,17 @@
 using UnityEngine;
 using System;
+using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
     public Sound[] SFX, BGM;
     public AudioSource SFXSource, BGMSource;
+    private Coroutine musicTransition;
+    private string targetTrackName;
+    private float musicVolume = 0.25f;
+    private float sceneMusicScale = 1f;
 
     [Header("3D SFX Settings")]
     public float minDistance = 3f;
@@ -18,6 +24,7 @@ public class AudioManager : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         else
         {
@@ -28,9 +35,15 @@ public class AudioManager : MonoBehaviour
 
     void Start()
     {
-        PlayBGM("MainMenu");
         SetMusicVolume(0.25f);
         SetSFXVolume(0.25f);
+        if (!BGMSource.isPlaying)
+        {
+            if (targetTrackName == "FloorCombat")
+                PlayBGM("FloorCombat");
+            else
+                PlaySceneMusic(SceneManager.GetActiveScene().name);
+        }
     }
 
     public void PlaySFX(string name, float volumeScale = 1f)
@@ -92,14 +105,141 @@ public class AudioManager : MonoBehaviour
         if (sound == null)
             return;
 
+        if (targetTrackName == name && BGMSource.isPlaying && BGMSource.loop)
+            return;
+
+        StopMusicTransition();
+        StartTrack(sound, true);
+    }
+
+    public void FadeOutBGM(float seconds)
+    {
+        StopMusicTransition();
+        musicTransition = StartCoroutine(FadeOutMusic(Mathf.Max(0.01f, seconds)));
+    }
+
+    public void SetFloorCombat(bool inCombat)
+    {
+        string scene = SceneManager.GetActiveScene().name;
+        if (scene != "RoomGen" && scene != "RoomGen_Floor2")
+            return;
+
+        string nextTrack = inCombat ? "FloorCombat" : "FloorCalm";
+        if (targetTrackName == nextTrack)
+            return;
+
+        Sound sound = FindSound(BGM, nextTrack, "BGM");
+        if (sound == null)
+            return;
+
+        StopMusicTransition();
+        targetTrackName = nextTrack;
+        musicTransition = StartCoroutine(FadeToTrack(sound, 0.5f));
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        PlaySceneMusic(scene.name);
+    }
+
+    private void PlaySceneMusic(string sceneName)
+    {
+        sceneMusicScale = sceneName == "ScoreSubmit" && LevelLoader.instance != null
+            && !LevelLoader.instance.hasWon ? 0.45f : 1f;
+
+        switch (sceneName)
+        {
+            case "MainMenu1": PlayBGM("MainMenu"); break;
+            case "ScoreSubmit": PlayBGM("Credits"); break;
+            case "RoomGen":
+            case "RoomGen_Floor2": PlayBGM("FloorCalm"); break;
+            case "Boss1": PlayBossSequence("Boss1Intro", "Boss1Loop"); break;
+            case "Boss2Final": PlayBossSequence("Boss2Intro", "Boss2Loop"); break;
+            default:
+                StopMusicTransition();
+                BGMSource.Stop();
+                targetTrackName = null;
+                break;
+        }
+    }
+
+    private void PlayBossSequence(string introName, string loopName)
+    {
+        Sound intro = FindSound(BGM, introName, "BGM");
+        Sound loop = FindSound(BGM, loopName, "BGM");
+        if (intro == null || loop == null)
+            return;
+
+        StopMusicTransition();
+        StartTrack(intro, false);
+        musicTransition = StartCoroutine(PlayLoopAfterIntro(intro, loop));
+    }
+
+    private IEnumerator PlayLoopAfterIntro(Sound intro, Sound loop)
+    {
+        yield return new WaitForSecondsRealtime(intro.clip.length);
+        if (BGMSource.clip == intro.clip)
+            StartTrack(loop, true);
+        musicTransition = null;
+    }
+
+    private IEnumerator FadeToTrack(Sound sound, float duration)
+    {
+        float startVolume = BGMSource.volume;
+        for (float elapsed = 0f; elapsed < duration * 0.5f; elapsed += Time.unscaledDeltaTime)
+        {
+            BGMSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / (duration * 0.5f));
+            yield return null;
+        }
+
+        StartTrack(sound, true);
+        BGMSource.volume = 0f;
+        float finalVolume = musicVolume * sceneMusicScale;
+        for (float elapsed = 0f; elapsed < duration * 0.5f; elapsed += Time.unscaledDeltaTime)
+        {
+            BGMSource.volume = Mathf.Lerp(0f, finalVolume, elapsed / (duration * 0.5f));
+            yield return null;
+        }
+        BGMSource.volume = finalVolume;
+        musicTransition = null;
+    }
+
+    private IEnumerator FadeOutMusic(float duration)
+    {
+        float startVolume = BGMSource.volume;
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+        {
+            BGMSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / duration);
+            yield return null;
+        }
+        BGMSource.Stop();
+        BGMSource.volume = 0f;
+        targetTrackName = null;
+        musicTransition = null;
+    }
+
+    private void StartTrack(Sound sound, bool loop)
+    {
+        BGMSource.Stop();
         BGMSource.clip = sound.clip;
-        BGMSource.loop = true;
+        BGMSource.loop = loop;
+        BGMSource.volume = musicVolume * sceneMusicScale;
         BGMSource.Play();
+        targetTrackName = sound.name;
+    }
+
+    private void StopMusicTransition()
+    {
+        if (musicTransition == null)
+            return;
+        StopCoroutine(musicTransition);
+        musicTransition = null;
     }
 
     public void SetMusicVolume(float volume)
     {
-        BGMSource.volume = Mathf.Clamp01(volume);
+        musicVolume = Mathf.Clamp01(volume);
+        BGMSource.volume = musicVolume * sceneMusicScale;
     }
 
     public void SetSFXVolume(float volume)
@@ -123,6 +263,9 @@ public class AudioManager : MonoBehaviour
     void OnDestroy()
     {
         if (instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
             instance = null;
+        }
     }
 }

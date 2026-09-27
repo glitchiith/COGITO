@@ -1272,7 +1272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
   maxHealth: 250
   healthDisplay: {fileID: 0}
-  scrapeVal: 2
+  scrapeVal: 30
 --- !u!114 &8394125000961851412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1295,7 +1295,6 @@ MonoBehaviour:
   velocity: {x: 0, y: 0, z: 0}
   cc: {fileID: 7187953968156777536}
   maxSpeed: 5
-  maxIdleTime: 2
   rotateSpeed: 10
   dirUpdateDelay: 0.5
   maxChaseTime: 20
@@ -1332,6 +1331,8 @@ MonoBehaviour:
   slamPenalty: 5
   deathTime: 3
   nextScene: 2
+  door: {fileID: 0}
+  doorCollider: {fileID: 0}
 --- !u!120 &5023726083112431998
 LineRenderer:
   serializedVersion: 3

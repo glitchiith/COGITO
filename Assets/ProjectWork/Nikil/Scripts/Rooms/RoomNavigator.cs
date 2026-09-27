@@ -10,7 +10,7 @@ public sealed class RoomNavigator : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private GameObject shopPrefab;
     [SerializeField] private Vector3 shopLocalOffset = new Vector3(0f, 1.5f, 0f);
-    [SerializeField, Min(1)] private int roomsPerShop = 3;
+    [SerializeField, Min(1)] private int roomsPerShop = 2;
     [SerializeField] private string shopSpawnSfx = "Shop Spawn";
 
     private EnemySpawner enemySpawner;
@@ -193,6 +193,7 @@ public sealed class RoomNavigator : MonoBehaviour
         if (spawnedEncounter)
         {
             ScoreManager.Instance?.BeginEncounter();
+            AudioManager.instance?.SetFloorCombat(true);
             return;
         }
 
@@ -205,6 +206,7 @@ public sealed class RoomNavigator : MonoBehaviour
             return;
 
         room.MarkCleared();
+        AudioManager.instance?.SetFloorCombat(false);
 
         if (currentGridPosition == room.GridPosition)
             visibleRoom.SetDoorState(room.ConnectedDoors, room.ConnectedDoors, false);

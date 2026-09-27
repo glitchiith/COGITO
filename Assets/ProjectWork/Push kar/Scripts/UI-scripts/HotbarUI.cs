@@ -11,6 +11,8 @@ public class HotbarUI : MonoBehaviour
         {
             hotbarManager.OnHotbarChanged += UpdateAllSlots;
             hotbarManager.OnSelectedSlotChanged += UpdateSelection;
+            UpdateAllSlots();
+            UpdateSelection();
         }
     }
 

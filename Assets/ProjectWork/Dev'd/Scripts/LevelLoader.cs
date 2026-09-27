@@ -53,6 +53,7 @@ public class LevelLoader : MonoBehaviour
     IEnumerator LoadLevelCo(int levelIndex)
     {
         transition.SetTrigger("Load");
+        AudioManager.instance?.FadeOutBGM(transitionTime);
 
         yield return new WaitForSecondsRealtime(transitionTime);
 
@@ -70,6 +71,7 @@ public class LevelLoader : MonoBehaviour
     IEnumerator LoadLevelCo(string sceneName)
     {
         transition.SetTrigger("Load");
+        AudioManager.instance?.FadeOutBGM(transitionTime);
 
         yield return new WaitForSecondsRealtime(transitionTime);
 

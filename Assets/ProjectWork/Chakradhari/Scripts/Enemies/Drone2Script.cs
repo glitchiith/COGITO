@@ -24,6 +24,7 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
     public AnimationCurve fallY;
     public float deathFallTime = 2f;
     Coroutine LockCoroutine;
+    AudioSource laserAudio;
     public LaserParticleScript laserParticleScript;
     void Start()
     {
@@ -78,10 +79,7 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
         }
         timer = 0;
         lr.enabled = true;
-        AudioManager.instance.PlaySFXAtPosition(
-            "Drone Shoot",
-            drone.transform.position
-        );
+        laserAudio = AudioManager.instance?.PlaySFXLoop("Lasers", drone);
         laserParticleScript.StartAfterDelay(0);
         lr.SetPosition(0, drone.position);
         while (timer < lockTime)
@@ -105,6 +103,8 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
         }
         //      Debug.Log("Shoot");
         laserParticleScript.StopParticles();
+        AudioManager.instance?.StopSFXLoop(laserAudio);
+        laserAudio = null;
         lr.enabled = false;
         isLock = false;
         yield break;
@@ -116,6 +116,8 @@ public class Drone2Script : MonoBehaviour, IEnemyHealth
         {
             StopCoroutine(LockCoroutine);
         }
+        AudioManager.instance?.StopSFXLoop(laserAudio);
+        laserAudio = null;
         lr.enabled = false;
         isLock = true;
         StartCoroutine(DieCoroutine());

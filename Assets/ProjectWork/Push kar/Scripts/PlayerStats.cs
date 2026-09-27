@@ -13,10 +13,10 @@ public class PlayerStats : MonoBehaviour
         HealthScript health = GetComponent<HealthScript>();
         baseStats = new Dictionary<StatType, float>()
         {
-            { StatType.Speed, player != null ? player.normalSpeed : 10f },
+            { StatType.Speed, player != null ? player.normalSpeed : 20f },
             { StatType.Strength, player != null ? player.normalPunchDamage : 10f },
             { StatType.Health, health != null ? health.normalHealth : 100f },
-            { StatType.Defense, 0f }
+            { StatType.Defense, 15f }
         };
     }
 

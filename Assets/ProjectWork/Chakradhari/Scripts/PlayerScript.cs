@@ -34,7 +34,7 @@ public class PlayerScript : MonoBehaviour
     //public Vector3 forward = Vector3.forward;
     public CharacterController cc;
     //max spped of the player
-    public float normalSpeed = 10f;
+    public float normalSpeed = 20f;
     public float currentSpeed;
     public float _speed;
     public LayerMask groundLayer;

@@ -77,8 +77,9 @@ public class HealthScript : MonoBehaviour
     }
     public void UpdateDefence(float defence)
     {
-        // 2/3 of Kdefence is 40% damage reduction; negative armor remains a debuff.
-        float cappedArmor = Mathf.Clamp(defence, -Kdefence * 0.5f, Kdefence * (2f / 3f));
+        // DEF 15 is neutral. Bonus DEF still caps at 40% damage reduction.
+        float bonusArmor = defence - 15f;
+        float cappedArmor = Mathf.Clamp(bonusArmor, -Kdefence * 0.5f, Kdefence * (2f / 3f));
         defenceModifier = Kdefence / (Kdefence + cappedArmor);
     }
     public void SetMaxHealth(float maxHealth)

@@ -214,8 +214,11 @@ public class PG_StoreUI : MonoBehaviour
             return;
         }
 
+        if (!playerScript.hotbarManager.AddConsumable(consumable, 1))
+            return;
+
         playerScript.resourceManager.SpendScrap(consumable.Cost);
-        playerScript.hotbarManager.AddConsumable(consumable, 1);
+        AudioManager.instance?.PlaySFX("Shop Buy");
         playerScript.UpdateUI();
 
         Debug.Log($"[Shop] Bought {consumable.ConsumableName}");
@@ -257,11 +260,11 @@ public class PG_StoreUI : MonoBehaviour
             return;
         }
 
+        if (!playerScript.hotbarManager.AddThrowable(throwable, throwable.ShopQuantity))
+            return;
+
         playerScript.resourceManager.SpendScrap(throwable.Cost);
-        playerScript.hotbarManager.AddThrowable(
-            throwable, 
-            throwable.ShopQuantity
-        );
+        AudioManager.instance?.PlaySFX("Shop Buy");
         playerScript.UpdateUI();
 
         Debug.Log($"[Shop] Bought {throwable.ShopQuantity}x {throwable.ThrowableName}");

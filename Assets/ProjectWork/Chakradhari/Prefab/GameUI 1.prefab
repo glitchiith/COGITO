@@ -195,7 +195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1208,7 +1208,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 91}
-  m_SizeDelta: {x: 200, y: 30}
+  m_SizeDelta: {x: 430, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6300182314042845802
 CanvasRenderer:
@@ -1282,7 +1282,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -2070,7 +2070,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3448,7 +3448,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 15}
-  m_SizeDelta: {x: 200, y: 30}
+  m_SizeDelta: {x: 430, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4834024214999759753
 CanvasRenderer:
@@ -3522,7 +3522,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -3947,7 +3947,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 65}
-  m_SizeDelta: {x: 200, y: 30}
+  m_SizeDelta: {x: 430, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1432696111561292405
 CanvasRenderer:
@@ -4021,7 +4021,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -5145,6 +5145,7 @@ GameObject:
   - component: {fileID: 2574075532760139951}
   - component: {fileID: 9152191036485952083}
   - component: {fileID: 5557825235681213166}
+  - component: {fileID: 7870198822983607793}
   m_Layer: 5
   m_Name: ReloadBuffs
   m_TagString: Untagged
@@ -5266,6 +5267,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7870198822983607793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3329882474284055006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &3465131186803605513
 GameObject:
   m_ObjectHideFlags: 0
@@ -5552,6 +5565,7 @@ GameObject:
   - component: {fileID: 3947775854472141549}
   - component: {fileID: 3020071620199245835}
   - component: {fileID: 8122956967995473910}
+  - component: {fileID: 4258337354561243120}
   m_Layer: 5
   m_Name: MainMenuButton
   m_TagString: Untagged
@@ -5673,6 +5687,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4258337354561243120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3748583101451283744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &3750324446170441966
 GameObject:
   m_ObjectHideFlags: 0
@@ -5685,6 +5711,7 @@ GameObject:
   - component: {fileID: 6429538128853727629}
   - component: {fileID: 4794666570198604009}
   - component: {fileID: 7600606383326756985}
+  - component: {fileID: 1487400279657652951}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -5806,6 +5833,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1487400279657652951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3750324446170441966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &3799039207783410912
 GameObject:
   m_ObjectHideFlags: 0
@@ -5864,7 +5903,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6108,6 +6147,7 @@ GameObject:
   - component: {fileID: 5427325613083990538}
   - component: {fileID: 1229915993426433811}
   - component: {fileID: 2668723816620484810}
+  - component: {fileID: 1657633306779188734}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -6229,6 +6269,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1657633306779188734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4182331013132401201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &4285602070200744649
 GameObject:
   m_ObjectHideFlags: 0
@@ -6688,6 +6740,7 @@ GameObject:
   - component: {fileID: 1012074912929232205}
   - component: {fileID: 7247134975823469548}
   - component: {fileID: 2689819453356947361}
+  - component: {fileID: 949828693239981669}
   m_Layer: 5
   m_Name: YesButton
   m_TagString: Untagged
@@ -6809,6 +6862,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &949828693239981669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4783230346882720040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &4789682528692215985
 GameObject:
   m_ObjectHideFlags: 0
@@ -6958,6 +7023,7 @@ GameObject:
   - component: {fileID: 3480675236428129050}
   - component: {fileID: 2851205510609336284}
   - component: {fileID: 9173789075700630799}
+  - component: {fileID: 7247657030045616842}
   m_Layer: 5
   m_Name: TutorialButton
   m_TagString: Untagged
@@ -7079,6 +7145,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7247657030045616842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4804144403371669082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &4817500496473609508
 GameObject:
   m_ObjectHideFlags: 0
@@ -7541,6 +7619,7 @@ GameObject:
   - component: {fileID: 4757474583769876998}
   - component: {fileID: 1394234042757851445}
   - component: {fileID: 1822490284856742216}
+  - component: {fileID: 2737744557189943957}
   m_Layer: 5
   m_Name: NoButton
   m_TagString: Untagged
@@ -7662,6 +7741,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2737744557189943957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5045928032952361107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &5342649966281864504
 GameObject:
   m_ObjectHideFlags: 0
@@ -8322,7 +8413,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 40}
-  m_SizeDelta: {x: 200, y: 30}
+  m_SizeDelta: {x: 430, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6839620506485918414
 CanvasRenderer:
@@ -8396,7 +8487,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -8619,7 +8710,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8648,6 +8739,7 @@ GameObject:
   - component: {fileID: 1694677430515852723}
   - component: {fileID: 1663820347633215360}
   - component: {fileID: 1756662421368000322}
+  - component: {fileID: 467846870090994894}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -8769,6 +8861,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &467846870090994894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5678417249814811165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &5742559087215169735
 GameObject:
   m_ObjectHideFlags: 0
@@ -9947,8 +10051,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -150, y: 60}
-  m_SizeDelta: {x: 300, y: 120}
+  m_AnchoredPosition: {x: -230, y: 60}
+  m_SizeDelta: {x: 460, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4424248191420826116
 MonoBehaviour:
@@ -10141,7 +10245,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 118}
-  m_SizeDelta: {x: 200, y: 30}
+  m_SizeDelta: {x: 430, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9057977216838782019
 CanvasRenderer:
@@ -10215,7 +10319,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -12271,8 +12375,8 @@ RectTransform:
   - {fileID: 6574176917194062385}
   - {fileID: 475067990776495537}
   - {fileID: 8644360550972982938}
-  - {fileID: 3470079016126915034}
   - {fileID: 4469512443699654298}
+  - {fileID: 3470079016126915034}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -12932,6 +13036,7 @@ GameObject:
   - component: {fileID: 4353407997849022453}
   - component: {fileID: 2814015076255087400}
   - component: {fileID: 144861462025776970}
+  - component: {fileID: 9213446195517808713}
   m_Layer: 5
   m_Name: ResumeButton
   m_TagString: Untagged
@@ -13053,6 +13158,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &9213446195517808713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8423056251997726581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &8635208241292082161
 GameObject:
   m_ObjectHideFlags: 0
@@ -13688,6 +13805,7 @@ GameObject:
   - component: {fileID: 3249742033937909023}
   - component: {fileID: 3102396652234928571}
   - component: {fileID: 1050732512817504727}
+  - component: {fileID: 6503189971836478538}
   m_Layer: 5
   m_Name: PauseButton
   m_TagString: Untagged
@@ -13806,6 +13924,18 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &6503189971836478538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9004580544404864488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
 --- !u!1 &9008183600644683620
 GameObject:
   m_ObjectHideFlags: 0
@@ -14876,10 +15006,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3240724326949790805, guid: e955ef7e9ea87a34cbe013eae5ba007b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5484656293247893641}
   m_SourcePrefab: {fileID: 100100000, guid: e955ef7e9ea87a34cbe013eae5ba007b, type: 3}
 --- !u!224 &5131566061175355382 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4189448852856122027, guid: e955ef7e9ea87a34cbe013eae5ba007b, type: 3}
   m_PrefabInstance: {fileID: 9013134057980468573}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5903172612571904264 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3240724326949790805, guid: e955ef7e9ea87a34cbe013eae5ba007b, type: 3}
+  m_PrefabInstance: {fileID: 9013134057980468573}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5484656293247893641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5903172612571904264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d67dd2e16453f4fa97550c6e63d818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
