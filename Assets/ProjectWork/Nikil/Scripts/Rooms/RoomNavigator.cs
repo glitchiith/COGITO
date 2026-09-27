@@ -299,7 +299,8 @@ public sealed class RoomNavigator : MonoBehaviour
 
         if (activeShop != null)
         {
-            PG_StoreUI storeUI = activeShop.GetComponentInChildren<PG_StoreUI>(true);
+            UIController controller = UIController.getInstance();
+            PG_StoreUI storeUI = controller != null ? controller.storeUiScript : null;
             if (storeUI != null && storeUI.gameObject.activeSelf)
                 storeUI.StoreUI(false);
 

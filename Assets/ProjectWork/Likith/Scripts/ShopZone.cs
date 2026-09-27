@@ -2,16 +2,18 @@ using UnityEngine;
 
 public class ShopZone : MonoBehaviour
 {
-    [SerializeField] private PG_StoreUI storeUI;
-
-    public void SetStoreUI(PG_StoreUI configuredStoreUI)
-    {
-        storeUI = configuredStoreUI;
-    }
-
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && storeUI != null)
-            storeUI.StoreUI(true);
+        if (!other.CompareTag("Player"))
+            return;
+
+        UIController controller = UIController.getInstance();
+        if (controller == null || controller.storeUiScript == null)
+        {
+            Debug.LogWarning("[Shop] The gameplay UI has no StoreUI assigned.", this);
+            return;
+        }
+
+        controller.storeUiScript.OpenShop(this);
     }
 }
