@@ -19,6 +19,7 @@ public class UIController : MonoBehaviour
     private static UIController Instance;
     private int currentUIIdx = 0;
     public GameObject[] UIStates;
+    [SerializeField] private GameObject[] pauseMenuControls;
     public PlayerUIScript playerUIScript;
     public PG_StoreUI storeUiScript;
     //public GameOverUI gameOverUI;
@@ -100,6 +101,23 @@ public class UIController : MonoBehaviour
     }
     public void SetUI(int idx)
     {
+        if (idx == (int)UIState.confirmDialog && currentUIIdx == (int)UIState.pause)
+        {
+            UIStates[idx].SetActive(true);
+            SetPauseMenuControlsActive(false);
+            currentUIIdx = idx;
+            return;
+        }
+
+        if (idx == (int)UIState.pause && currentUIIdx == (int)UIState.confirmDialog)
+        {
+            UIStates[currentUIIdx].SetActive(false);
+            UIStates[idx].SetActive(true);
+            SetPauseMenuControlsActive(true);
+            currentUIIdx = idx;
+            return;
+        }
+
         if (idx == (int)UIState.none)
         {
             UIStates[currentUIIdx].SetActive(false);
@@ -122,6 +140,17 @@ public class UIController : MonoBehaviour
         else
         {
             Debug.Log("[UIController] Didn't switched UI");
+        }
+    }
+    private void SetPauseMenuControlsActive(bool active)
+    {
+        if (pauseMenuControls == null)
+            return;
+
+        foreach (GameObject control in pauseMenuControls)
+        {
+            if (control != null)
+                control.SetActive(active);
         }
     }
     public void SetPause(bool final)
