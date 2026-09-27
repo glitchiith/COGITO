@@ -12,6 +12,10 @@ public class ThrowableController : MonoBehaviour
     private bool isAiming = false;
     private ThrowableData currentThrowable;
 
+    [Header("Arc Start Position")]
+    [SerializeField] private float heightOffset = 1.5f;
+    [SerializeField] private float forwardOffset = 0.5f;
+
     void Start()
     {
         if (hotbarManager == null)
@@ -26,6 +30,7 @@ public class ThrowableController : MonoBehaviour
 
         hotbarManager.OnSelectedSlotChanged += CancelAim;
     }
+
     public void StartAiming()
     {
         HotbarSlot slot = hotbarManager.GetSlot(hotbarManager.SelectedSlot);
@@ -51,32 +56,26 @@ public class ThrowableController : MonoBehaviour
         Throw(slot);
     }
 
-void Update()
-{
-    if (!isAiming)
-        return;
-
-    if (currentThrowable == null)
+    void Update()
     {
-        CancelAim();
-        return;
+        if (!isAiming)
+            return;
+
+        if (currentThrowable == null)
+        {
+            CancelAim();
+            return;
+        }
+
+        float mouseY = Input.GetAxis("Mouse Y");
+        currentRange += mouseY * rangeScrollSpeed;
+        currentRange = Mathf.Clamp(currentRange, 2f, currentThrowable.MaxRange);
+
+        if (currentThrowable.IsArcThrow)
+            DrawArc();
+        else
+            DrawStraightLine();
     }
-
-    float mouseY = Input.GetAxis("Mouse Y");
-
-    currentRange += mouseY * rangeScrollSpeed;
-
-    currentRange = Mathf.Clamp(
-        currentRange,
-        2f,
-        currentThrowable.MaxRange
-    );
-
-    if (currentThrowable.IsArcThrow)
-        DrawArc();
-    else
-        DrawStraightLine();
-}
 
     private void CancelAim()
     {
@@ -87,20 +86,26 @@ void Update()
 
     private void DrawArc()
     {
-        // start from slightly above and in front of player
-        Vector3 startPos = transform.position + transform.up * 1.5f + transform.forward * 0.5f;    
+        Vector3 startPos = transform.position +
+                           transform.up * heightOffset +
+                           transform.forward * forwardOffset;
 
-        Vector3 velocity = transform.forward * currentRange / (arcResolution * timeStep) +transform.up * throwAngle;            
+        Vector3 velocity = transform.forward * currentRange / (arcResolution * timeStep) +
+                           transform.up * throwAngle;
 
         lineRenderer.positionCount = arcResolution;
 
         for (int i = 0; i < arcResolution; i++)
         {
             float t = i * timeStep;
-            Vector3 point = startPos + velocity * t + 0.5f * Physics.gravity * currentThrowable.GravityMultiplier * t * t;
+            Vector3 point = startPos +
+                            velocity * t +
+                            0.5f * Physics.gravity *
+                            currentThrowable.GravityMultiplier * t * t;
             lineRenderer.SetPosition(i, point);
         }
     }
+
     private void DrawStraightLine()
     {
         Vector3 aimDirection = transform.forward;
@@ -108,7 +113,7 @@ void Update()
         aimDirection.Normalize();
 
         Vector3 startPos = transform.position +
-                           transform.up * 1.5f;
+                           transform.up * heightOffset;
 
         Vector3 endPos = startPos + aimDirection * currentRange;
 
@@ -131,11 +136,12 @@ void Update()
             return;
         }
 
-        Vector3 spawnPos = transform.position + transform.up * 1.5f + transform.forward * 2f;
+        Vector3 spawnPos = transform.position +
+                           transform.up * heightOffset +
+                           transform.forward * forwardOffset;
 
-        Quaternion rotation =
-            transform.rotation *
-            Quaternion.Euler(currentThrowable.RotationOffset);
+        Quaternion rotation = transform.rotation *
+                              Quaternion.Euler(currentThrowable.RotationOffset);
 
         GameObject thrown = Instantiate(
             currentThrowable.Prefab,
@@ -144,9 +150,7 @@ void Update()
         );
 
         if (thrown != null)
-        {
             Debug.Log($"[ThrowableController] Spawned {thrown.name} at {spawnPos}");
-        }
         else
         {
             Debug.LogWarning("[ThrowableController] Failed to spawn throwable!");
@@ -161,7 +165,8 @@ void Update()
             if (currentThrowable.IsArcThrow)
             {
                 float speed = currentRange / (arcResolution * timeStep);
-                rb.linearVelocity = aimDirection * speed + transform.up * throwAngle;
+                rb.linearVelocity = aimDirection * speed +
+                                    transform.up * throwAngle;
             }
             else
             {
@@ -177,11 +182,8 @@ void Update()
         string thrownName = currentThrowable.ThrowableName;
 
         CancelAim();
-
-        // notify AFTER cancel
         hotbarManager.NotifyHotbarChanged();
 
         Debug.Log($"[ThrowableController] Threw {thrownName}");
     }
-
 }

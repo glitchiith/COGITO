@@ -108,7 +108,7 @@ MonoBehaviour:
   Damage: 80
   ExplosionRadius: 4
   TriggerRadius: 1.5
-  explosionEffectPrefab: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
+  explosionEffectPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
 --- !u!54 &8902899224757265358
 Rigidbody:
   m_ObjectHideFlags: 0
