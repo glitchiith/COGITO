@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(LineRenderer))]
+[RequireComponent(typeof(ParticleSystem))]
 public class Boss2Script : MonoBehaviour, IEnemyHealth
 {
     float speed;
@@ -27,6 +28,7 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public BaseBoss2State teleportState = new Boss2Teleport();
     public BaseBoss2State stillState = new Boss2Still();
     public BaseBoss2State deathState = new Boss2Death();
+    public BaseBoss2State damagedState = new Boss2Damaged();
     public Animator anim;
     public GameObject BossUI;
     private NavMeshPath path;
@@ -67,10 +69,16 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public int nextScene = 2;
      public GameObject door;
     public BoxCollider doorCollider;
+    [Header("Damaged State")]
+    public float damagedTime = 5f;
+    public float activeTime = 10f;
+    bool shouldDamageLater = false;
+    public ParticleSystem ps;
     // bool isTeleporting = false;
     void Awake()
     {
         //Time.timeScale = 0.5f;
+        ps = GetComponent<ParticleSystem>();
         cc = GetComponent<CharacterController>();
         lr = GetComponent<LineRenderer>();
         lr.enabled = false;
@@ -83,6 +91,21 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     void Start()
     {
         ScoreManager.Instance?.BeginEncounter();
+        GoInactiveAfter(activeTime);
+    }
+    public void GoInactiveAfter(float time)
+    {
+        Invoke(nameof(GoInactive), activeTime);
+    }
+    void GoInactive()
+    {
+        if (currentState.state != Boss2State.Chasing)
+        {
+            shouldDamageLater = true;
+            return;
+        }
+        Debug.Log("Making inactive");
+        ChangeState(damagedState);
     }
     public void ShowBossUI(bool value)
     {
@@ -181,6 +204,12 @@ public class Boss2Script : MonoBehaviour, IEnemyHealth
     public void ChangeState(BaseBoss2State nextState = null)
     {
         currentState.ExitState(this);
+        if (shouldDamageLater && currentState.state == Boss2State.Chasing)
+        {
+            damagedState.EnterState(this);
+            shouldDamageLater = false;
+            return;
+        }
         if (nextState == null)
         {
             float rand = Random.value;

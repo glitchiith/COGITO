@@ -5112,6 +5112,8 @@ MonoBehaviour:
   timeStep: 0.1
   throwAngle: 3
   rangeScrollSpeed: 2
+  heightOffset: 1.5
+  forwardOffset: 0.5
 --- !u!120 &5425601963746517999
 LineRenderer:
   serializedVersion: 3

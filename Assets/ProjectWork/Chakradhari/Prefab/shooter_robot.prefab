@@ -228,7 +228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NeckoBot
   deathPoints: 10
   attackPenalty: 1
-  minPlayerDistance: 20
+  maxPlayerDistance: 30
   dirUpdateTime: 0.5
   laserDamageSpeed: 6
   laserTime: 5

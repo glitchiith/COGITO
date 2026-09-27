@@ -51,7 +51,7 @@ MonoBehaviour:
   speed: 50
   aliveTime: 2
   attackPenalty: 1
-  hitDamage: 10
+  hitDamage: 1
 --- !u!65 &4416983651149725646
 BoxCollider:
   m_ObjectHideFlags: 0

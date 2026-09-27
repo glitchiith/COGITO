@@ -142,7 +142,7 @@ NavMeshAgent:
   m_Acceleration: 20
   avoidancePriority: 50
   m_AngularSpeed: 360
-  m_StoppingDistance: 5
+  m_StoppingDistance: 20
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -165,8 +165,8 @@ MonoBehaviour:
   deathPoints: 10
   drone: {fileID: 5966788033612829882}
   bullets: {fileID: 7621023757601285419, guid: b7aba1a20530bc838a7b88ea5ca27174, type: 3}
-  lockTime: 0.5
-  dirUpdateTime: 0.5
+  lockTime: 3
+  dirUpdateTime: 1
   rotateSpeed: 100
   fallForwardVelocity: 10
   fallY:
@@ -217,11 +217,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
   maxHealth: 25
   healthDisplay: {fileID: 0}
-  scraps:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   scrapeVal: 2
 --- !u!136 &5475936919574407772
 CapsuleCollider:
