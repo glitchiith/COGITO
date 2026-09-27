@@ -325,6 +325,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a43ac25466bb1c245b94a9a387ce672c, type: 2}
   - {fileID: 11400000, guid: 940fb56edd0f4794bbae99186ccb8962, type: 2}
   - {fileID: 11400000, guid: b51a121b2772a65449bd2a2325bdade2, type: 2}
+  - {fileID: 11400000, guid: 47ca3825bf031384686e7d0732024074, type: 2}
   BGM:
   - {fileID: 11400000, guid: f37c71faeb62fbd42beb358b3ea8efcc, type: 2}
   - {fileID: 11400000, guid: 3a6c906a8c9f1e749a0474e97912b339, type: 2}

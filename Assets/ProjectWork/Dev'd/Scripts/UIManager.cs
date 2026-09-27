@@ -11,28 +11,40 @@ public class UIManager : MonoBehaviour
         settingsPanel.SetActive(false);
         tutorialPanel.SetActive(false);
         playPanel.SetActive(true);
-        ConfigureTutorialVideos();
         AudioManager.instance.PlayBGM("MainMenu");
     }
-    private void ConfigureTutorialVideos()
+    public static void PlayTutorialVideos(GameObject panel)
     {
-        if (tutorialPanel == null) return;
+        if (panel == null) return;
 
-        foreach (VideoPlayer video in tutorialPanel.GetComponentsInChildren<VideoPlayer>(true))
+        foreach (VideoPlayer video in panel.GetComponentsInChildren<VideoPlayer>(true))
         {
             string fileName = video.name switch
             {
-                "ShopVideoPlayer" => "shop.mp4",
-                "HotbarVideoPlayer" => "hotbar.mp4",
-                "ThrowableVideoPlayer" => "throwable.mp4",
+                "ShopTutorialVideo" => "shop.mp4",
+                "HotbarTutorialVideo" => "hotbar.mp4",
+                "ThrowableTutorialVideo" => "throwable.mp4",
                 _ => null
             };
-            if (fileName == null) continue;
+            if (fileName == null || !video.gameObject.activeInHierarchy) continue;
 
             video.playOnAwake = false;
             video.source = VideoSource.Url;
             video.url = Application.streamingAssetsPath.TrimEnd('/') + "/Tutorial/" + fileName;
             video.isLooping = true;
+            video.Play();
+        }
+    }
+    public static void StopTutorialVideos(GameObject panel)
+    {
+        if (panel == null) return;
+
+        foreach (VideoPlayer video in panel.GetComponentsInChildren<VideoPlayer>(true))
+        {
+            if (video.name == "ShopTutorialVideo"
+                || video.name == "HotbarTutorialVideo"
+                || video.name == "ThrowableTutorialVideo")
+                video.Stop();
         }
     }
     public Slider Master, SFX, BGM;
@@ -75,17 +87,15 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.instance.PlaySFX("Click");
         tutorialPanel.SetActive(true);
-        foreach (VideoPlayer video in tutorialPanel.GetComponentsInChildren<VideoPlayer>(true))
-            video.Play();
+        PlayTutorialVideos(tutorialPanel);
         playPanel.SetActive(false);
     }
 
     public void OnTutorialClose()
     {
         AudioManager.instance.PlaySFX("Click");
+        StopTutorialVideos(tutorialPanel);
         tutorialPanel.SetActive(false);
-        foreach (VideoPlayer video in tutorialPanel.GetComponentsInChildren<VideoPlayer>(true))
-            video.Stop();
         playPanel.SetActive(true);
     }
 

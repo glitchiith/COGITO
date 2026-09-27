@@ -9,8 +9,9 @@ public sealed class RoomNavigator : MonoBehaviour
     [SerializeField] private Room visibleRoom;
     [SerializeField] private Transform player;
     [SerializeField] private GameObject shopPrefab;
-    [SerializeField] private Vector3 shopLocalOffset = new Vector3(3.89f, 0.5f, 0f);
+    [SerializeField] private Vector3 shopLocalOffset = new Vector3(0f, 1.5f, 0f);
     [SerializeField, Min(1)] private int roomsPerShop = 3;
+    [SerializeField] private string shopSpawnSfx = "Shop Spawn";
 
     private EnemySpawner enemySpawner;
     private Vector2Int currentGridPosition;
@@ -18,7 +19,9 @@ public sealed class RoomNavigator : MonoBehaviour
     private bool isTransitioning;
     private bool transitionStateCaptured;
     private bool playerInputWasEnabled;
+    private BoxCollider[] shopColliders;
     private GameObject activeShop;
+    private Coroutine pendingShopSpawn;
     private int roomsClearedSinceShop;
 
     public bool IsInitialized { get; private set; }
@@ -49,6 +52,9 @@ public sealed class RoomNavigator : MonoBehaviour
         {
             playerInput = player.GetComponent<PlayerInput>();
         }
+
+        if (shopPrefab != null)
+            shopColliders = shopPrefab.GetComponents<BoxCollider>();
     }
 
     private void Start()
@@ -221,23 +227,85 @@ public sealed class RoomNavigator : MonoBehaviour
     {
         RemoveActiveShop();
 
-        if (shopPrefab == null)
+        if (shopPrefab == null || shopColliders == null || shopColliders.Length == 0)
         {
-            Debug.LogWarning("RoomNavigator has no shop prefab assigned.", this);
+            Debug.LogWarning("RoomNavigator needs a shop prefab with its physical and trigger colliders assigned.", this);
             return;
         }
 
+        pendingShopSpawn = StartCoroutine(SpawnShopWhenClear(currentGridPosition));
+    }
+
+    private IEnumerator SpawnShopWhenClear(Vector2Int roomPosition)
+    {
+        // StartCoroutine runs until the first yield before returning its handle.
+        yield return null;
+
         Vector3 shopPosition = visibleRoom.transform.TransformPoint(shopLocalOffset);
-        activeShop = Instantiate(shopPrefab, shopPosition, visibleRoom.transform.rotation);
+        Quaternion shopRotation = visibleRoom.transform.rotation;
+
+        // Both the physical collider and the ShopZone trigger must be clear.
+        // Checking collider overlap, rather than the player's pivot, also keeps the
+        // shop from appearing while just part of the player is inside its trigger.
+        while (currentGridPosition == roomPosition && IsPlayerOverlappingShop(shopPosition, shopRotation))
+            yield return null;
+
+        pendingShopSpawn = null;
+        if (isTransitioning || currentGridPosition != roomPosition)
+            yield break;
+
+        activeShop = Instantiate(shopPrefab, shopPosition, shopRotation);
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlaySFXAtPosition(shopSpawnSfx, shopPosition);
+    }
+
+    private bool IsPlayerOverlappingShop(Vector3 shopPosition, Quaternion shopRotation)
+    {
+        Physics.SyncTransforms();
+
+        Vector3 scale = shopPrefab.transform.localScale;
+        foreach (BoxCollider box in shopColliders)
+        {
+            if (!box.enabled)
+                continue;
+
+            Vector3 halfExtents = Vector3.Scale(
+                box.size * 0.5f,
+                new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z)));
+            Collider[] overlaps = Physics.OverlapBox(
+                shopPosition + shopRotation * Vector3.Scale(box.center, scale),
+                halfExtents,
+                shopRotation,
+                ~0,
+                QueryTriggerInteraction.Collide);
+
+            foreach (Collider overlap in overlaps)
+            {
+                if (overlap.transform == player || overlap.transform.IsChildOf(player))
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     private void RemoveActiveShop()
     {
-        if (activeShop == null)
-            return;
+        if (pendingShopSpawn != null)
+        {
+            StopCoroutine(pendingShopSpawn);
+            pendingShopSpawn = null;
+        }
 
-        Destroy(activeShop);
-        activeShop = null;
+        if (activeShop != null)
+        {
+            PG_StoreUI storeUI = activeShop.GetComponentInChildren<PG_StoreUI>(true);
+            if (storeUI != null && storeUI.gameObject.activeSelf)
+                storeUI.StoreUI(false);
+
+            Destroy(activeShop);
+            activeShop = null;
+        }
     }
 
     private void OnDisable()

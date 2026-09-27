@@ -124,6 +124,9 @@ public class UIController : MonoBehaviour
         }
         if (UIStates[idx] != null)
         {
+            if (currentUIIdx == (int)UIState.tutorial && idx != currentUIIdx)
+                UIManager.StopTutorialVideos(UIStates[currentUIIdx]);
+
             //Debug.Log("Setting ui to " + idx + " Current " + currentUIIdx);
             UIStates[idx].SetActive(true);
             UIStates[currentUIIdx].SetActive(false);
@@ -135,6 +138,10 @@ public class UIController : MonoBehaviour
             else if (currentUIIdx == (int)UIState.store)
             {
                 UpdateStoreUI();
+            }
+            else if (currentUIIdx == (int)UIState.tutorial)
+            {
+                UIManager.PlayTutorialVideos(UIStates[currentUIIdx]);
             }
         }
         else

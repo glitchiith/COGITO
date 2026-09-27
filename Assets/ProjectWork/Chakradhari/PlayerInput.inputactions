@@ -247,17 +247,6 @@
                 },
                 {
                     "name": "",
-                    "id": "3cfc027d-8a2e-4c65-a9c4-c2df2d7edbdd",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Punch",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "6f594575-336f-4f23-81ff-803f17214f28",
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
