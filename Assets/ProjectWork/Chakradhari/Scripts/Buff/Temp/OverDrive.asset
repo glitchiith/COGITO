@@ -18,7 +18,7 @@ MonoBehaviour:
   Cost: 10
   Duration: 10
   InstantHeal: 0
-  Icon: {fileID: 21300000, guid: 1522559e18dd57c43a78c3371cb142f1, type: 3}
+  Icon: {fileID: 21300000, guid: ade749e27faf6cd41bea4b8fb012688e, type: 3}
   Modifiers:
   - Stat: 0
     ModifierType: 1

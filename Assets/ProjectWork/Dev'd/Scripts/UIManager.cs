@@ -8,6 +8,12 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject playPanel;
     void Start()
     {
+        if (AudioManager.instance != null)
+        {
+            Master.SetValueWithoutNotify(AudioManager.instance.MasterLevel);
+            BGM.SetValueWithoutNotify(AudioManager.instance.MusicLevel);
+            SFX.SetValueWithoutNotify(AudioManager.instance.SFXLevel);
+        }
         settingsPanel.SetActive(false);
         tutorialPanel.SetActive(false);
         playPanel.SetActive(true);
@@ -50,16 +56,15 @@ public class UIManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void MusicVolume()
     {
-        AudioManager.instance.SetMusicVolume(BGM.value*Master.value);
+        AudioManager.instance.SetMusicLevel(BGM.value);
     }
     public void SFXVolume()
     {
-        AudioManager.instance.SetSFXVolume(SFX.value*Master.value);
+        AudioManager.instance.SetSFXLevel(SFX.value);
     }
     public void MasterVolume()
     {
-        AudioManager.instance.SetMusicVolume(BGM.value*Master.value);
-        AudioManager.instance.SetSFXVolume(SFX.value*Master.value);
+        AudioManager.instance.SetMasterLevel(Master.value);
     }
     public void OnPlayClicked()
     {

@@ -22,6 +22,9 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject[] pauseMenuControls;
     public PlayerUIScript playerUIScript;
     public PG_StoreUI storeUiScript;
+    [SerializeField] private Slider masterVolumeSlider;
+    [SerializeField] private Slider musicVolumeSlider;
+    [SerializeField] private Slider sfxVolumeSlider;
     private PlayerScript pausedPlayer;
     private PlayerInput pausedPlayerInput;
     private bool playerScriptWasEnabled;
@@ -106,6 +109,9 @@ public class UIController : MonoBehaviour
     }
     public void SetUI(int idx)
     {
+        if (idx == (int)UIState.setting)
+            SyncVolumeSliders();
+
         if (idx == (int)UIState.confirmDialog && currentUIIdx == (int)UIState.pause)
         {
             UIStates[idx].SetActive(true);
@@ -210,6 +216,27 @@ public class UIController : MonoBehaviour
     {
         Debug.Log("[UIController] UpdatePlayerUI()");
         playerUIScript.updateUI(storedBuffList, activeBuffsList, speed);
+    }
+    public void UpdateMusicVolume()
+    {
+        AudioManager.instance.SetMusicLevel(musicVolumeSlider.value);
+    }
+    public void UpdateSFXVolume()
+    {
+        AudioManager.instance.SetSFXLevel(sfxVolumeSlider.value);
+    }
+    public void UpdateMasterVolume()
+    {
+        AudioManager.instance.SetMasterLevel(masterVolumeSlider.value);
+    }
+    private void SyncVolumeSliders()
+    {
+        if (AudioManager.instance == null)
+            return;
+
+        masterVolumeSlider.SetValueWithoutNotify(AudioManager.instance.MasterLevel);
+        musicVolumeSlider.SetValueWithoutNotify(AudioManager.instance.MusicLevel);
+        sfxVolumeSlider.SetValueWithoutNotify(AudioManager.instance.SFXLevel);
     }
     void UpdateStoreUI()
     {

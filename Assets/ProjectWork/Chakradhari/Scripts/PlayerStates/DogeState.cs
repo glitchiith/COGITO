@@ -35,6 +35,7 @@ public class DogeState : BasePlayerState
         if (timer > ps.dogeTime)
         {
             ps.ChangeState(PlayerState.NormalMoving);
+            return;
         }
         ps.cc.Move(Time.deltaTime * ps.velocity);
     }

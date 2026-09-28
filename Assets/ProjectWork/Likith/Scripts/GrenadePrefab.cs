@@ -26,6 +26,7 @@ public class GrenadePrefab : MonoBehaviour
                 transform.position,
                 Quaternion.identity
             );
+            Destroy(explosion, 5f);
         }
 
         ThrowableImpact.DamageEnemies(transform.position, ExplosionRadius, Damage);

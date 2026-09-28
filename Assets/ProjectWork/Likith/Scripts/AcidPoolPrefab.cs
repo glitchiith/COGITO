@@ -8,16 +8,23 @@ public class AcidPoolPrefab : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         if (hasLanded) return;
-        hasLanded = true;
 
-        // spawn acid pool at landing point
-        Instantiate(
-            acidPoolZonePrefab,
-            transform.position,
-            Quaternion.identity
-        );
+        foreach (ContactPoint contact in collision.contacts)
+        {
+            // A wall or the player is not a floor for the acid pool.
+            if (Vector3.Dot(contact.normal, Vector3.up) < 0.5f)
+                continue;
 
-        Debug.Log("[AcidPool] Landed, spawning acid zone.");
-        Destroy(gameObject);
+            hasLanded = true;
+            Instantiate(
+                acidPoolZonePrefab,
+                contact.point + Vector3.up * 0.02f,
+                Quaternion.identity
+            );
+
+            Debug.Log("[AcidPool] Landed, spawning acid zone.");
+            Destroy(gameObject);
+            return;
+        }
     }
 }

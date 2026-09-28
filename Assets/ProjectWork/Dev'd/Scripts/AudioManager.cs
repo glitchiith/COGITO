@@ -12,6 +12,9 @@ public class AudioManager : MonoBehaviour
     private string targetTrackName;
     private float musicVolume = 0.25f;
     private float sceneMusicScale = 1f;
+    public float MasterLevel { get; private set; } = 0.5f;
+    public float MusicLevel { get; private set; } = 0.5f;
+    public float SFXLevel { get; private set; } = 0.5f;
 
     [Header("3D SFX Settings")]
     public float minDistance = 3f;
@@ -35,8 +38,7 @@ public class AudioManager : MonoBehaviour
 
     void Start()
     {
-        SetMusicVolume(0.25f);
-        SetSFXVolume(0.25f);
+        ApplyVolumeLevels();
         if (!BGMSource.isPlaying)
         {
             if (targetTrackName == "FloorCombat")
@@ -245,6 +247,30 @@ public class AudioManager : MonoBehaviour
     public void SetSFXVolume(float volume)
     {
         SFXSource.volume = Mathf.Clamp01(volume);
+    }
+
+    public void SetMasterLevel(float level)
+    {
+        MasterLevel = Mathf.Clamp01(level);
+        ApplyVolumeLevels();
+    }
+
+    public void SetMusicLevel(float level)
+    {
+        MusicLevel = Mathf.Clamp01(level);
+        SetMusicVolume(MusicLevel * MasterLevel);
+    }
+
+    public void SetSFXLevel(float level)
+    {
+        SFXLevel = Mathf.Clamp01(level);
+        SetSFXVolume(SFXLevel * MasterLevel);
+    }
+
+    private void ApplyVolumeLevels()
+    {
+        SetMusicVolume(MusicLevel * MasterLevel);
+        SetSFXVolume(SFXLevel * MasterLevel);
     }
 
     private Sound FindSound(Sound[] sounds, string name, string category)

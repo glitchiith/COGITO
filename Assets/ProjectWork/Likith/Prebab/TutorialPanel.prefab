@@ -38,8 +38,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00015259, y: -428.1379}
-  m_SizeDelta: {x: 1610.4, y: 1780.614}
+  m_AnchoredPosition: {x: 0.00015259, y: -608.1379}
+  m_SizeDelta: {x: 1610.4, y: 2140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &332482420751743405
 GameObject:
@@ -106,9 +106,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "The hotbar stores your temporary buffs, consumables, and throwables. Scroll
-    through the slots or use the number keys 1\u20135 to select an item\r\n\r\nPress
-    F to use a consumable or activate a buff"
+  m_text: "The hotbar stores temporary buffs, consumables, and throwables. Scroll
+    with the mouse wheel or Q/E, or press 1\u20135 to select a slot.\n\nPress F to
+    use a consumable or activate a buff."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b3f8396221ea6642a4a1210477d0d18, type: 2}
   m_sharedMaterial: {fileID: -1092934214945513250, guid: 4b3f8396221ea6642a4a1210477d0d18, type: 2}
@@ -368,7 +368,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Back
+  m_text: BACK
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 66007137ede42c342bf79f0773036ec9, type: 2}
   m_sharedMaterial: {fileID: 2709610427996144402, guid: 66007137ede42c342bf79f0773036ec9, type: 2}
@@ -378,7 +378,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -477,7 +477,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 250, y: -674}
+  m_AnchoredPosition: {x: 250, y: -854}
   m_SizeDelta: {x: 320, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9178624412636180841
@@ -784,7 +784,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 2
+  m_ScrollSensitivity: 60
   m_Viewport: {fileID: 4183603641209171732}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 799168673313374345}
@@ -1801,7 +1801,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 370, y: -1060}
+  m_AnchoredPosition: {x: 370, y: -1290}
   m_SizeDelta: {x: 550, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4719664736481694039
@@ -2410,8 +2410,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 700, y: -466}
-  m_SizeDelta: {x: 1200, y: 200}
+  m_AnchoredPosition: {x: 700, y: -586}
+  m_SizeDelta: {x: 1200, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1070233024545233403
 CanvasRenderer:
@@ -2441,10 +2441,25 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=red>Move</color> : Use WASD to move around and navigate each room\n<color=red>Attack</color>
-    : Press Left Click to punch and fight enemies\n<color=red>Dodge</color> : Press
-    Space Bar to dodge the surrounded enemies \n<color=red>Explore</color> : Move
-    through randomly generated rooms, defeat enemies, and keep pushing forward\n"
+  m_text: '<color=red>Move</color> : WASD relative to mouse cursor direction.
+
+    W
+    moves toward the cursor, S moves away
+
+    <color=red>Attack</color> : Press
+    Left Click to punch and fight enemies
+
+    <color=red>Dodge</color> : Alt to
+    dodge roll away from danger
+
+    <color=red>Explore</color> : Move through randomly
+    generated rooms, defeat enemies, and keep pushing forward
+
+    <color=red>Minimap</color>
+    : Tab to view the minimap
+
+    <color=red>Pause/Back</color> : Esc to pause or
+    go back'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b3f8396221ea6642a4a1210477d0d18, type: 2}
   m_sharedMaterial: {fileID: -1092934214945513250, guid: 4b3f8396221ea6642a4a1210477d0d18, type: 2}
@@ -2553,7 +2568,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 669, y: 381}
-  m_SizeDelta: {x: 20, y: 50}
+  m_SizeDelta: {x: 190, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1711288427115472783
 CanvasRenderer:
@@ -2583,7 +2598,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 839236310, guid: 860cd184be237f14d9669018169f8d68, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2614,11 +2629,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_NormalColor: {r: 1, g: 0, b: 0, a: 1}
+    m_HighlightedColor: {r: 0.8037735, g: 0, b: 0, a: 1}
+    m_PressedColor: {r: 0.5924529, g: 0, b: 0, a: 1}
+    m_SelectedColor: {r: 0.80392164, g: 0, b: 0, a: 1}
+    m_DisabledColor: {r: 1, g: 0, b: 0, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:

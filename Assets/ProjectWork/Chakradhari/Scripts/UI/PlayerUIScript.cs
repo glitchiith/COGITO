@@ -3,16 +3,13 @@ using UnityEngine;
 
 public class PlayerUIScript : MonoBehaviour
 {
-    public PermanentBuffUI permanentBuffUI;
     public ActiveTemporaryBuffUI activeTemporaryBuffUI;
     void Start()
     {
-        permanentBuffUI.UpdateUI();
         activeTemporaryBuffUI.UpdateUI();
     }
     public void updateUI(IReadOnlyList<Buff> storedTempBuff, IReadOnlyList<ActiveBuff> activeBuffs, float speed)
     {
-        permanentBuffUI.UpdateUI();
         activeTemporaryBuffUI.UpdateUI();
     }
     public void ChangeHotBarItem(int change)

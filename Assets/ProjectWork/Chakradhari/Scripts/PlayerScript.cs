@@ -85,7 +85,7 @@ public class PlayerScript : MonoBehaviour
     public float dogeTime;
     public float dogeSpeed = 20;
     public bool canDoge = true;
-    public float minDogeInterval = 5f;
+    public float minDogeInterval = 2f;
     [Header("death Settings")]
     public float deathDelay = 2f;
     public static bool halted = false;
@@ -178,6 +178,7 @@ public class PlayerScript : MonoBehaviour
         else if (ps == PlayerState.NormalMoving)
         {
             normalState.EnterState(this);
+            SetSpeed(currentSpeed * moveInput.magnitude);
         }
         else if (ps == PlayerState.punch)
         {
@@ -231,6 +232,8 @@ public class PlayerScript : MonoBehaviour
     {
         punchDamage = playerStats.GetCurrentStat(StatType.Strength);
         currentSpeed = Mathf.Clamp(playerStats.GetCurrentStat(StatType.Speed), 0f, normalSpeed * 1.3f);
+        if (currentState != null && currentState.state == PlayerState.NormalMoving)
+            SetSpeed(currentSpeed * moveInput.magnitude);
         float finalHealth = playerStats.GetCurrentStat(StatType.Health);
         //print("Health set to" + finalHealth);
         healthScript.SetMaxHealth(finalHealth);
