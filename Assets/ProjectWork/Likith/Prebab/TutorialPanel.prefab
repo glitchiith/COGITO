@@ -1594,9 +1594,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Scraps drop from defeated enemies. Enter a shop zone to spend your scraps
-    on powerful buffs. Temporary buffs expire after a set duration, while permanent
-    buffs last for the entire run.
+  m_text: 'Scraps drop from enemies. Spend them on buffs at shops. Temporary buffs
+    expire; permanent buffs last the whole run. You can hold up to 4 permanent
+    buffs, including repeats.
 
 '
   m_isRightToLeft: 0

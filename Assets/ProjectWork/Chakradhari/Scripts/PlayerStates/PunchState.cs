@@ -54,7 +54,6 @@ public class PunchState : BasePlayerState
                 int id = owner != null ? owner.GetInstanceID() : ehs.GetInstanceID();
                 if (!enemyHealthScripts.ContainsKey(id))
                 {
-                    AudioManager.instance.PlaySFXAtPosition("Robot Punch Impact", ehs.transform.position);
                     enemyHealthScripts.Add(id, ehs);
                 }
                 //break;
@@ -68,18 +67,22 @@ public class PunchState : BasePlayerState
 
         if (enemyHealthScripts.Count == 0)
         {
-            AudioManager.instance.PlaySFX("Robot Punch Air");
+            AudioManager.instance?.PlaySFX("Robot Punch Air");
             return;
         }
 
         float damageEach = currentAttack.damageModifier * ps.punchDamage / enemyHealthScripts.Count;
+        bool hitConnected = false;
         foreach (EnemyHealthScript enemyHealthScript in enemyHealthScripts.Values)
         {
-            if (enemyHealthScript != null)
+            if (enemyHealthScript != null && damageEach > 0f)
             {
                 enemyHealthScript.TakeDamage(damageEach);
+                hitConnected = true;
             }
         }
+        if (hitConnected)
+            AudioManager.instance?.PlaySFX("Robot Punch Impact", 1.25f);
         //Debug.Log(counter);
     }
     public override void ExitState(PlayerScript ps)

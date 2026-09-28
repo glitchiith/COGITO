@@ -6132,7 +6132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 799e667736b8edc40897314a240f22c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotbarSlotUI
-  icon: {fileID: 2673312624763190702}
+  icon: {fileID: 6279816748710195941}
   selectedHighlight: {fileID: 7383417882945907956}
   quantityText: {fileID: 5993941355704256191}
 --- !u!1 &4182331013132401201

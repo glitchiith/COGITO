@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class BuffManager : MonoBehaviour
 {
-    private const int MAX_PERMANENT_BUFFS = 3;
+    public const int MaxPermanentBuffs = 4;
     private const int MAX_ACTIVE_TEMPORARY_BUFFS = 5;
     private readonly List<Buff> permanentBuffs = new();
     private readonly List<ActiveBuff> temporaryBuffs = new();
@@ -26,13 +26,7 @@ public class BuffManager : MonoBehaviour
             return hotbarManager != null && hotbarManager.AddTemporaryBuff(buff);
         }
 
-        if (permanentBuffs.Contains(buff))
-        {
-            Debug.Log("Already own this buff.");
-            return false;
-        }
-
-        if (permanentBuffs.Count >= MAX_PERMANENT_BUFFS)
+        if (permanentBuffs.Count >= MaxPermanentBuffs)
         {
             Debug.Log("No permanent buff slots available.");
             return false;

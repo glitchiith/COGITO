@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PG_StoreUI : MonoBehaviour
@@ -128,21 +129,14 @@ public class PG_StoreUI : MonoBehaviour
 
     private void AssignSingleBuff(int slot)
     {
-        int attempts = 0;
-
-        while (attempts < 100)
+        List<Buff> available = new();
+        foreach (Buff candidate in permanentBuffs)
         {
-            attempts++;
-
-            Buff candidate = permanentBuffs[
-                Random.Range(0, permanentBuffs.Length)
-            ];
-
-            // skip already owned permanent buffs
-            if (playerScript.buffManager.HasPermanentBuff(candidate))
+            if (candidate == null ||
+                (candidate.BuffType == BuffType.Permanent &&
+                 playerScript.buffManager.GetPermanentBuffs().Count >= BuffManager.MaxPermanentBuffs))
                 continue;
 
-            // skip duplicates
             bool duplicate = false;
             for (int i = 0; i < displayBuffs.Length; i++)
             {
@@ -153,14 +147,14 @@ public class PG_StoreUI : MonoBehaviour
                     break;
                 }
             }
-            if (duplicate) continue;
-
-            displayBuffs[slot] = candidate;
-            buffCards[slot].SetBuff(candidate);
-            return;
+            if (!duplicate && !available.Contains(candidate))
+                available.Add(candidate);
         }
 
-        Debug.LogWarning("[Shop] No valid buff for slot " + slot);
+        Buff selected = available.Count > 0 ? available[Random.Range(0, available.Count)] : null;
+        displayBuffs[slot] = selected;
+        buffCards[slot].SetBuff(selected);
+        buffCards[slot].buyButton.interactable = selected != null;
     }
 
     private void AssignSingleThrowable(int slot)
@@ -244,8 +238,26 @@ public class PG_StoreUI : MonoBehaviour
 
         playerScript.UpdateUI();
 
-        // reroll that slot
+        // Reroll the purchased slot. Once the fourth permanent buff is bought,
+        // replace any other permanent offers already visible in this shop.
         displayBuffs[index] = null;
+        if (buff.BuffType == BuffType.Permanent &&
+            playerScript.buffManager.GetPermanentBuffs().Count >= BuffManager.MaxPermanentBuffs)
+        {
+            for (int i = 0; i < displayBuffs.Length; i++)
+            {
+                if (displayBuffs[i] != null && displayBuffs[i].BuffType == BuffType.Permanent)
+                    displayBuffs[i] = null;
+            }
+
+            for (int i = 0; i < displayBuffs.Length; i++)
+            {
+                if (displayBuffs[i] == null)
+                    AssignSingleBuff(i);
+            }
+            return;
+        }
+
         AssignSingleBuff(index);
     }
 

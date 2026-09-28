@@ -30,13 +30,21 @@ public class BuffCardUI : MonoBehaviour
             modifierText.text = "";
             typeText.text = "";
             costText.text = "";
+            if (iconImage != null)
+            {
+                iconImage.sprite = null;
+                iconImage.enabled = false;
+            }
             return;
         }
 
         buffNameText.text = buff.BuffName;
         costText.text = $"Cost: {buff.Cost}";
         if (iconImage != null)                 // ← null check
+        {
             iconImage.sprite = buff.Icon;
+            iconImage.enabled = buff.Icon != null;
+        }
 
         if (buff.BuffType == BuffType.Permanent)
             typeText.text = "Permanent";
