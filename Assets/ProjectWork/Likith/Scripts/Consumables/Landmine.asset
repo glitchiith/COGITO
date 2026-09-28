@@ -18,7 +18,7 @@ MonoBehaviour:
   InitialVelocity: 15
   Quantity: 1
   GravityMultiplier: 2
-  MaxRange: 20
+  MaxRange: 40
   IsArcThrow: 1
   Cost: 40
   ShopQuantity: 5

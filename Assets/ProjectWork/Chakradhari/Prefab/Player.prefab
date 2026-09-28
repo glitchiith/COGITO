@@ -5112,8 +5112,8 @@ MonoBehaviour:
   timeStep: 0.1
   throwAngle: 3
   rangeScrollSpeed: 2
-  heightOffset: 1.5
-  forwardOffset: 0.5
+  heightOffset: 5
+  forwardOffset: 2
 --- !u!120 &5425601963746517999
 LineRenderer:
   serializedVersion: 3
@@ -5140,7 +5140,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 341161e1efd1f58309a0ede72d2d5088, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

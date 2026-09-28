@@ -18,7 +18,8 @@ MonoBehaviour:
   InitialVelocity: 15
   Quantity: 1
   GravityMultiplier: 1
-  MaxRange: 20
+  MaxRange: 40
   IsArcThrow: 1
   Cost: 40
   ShopQuantity: 5
+  RotationOffset: {x: 0, y: 0, z: 0}
