@@ -66,6 +66,7 @@ public class LevelLoader : MonoBehaviour
         transition.Play("Crossfade_start", 0, 0f);
         transition.Update(0f);
         yield return new WaitForSecondsRealtime(transitionTime);
+        RestoreFloorControls();
         isLoading = false;
     }
     IEnumerator LoadLevelCo(string sceneName)
@@ -82,6 +83,15 @@ public class LevelLoader : MonoBehaviour
         transition.Play("Crossfade_start", 0, 0f);
         transition.Update(0f);
         yield return new WaitForSecondsRealtime(transitionTime);
+        RestoreFloorControls();
         isLoading = false;
+    }
+
+    private void RestoreFloorControls()
+    {
+        string sceneName = SceneManager.GetActiveScene().name;
+        if ((sceneName == "RoomGen" || sceneName == "RoomGen_Floor2")
+            && PlayerScript.ps != null && !PlayerScript.ps.IsDead)
+            PlayerScript.ps.SetControlsEnabled(true);
     }
 }

@@ -10,17 +10,40 @@ public class AcidPoolZone : MonoBehaviour
 
     private float tickTimer = 0f;
     private float durationTimer = 0f;
+    private ParticleSystem[] visuals;
+    private bool dissipating;
     private readonly HashSet<int> creditedEnemies = new HashSet<int>();
     private bool creditedUse;
 
+    private void Awake()
+    {
+        visuals = GetComponentsInChildren<ParticleSystem>(true);
+    }
+
     void Update()
     {
+        if (dissipating)
+        {
+            foreach (ParticleSystem visual in visuals)
+            {
+                if (visual != null && visual.IsAlive(true))
+                    return;
+            }
+
+            Destroy(gameObject);
+            return;
+        }
+
         // count down duration
         durationTimer += Time.deltaTime;
         if (durationTimer >= Duration)
         {
-            Debug.Log("[AcidPoolZone] Expired.");
-            Destroy(gameObject);
+            dissipating = true;
+            foreach (ParticleSystem visual in visuals)
+            {
+                if (visual != null)
+                    visual.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
             return;
         }
 

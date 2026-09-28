@@ -82,9 +82,12 @@ public class HealthScript : MonoBehaviour
         float cappedArmor = Mathf.Clamp(bonusArmor, -Kdefence * 0.5f, Kdefence * (2f / 3f));
         defenceModifier = Kdefence / (Kdefence + cappedArmor);
     }
-    public void SetMaxHealth(float maxHealth)
+    public void SetMaxHealth(float maxHealth, bool scaleCurrentHealth = false)
     {
+        float previousMaxHealth = _maxHealth;
         _maxHealth = Mathf.Max(1f, maxHealth);
+        if (scaleCurrentHealth && previousMaxHealth > 0f)
+            targetHealth *= _maxHealth / previousMaxHealth;
         if (targetHealth > _maxHealth)
         {
             targetHealth = _maxHealth;

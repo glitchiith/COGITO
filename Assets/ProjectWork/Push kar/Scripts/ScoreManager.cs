@@ -209,7 +209,7 @@ public class ScoreManager : MonoBehaviour
 
         lastHitBySource[sourceId] = now;
         roomDamaged = true;
-        RemoveMultiplier(0.03f);
+        RemoveMultiplier(0.02f);
     }
 
     public void RegisterEffectiveBuffUse(ActiveBuff activeBuff)

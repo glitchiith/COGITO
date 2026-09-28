@@ -79,11 +79,11 @@ public class HotbarManager : MonoBehaviour
 
         if (scroll > 0f)
         {
-            SelectPreviousSlot();
+            SelectNextSlot();
         }
         else if (scroll < 0f)
         {
-            SelectNextSlot();
+            SelectPreviousSlot();
         }
     }
 

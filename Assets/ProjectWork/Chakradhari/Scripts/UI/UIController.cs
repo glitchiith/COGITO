@@ -27,6 +27,7 @@ public class UIController : MonoBehaviour
     [SerializeField] private Slider sfxVolumeSlider;
     private PlayerScript pausedPlayer;
     private PlayerInput pausedPlayerInput;
+    private GameObject pausedBossHud;
     private bool playerScriptWasEnabled;
     private bool playerInputWasEnabled;
     private bool pauseCaptured;
@@ -56,7 +57,8 @@ public class UIController : MonoBehaviour
     }
     void Update()
     {
-        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current == null
+            || (!Keyboard.current.spaceKey.wasPressedThisFrame && !Keyboard.current.pKey.wasPressedThisFrame))
             return;
 
         if (currentUIIdx == (int)UIState.player || currentUIIdx == (int)UIState.pause)
@@ -175,6 +177,10 @@ public class UIController : MonoBehaviour
     {
         if (final && !pauseCaptured)
         {
+            pausedBossHud = GameObject.Find("Boss1Display") ?? GameObject.Find("Boss2Display");
+            if (pausedBossHud != null)
+                pausedBossHud.SetActive(false);
+
             pausedPlayer = PlayerScript.ps;
             if (pausedPlayer != null)
             {
@@ -188,6 +194,10 @@ public class UIController : MonoBehaviour
         }
         else if (!final && pauseCaptured)
         {
+            if (pausedBossHud != null)
+                pausedBossHud.SetActive(true);
+            pausedBossHud = null;
+
             if (pausedPlayer != null)
                 pausedPlayer.enabled = playerScriptWasEnabled;
             if (pausedPlayerInput != null)

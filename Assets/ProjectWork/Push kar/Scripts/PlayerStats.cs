@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
+    public const float MaximumSpeed = 30f;
+
     [SerializeField] private BuffManager buffManager;
 
     private Dictionary<StatType, float> baseStats;
@@ -65,7 +67,8 @@ public class PlayerStats : MonoBehaviour
             percentMultiplier = buffManager.GetPercentMultiplier(stat);
         }
 
-        return (baseValue + flatBonus) * percentMultiplier;
+        float value = (baseValue + flatBonus) * percentMultiplier;
+        return stat == StatType.Speed ? Mathf.Clamp(value, 0f, MaximumSpeed) : value;
     }
 
     // -----------------------------

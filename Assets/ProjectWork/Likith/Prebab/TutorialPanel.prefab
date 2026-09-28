@@ -107,8 +107,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "The hotbar stores temporary buffs, consumables, and throwables. Scroll
-    with the mouse wheel or Q/E, or press 1\u20135 to select a slot.\n\nPress F to
-    use a consumable or activate a buff."
+    with the mouse wheel, press Q for the previous slot or E for the next, or press
+    1\u20135 to select a slot.\n\nPress F to use a consumable or activate a buff."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b3f8396221ea6642a4a1210477d0d18, type: 2}
   m_sharedMaterial: {fileID: -1092934214945513250, guid: 4b3f8396221ea6642a4a1210477d0d18, type: 2}
@@ -2458,8 +2458,8 @@ MonoBehaviour:
     <color=red>Minimap</color>
     : Tab to view the minimap
 
-    <color=red>Pause/Back</color> : Esc to pause or
-    go back'
+    <color=red>Pause/Back</color> : Space or P to
+    pause or go back'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b3f8396221ea6642a4a1210477d0d18, type: 2}
   m_sharedMaterial: {fileID: -1092934214945513250, guid: 4b3f8396221ea6642a4a1210477d0d18, type: 2}

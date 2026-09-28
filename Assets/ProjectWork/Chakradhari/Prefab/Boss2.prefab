@@ -5423,7 +5423,7 @@ MonoBehaviour:
   nextScene: 3
   door: {fileID: 0}
   doorCollider: {fileID: 0}
-  damagedTime: 5
+  damagedTime: 2
   activeTime: 10
   ps: {fileID: 0}
 --- !u!143 &8955180520173412966

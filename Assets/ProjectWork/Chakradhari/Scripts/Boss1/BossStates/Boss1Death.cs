@@ -10,6 +10,7 @@ public class Boss1Death: BaseBoss1State
     }
     public override void EnterState(Boss1Script bs)
     {
+        AudioManager.instance?.FadeOutBGM(0.75f);
         bs.SetVelocity(Vector3.zero);
         bs.bodyAnim.SetTrigger(DieHash);
         base.EnterState(bs);

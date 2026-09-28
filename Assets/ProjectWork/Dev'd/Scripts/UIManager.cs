@@ -1,11 +1,23 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using UnityEngine.InputSystem;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private GameObject playPanel;
+    void Update()
+    {
+        if (Keyboard.current == null
+            || (!Keyboard.current.spaceKey.wasPressedThisFrame && !Keyboard.current.pKey.wasPressedThisFrame))
+            return;
+
+        if (tutorialPanel.activeSelf)
+            OnTutorialClose();
+        else if (settingsPanel.activeSelf)
+            OnSettingsClose();
+    }
     void Start()
     {
         if (AudioManager.instance != null)

@@ -259,6 +259,7 @@ public class BuffManager : MonoBehaviour
     public float GetPercentMultiplier(StatType stat)
     {
         float totalPercent = 0f;
+        float temporaryHealthFactor = 1f;
 
         foreach (Buff buff in permanentBuffs)
         {
@@ -279,12 +280,15 @@ public class BuffManager : MonoBehaviour
                 if (modifier.Stat == stat &&
                     modifier.ModifierType == ModifierType.Percent)
                 {
-                    totalPercent += modifier.Value;
+                    if (stat == StatType.Health && modifier.Value < 0f)
+                        temporaryHealthFactor *= Mathf.Max(0f, 1f + modifier.Value / 100f);
+                    else
+                        totalPercent += modifier.Value;
                 }
             }
         }
 
-        return 1f + totalPercent / 100f;
+        return (1f + totalPercent / 100f) * temporaryHealthFactor;
     }
 
     public IReadOnlyList<Buff> GetPermanentBuffs()

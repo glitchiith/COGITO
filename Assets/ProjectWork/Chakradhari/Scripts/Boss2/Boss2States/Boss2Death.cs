@@ -9,6 +9,7 @@ public class Boss2Death: BaseBoss2State
     float timer = 0f;
     public override void EnterState(Boss2Script bs)
     {
+        AudioManager.instance?.FadeOutBGM(0.75f);
         bs.SetVelocity(Vector3.zero);
         base.EnterState(bs);
         bs.anim.SetTrigger("Die");

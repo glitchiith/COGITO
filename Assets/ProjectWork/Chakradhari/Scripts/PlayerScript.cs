@@ -55,6 +55,7 @@ public class PlayerScript : MonoBehaviour
     //Buff --------------
     public BuffManager buffManager;
     private PlayerStats playerStats;
+    private float temporaryHealthPenaltyPercent;
     public HotbarManager hotbarManager;
     public Buff testBuff;
     //Health
@@ -231,12 +232,27 @@ public class PlayerScript : MonoBehaviour
     void updateStats()
     {
         punchDamage = playerStats.GetCurrentStat(StatType.Strength);
-        currentSpeed = Mathf.Clamp(playerStats.GetCurrentStat(StatType.Speed), 0f, normalSpeed * 1.3f);
+        currentSpeed = playerStats.GetCurrentStat(StatType.Speed);
         if (currentState != null && currentState.state == PlayerState.NormalMoving)
             SetSpeed(currentSpeed * moveInput.magnitude);
+
+        float currentHealthPenaltyPercent = 0f;
+        foreach (ActiveBuff activeBuff in buffManager.GetTemporaryBuffs())
+        {
+            foreach (StatModifier modifier in activeBuff.Buff.Modifiers)
+            {
+                if (modifier.Stat == StatType.Health
+                    && modifier.ModifierType == ModifierType.Percent
+                    && modifier.Value < 0f)
+                    currentHealthPenaltyPercent += modifier.Value;
+            }
+        }
+        bool scaleHealth = !Mathf.Approximately(currentHealthPenaltyPercent, temporaryHealthPenaltyPercent);
+        temporaryHealthPenaltyPercent = currentHealthPenaltyPercent;
+
         float finalHealth = playerStats.GetCurrentStat(StatType.Health);
         //print("Health set to" + finalHealth);
-        healthScript.SetMaxHealth(finalHealth);
+        healthScript.SetMaxHealth(finalHealth, scaleHealth);
         healthScript.UpdateDefence(playerStats.GetCurrentStat(StatType.Defense));
         UpdateUI();
     }
@@ -330,6 +346,7 @@ public class PlayerScript : MonoBehaviour
     {
         if (ps != null)
         {
+            ps.SetControlsEnabled(false);
             ps.healthScript.enabled = false;
             ps.cameraScript.enabled = false;
         }
